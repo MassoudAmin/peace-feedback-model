@@ -1,0 +1,49 @@
+monthly panel: 109 countries with any state-based event, 444 months 1989-01 to 2025-12
+control: war onsets 19, of which silent in the six months before 11   (book: nineteen, eleven)
+onset months at the 25-death level (every one, all countries): 146; silent in the six months before: 60
+
+== all onset months at the 25-death level; build-up window L = 6 months (146 onsets, 876 build-up months; 31258 quiet months)
+   reading bands 0 / 1-9 / 10-24:  quiet f0 = 0.9586 / 0.0359 / 0.0055;  build-up f1 = 0.7295 / 0.1941 / 0.0765
+   information per month I = KL(f1 || f0) = 0.330 nats (95% interval over onsets 0.224 to 0.454)
+   one false alarm a year per country   gamma =  12 months: first-order bound log(gamma)/I =   7.5 months (interval 5.5 to 11.1);  Page rule at threshold 0.01: mean time to false alarm 24, mean delay 3.7 months
+   one in five years                    gamma =  60 months: first-order bound log(gamma)/I =  12.4 months (interval 9.0 to 18.3);  Page rule at threshold 1.69: mean time to false alarm 84, mean delay 6.6 months
+   one in ten years                     gamma = 120 months: first-order bound log(gamma)/I =  14.5 months (interval 10.5 to 21.4);  Page rule at threshold 2.64: mean time to false alarm 174, mean delay 8.6 months
+
+== all onset months at the 25-death level; build-up window L = 12 months (146 onsets, 1752 build-up months; 31258 quiet months)
+   reading bands 0 / 1-9 / 10-24:  quiet f0 = 0.9586 / 0.0359 / 0.0055;  build-up f1 = 0.7432 / 0.1935 / 0.0634
+   information per month I = KL(f1 || f0) = 0.292 nats (95% interval over onsets 0.196 to 0.407)
+   one false alarm a year per country   gamma =  12 months: first-order bound log(gamma)/I =   8.5 months (interval 6.1 to 12.7)
+   one in five years                    gamma =  60 months: first-order bound log(gamma)/I =  14.0 months (interval 10.1 to 20.9)
+   one in ten years                     gamma = 120 months: first-order bound log(gamma)/I =  16.4 months (interval 11.8 to 24.5)
+
+== the nineteen war onsets; build-up window L = 6 months (19 onsets, 114 build-up months; 31258 quiet months)
+   reading bands 0 / 1-9 / 10-24:  quiet f0 = 0.9586 / 0.0359 / 0.0055;  build-up f1 = 0.8421 / 0.1140 / 0.0439
+   information per month I = KL(f1 || f0) = 0.114 nats (95% interval over onsets 0.013 to 0.350)
+   one false alarm a year per country   gamma =  12 months: first-order bound log(gamma)/I =  21.8 months (interval 7.1 to 189.8);  Page rule at threshold 0.01: mean time to false alarm 24, mean delay 6.3 months
+   one in five years                    gamma =  60 months: first-order bound log(gamma)/I =  35.9 months (interval 11.7 to 312.7);  Page rule at threshold 1.16: mean time to false alarm 76, mean delay 11.9 months
+   one in ten years                     gamma = 120 months: first-order bound log(gamma)/I =  42.0 months (interval 13.7 to 365.7);  Page rule at threshold 2.08: mean time to false alarm 173, mean delay 17.2 months
+
+== the nineteen war onsets; build-up window L = 12 months (19 onsets, 228 build-up months; 31258 quiet months)
+   reading bands 0 / 1-9 / 10-24:  quiet f0 = 0.9586 / 0.0359 / 0.0055;  build-up f1 = 0.8728 / 0.1053 / 0.0219
+   information per month I = KL(f1 || f0) = 0.062 nats (95% interval over onsets 0.004 to 0.215)
+   one false alarm a year per country   gamma =  12 months: first-order bound log(gamma)/I =  40.2 months (interval 11.5 to 582.8)
+   one in five years                    gamma =  60 months: first-order bound log(gamma)/I =  66.3 months (interval 19.0 to 960.3)
+   one in ten years                     gamma = 120 months: first-order bound log(gamma)/I =  77.5 months (interval 22.2 to 1122.9)
+
+== Page rule, all onset months, L = 6: mean time to a false alarm (months, per quiet country) against mean delay (months)
+   target  12: threshold 0.01, mean time to false alarm     24, mean delay   3.7;  first-order bound log(target)/I = 7.5
+   target  24: threshold 1.52, mean time to false alarm     24, mean delay   3.7;  first-order bound log(target)/I = 9.6
+   target  36: threshold 1.69, mean time to false alarm     83, mean delay   6.6;  first-order bound log(target)/I = 10.9
+   target  60: threshold 1.69, mean time to false alarm     83, mean delay   6.6;  first-order bound log(target)/I = 12.4
+   target  84: threshold 1.73, mean time to false alarm     87, mean delay   6.6;  first-order bound log(target)/I = 13.4
+   target 120: threshold 2.64, mean time to false alarm    177, mean delay   8.6;  first-order bound log(target)/I = 14.5
+   target 180: threshold 2.73, mean time to false alarm    182, mean delay   8.6;  first-order bound log(target)/I = 15.7
+   target 240: threshold 3.10, mean time to false alarm    267, mean delay   9.6;  first-order bound log(target)/I = 16.6
+
+sensitivity, quiet months of all 199 countries (69058 months): f0 = 0.9813 / 0.0163 / 0.0025; I = 0.527 nats per month
+   target  60: threshold 2.48, mean time to false alarm    228, mean delay   6.5;  first-order bound 7.8
+   target 120: threshold 2.48, mean time to false alarm    225, mean delay   6.5;  first-order bound 9.1
+   target 240: threshold 2.63, mean time to false alarm    236, mean delay   6.5;  first-order bound 10.4
+
+onset months whose six-month build-up shows no recorded death: 60 of 146: for these f1 puts all its mass on zero and I = log(1/f0(0)) = 0.0423 nats per month
+the other 86: f1 = 0.541 / 0.329 / 0.130, I = 0.832 nats per month; log(120)/I = 5.8 months

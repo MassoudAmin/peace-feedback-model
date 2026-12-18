@@ -1,0 +1,3 @@
+repaired  trials 3971  violations 0  first: None  mean share of blocks listed (clean runs) 0.54
+repaired_no_dead trials 3971  violations 683  first: ('VIOLATION', 5, 5, 0, ((0, 4, 0), (0, 4, 1), 'in', 4))  mean share of blocks listed (clean runs) 0.48
+reader_fair trials 3971  violations 1901  first: ('VIOLATION', 0, 17, 0, ((0, 4, 0), (0, 2, 2), 'bridge', None))  mean share of blocks listed (clean runs) 0.59

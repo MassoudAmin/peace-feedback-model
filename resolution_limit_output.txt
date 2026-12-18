@@ -1,0 +1,47 @@
+== test design: rows at risk and onsets by window
+  2006-2010: 850 country-years at risk, 18 onsets, 832 without
+  2011-2015: 842 country-years at risk, 20 onsets, 822 without
+  2016-2020: 805 country-years at risk, 9 onsets, 796 without
+  2021-2024: 645 country-years at risk, 11 onsets, 634 without
+  all four: 3142 country-years, 58 onsets, 3084 without
+
+== one AUC: Hanley-McNeil (1982) standard error, by window and for the mean of the four windows
+  history alone                mean AUC 0.8112; Hanley-McNeil SE by window 0.062, 0.060, 0.089, 0.076; of the mean 0.0363; DeLong SE of the mean 0.0351; 95% half-width 0.071 (HM), 0.069 (DeLong)
+  history + small violence     mean AUC 0.8325; Hanley-McNeil SE by window 0.059, 0.057, 0.088, 0.072; of the mean 0.0351; DeLong SE of the mean 0.0342; 95% half-width 0.069 (HM), 0.067 (DeLong)
+  package Tobit filter         mean AUC 0.8693; Hanley-McNeil SE by window 0.052, 0.051, 0.081, 0.069; of the mean 0.0322; DeLong SE of the mean 0.0253; 95% half-width 0.063 (HM), 0.050 (DeLong)
+  real-time observer           mean AUC 0.8608; Hanley-McNeil SE by window 0.051, 0.055, 0.083, 0.069; of the mean 0.0329; DeLong SE of the mean 0.0265; 95% half-width 0.064 (HM), 0.052 (DeLong)
+  for reference, one pooled sample with 58 onsets and 3084 without at AUC 0.85: Hanley-McNeil SE 0.0319
+  two unrelated models (rho = 0) at that SE: 1.96 * sqrt(2) * SE = 0.088
+
+== differences of mean test AUC between two models on the same country-years: real-time inputs
+   (difference | DeLong SE, correlation of the two AUCs, 1.96 SE, z | country-bootstrap sd, 1.96 sd, 95% interval)
+  small violence over history alone                              +0.0213 | DeLong SE 0.0103, rho 0.96, limit 0.020, z +2.07 CLEARS | bootstrap sd 0.0102, limit 0.020, interval +0.005 to +0.044 CLEARS
+  institutional levels over small violence                       +0.0233 | DeLong SE 0.0235, rho 0.73, limit 0.046, z +0.99 below  | bootstrap sd 0.0241, limit 0.047, interval -0.022 to +0.074 below 
+  logistic with all inputs over history alone                    +0.0446 | DeLong SE 0.0253, rho 0.70, limit 0.050, z +1.77 below  | bootstrap sd 0.0259, limit 0.051, interval -0.003 to +0.100 below 
+  package Tobit filter over logistic on the same inputs          +0.0135 | DeLong SE 0.0100, rho 0.93, limit 0.020, z +1.35 below  | bootstrap sd 0.0104, limit 0.020, interval -0.005 to +0.036 below 
+  package Kalman filter over logistic on the same inputs         +0.0162 | DeLong SE 0.0089, rho 0.96, limit 0.017, z +1.83 below  | bootstrap sd 0.0095, limit 0.019, interval -0.000 to +0.037 below 
+  package Tobit filter over package Kalman filter                -0.0027 | DeLong SE 0.0061, rho 0.97, limit 0.012, z -0.45 below  | bootstrap sd 0.0062, limit 0.012, interval -0.016 to +0.008 below 
+  package Tobit filter over small violence                       +0.0368 | DeLong SE 0.0182, rho 0.86, limit 0.036, z +2.03 CLEARS | bootstrap sd 0.0186, limit 0.036, interval +0.006 to +0.077 CLEARS
+  package Tobit filter over history alone                        +0.0581 | DeLong SE 0.0220, rho 0.78, limit 0.043, z +2.64 CLEARS | bootstrap sd 0.0219, limit 0.043, interval +0.021 to +0.106 CLEARS
+  real-time observer (I25) over package Tobit filter             -0.0085 | DeLong SE 0.0046, rho 0.99, limit 0.009, z -1.85 below  | bootstrap sd 0.0044, limit 0.009, interval -0.018 to -0.000 CLEARS
+  whole-interval observer (I25b) over package Tobit filter       -0.0026 | DeLong SE 0.0026, rho 1.00, limit 0.005, z -0.97 below  | bootstrap sd 0.0028, limit 0.005, interval -0.008 to +0.003 below 
+  soft-threshold observer (Ipi) over package Tobit filter        +0.0026 | DeLong SE 0.0043, rho 0.99, limit 0.008, z +0.59 below  | bootstrap sd 0.0044, limit 0.009, interval -0.006 to +0.012 below 
+  real-time observer (I25) over history alone                    +0.0496 | DeLong SE 0.0218, rho 0.78, limit 0.043, z +2.28 CLEARS | bootstrap sd 0.0216, limit 0.042, interval +0.013 to +0.096 CLEARS
+
+== the same on the release-26.1 inputs (the published table; these carry the look-ahead)
+  published: small violence over history alone                   +0.0523 | DeLong SE 0.0188, rho 0.85, limit 0.037, z +2.78 CLEARS | bootstrap sd nan, limit nan, interval +nan to +nan below 
+  published: institutional levels over small violence            +0.0309 | DeLong SE 0.0226, rho 0.73, limit 0.044, z +1.37 below  | bootstrap sd nan, limit nan, interval +nan to +nan below 
+  published: Tobit filter over logistic on the same inputs       +0.0092 | DeLong SE 0.0082, rho 0.92, limit 0.016, z +1.12 below  | bootstrap sd nan, limit nan, interval +nan to +nan below 
+  published: Tobit filter over Kalman filter                     +0.0039 | DeLong SE 0.0033, rho 0.99, limit 0.006, z +1.20 below  | bootstrap sd nan, limit nan, interval +nan to +nan below 
+
+== release 26.1 against real time, same model
+  small violence: release 26.1 over real time                    +0.0310 | DeLong SE 0.0147, rho 0.90, limit 0.029, z +2.11 CLEARS | bootstrap sd 0.0149, limit 0.029, interval +0.007 to +0.064 CLEARS
+  package Tobit: release 26.1 over real time                     +0.0343 | DeLong SE 0.0193, rho 0.65, limit 0.038, z +1.77 below  | bootstrap sd 0.0195, limit 0.038, interval +0.004 to +0.078 CLEARS
+
+range of the limit 1.96 SE over the twelve real-time comparisons: DeLong 0.005 to 0.050; country bootstrap 0.005 to 0.051
+country-bootstrap sd over DeLong SE, twelve comparisons: 0.96 to 1.07 (median 1.02)
+
+== last window alone (2021-2024, 11 onsets), real-time inputs
+  small violence over history alone                  +0.0244 | DeLong SE 0.0356, limit 0.070; one AUC: Hanley-McNeil SE 0.072
+  institutional levels over small violence           +0.0136 | DeLong SE 0.0161, limit 0.032; one AUC: Hanley-McNeil SE 0.069
+  package Tobit over logistic on the same inputs     -0.0029 | DeLong SE 0.0120, limit 0.023; one AUC: Hanley-McNeil SE 0.069

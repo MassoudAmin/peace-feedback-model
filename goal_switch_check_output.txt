@@ -1,0 +1,16 @@
+kernel V' of the new goal: 2173 of 4941 lattice states of K' (|v| <= 4.0 tracked); fixed point after 4 rounds
+  largest speed in the kernel at p=0: 1.9 ; at p=2.5: 0.5
+  check: kernel and forced-exit set partition K' on the lattice: True
+
+share of the kernel from which a switch decided now is still safe, by delay n (instants):
+  n=0: 100.0%  (2173 of 2173 states)
+  n=1:  66.7%  (1450 of 2173 states)
+  n=2:  45.6%  (991 of 2173 states)
+  n=3:  31.1%  (675 of 2173 states)
+  n=4:  19.9%  (433 of 2173 states)
+  n=5:  11.0%  (239 of 2173 states)
+  n=6:   4.0%  (87 of 2173 states)
+
+sufficiency: 3380 sampled histories from states that meet the condition, 0 left K'
+necessity:   273 sampled states that fail the condition; a disturbance history defeated all three test policies and the game value in 273
+linear form: Z_n(x) = A^n x + (c_n + W_n) and the Pontryagin-difference test agreed in 317 of 317 sampled states

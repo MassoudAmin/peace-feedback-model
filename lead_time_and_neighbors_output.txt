@@ -1,0 +1,37 @@
+== (1) lead time, real-time record: mean test AUC over the four windows (58 onsets), onsets in the top tenth
+  history alone              lead 1 year(s): 0.8112 (0.732 to 0.876); by window 0.814 0.796 0.801 0.834; top tenth 26 of 58
+  history alone              lead 2 year(s): 0.8116 (0.732 to 0.876); by window 0.815 0.797 0.799 0.835; top tenth 26 of 58
+  history alone              lead 3 year(s): 0.8126 (0.733 to 0.877); by window 0.820 0.796 0.798 0.835; top tenth 25 of 58
+  history + small violence   lead 1 year(s): 0.8325 (0.755 to 0.896); by window 0.838 0.828 0.805 0.859; top tenth 31 of 58
+  history + small violence   lead 2 year(s): 0.8183 (0.740 to 0.883); by window 0.835 0.796 0.796 0.846; top tenth 27 of 58
+  history + small violence   lead 3 year(s): 0.8168 (0.738 to 0.881); by window 0.826 0.798 0.802 0.841; top tenth 26 of 58
+  logistic, all inputs       lead 1 year(s): 0.8558 (0.792 to 0.909); by window 0.869 0.857 0.825 0.872; top tenth 33 of 58
+  logistic, all inputs       lead 2 year(s): 0.8397 (0.775 to 0.894); by window 0.844 0.845 0.815 0.854; top tenth 31 of 58
+  logistic, all inputs       lead 3 year(s): 0.8363 (0.766 to 0.894); by window 0.838 0.864 0.817 0.826; top tenth 29 of 58
+  package Tobit filter       lead 1 year(s): 0.8693 (0.812 to 0.918); by window 0.882 0.875 0.852 0.870; top tenth 32 of 58
+  package Tobit filter       lead 2 year(s): 0.8564 (0.797 to 0.906); by window 0.876 0.837 0.838 0.875; top tenth 28 of 58
+  package Tobit filter       lead 3 year(s): 0.8589 (0.803 to 0.907); by window 0.874 0.845 0.848 0.869; top tenth 28 of 58
+
+  differences, 95% interval by country bootstrap, share of draws above zero, bootstrap sd (1.96 sd = the resolution limit of that comparison)
+  small violence over history alone, lead 1                          +0.0213 (+0.005 to +0.044); above zero  99.6%; sd 0.0102; limit 0.020
+  small violence over history alone, lead 2                          +0.0066 (-0.004 to +0.019); above zero  88.3%; sd 0.0058; limit 0.011
+  small violence over history alone, lead 3                          +0.0042 (-0.003 to +0.013); above zero  85.8%; sd 0.0041; limit 0.008
+  Tobit filter over history alone, lead 1                            +0.0581 (+0.021 to +0.106); above zero  99.9%; sd 0.0219; limit 0.043
+  Tobit filter over history alone, lead 2                            +0.0448 (+0.009 to +0.090); above zero  99.4%; sd 0.0210; limit 0.041
+  Tobit filter over history alone, lead 3                            +0.0463 (+0.013 to +0.089); above zero  99.8%; sd 0.0197; limit 0.039
+  logistic with all inputs over history alone, lead 1                +0.0446 (-0.003 to +0.100); above zero  96.6%; sd 0.0259; limit 0.051
+  logistic with all inputs over history alone, lead 2                +0.0280 (-0.015 to +0.077); above zero  90.1%; sd 0.0233; limit 0.046
+  logistic with all inputs over history alone, lead 3                +0.0237 (-0.019 to +0.072); above zero  85.8%; sd 0.0232; limit 0.045
+  history alone: lead 1 over lead 2                                  -0.0004 (-0.002 to +0.002); above zero  31.5%; sd 0.0010; limit 0.002
+  history alone: lead 1 over lead 3                                  -0.0014 (-0.004 to +0.002); above zero  21.0%; sd 0.0016; limit 0.003
+  history + small violence: lead 1 over lead 2                       +0.0143 (+0.002 to +0.031); above zero  98.6%; sd 0.0075; limit 0.015
+  history + small violence: lead 1 over lead 3                       +0.0157 (+0.001 to +0.035); above zero  98.1%; sd 0.0088; limit 0.017
+  logistic, all inputs: lead 1 over lead 2                           +0.0162 (-0.003 to +0.040); above zero  94.9%; sd 0.0108; limit 0.021
+  logistic, all inputs: lead 1 over lead 3                           +0.0196 (-0.014 to +0.060); above zero  86.8%; sd 0.0187; limit 0.037
+  package Tobit filter: lead 1 over lead 2                           +0.0129 (+0.001 to +0.027); above zero  98.5%; sd 0.0067; limit 0.013
+  package Tobit filter: lead 1 over lead 3                           +0.0104 (-0.006 to +0.029); above zero  89.1%; sd 0.0090; limit 0.018
+
+== (2) neighbours: 320 border rows read two-way; countries with at least one neighbour 158 of 199; names not in the panel: []
+  history alone              0.8112 (26 of 58) -> with neighbours' deaths 0.8845 (31 of 58): +0.0733 (+0.034 to +0.117); above zero 100.0%; limit 0.042
+  history + small violence   0.8325 (31 of 58) -> with neighbours' deaths 0.8965 (35 of 58): +0.0640 (+0.025 to +0.107); above zero 100.0%; limit 0.041
+  logistic, all inputs       0.8558 (33 of 58) -> with neighbours' deaths 0.8953 (38 of 58): +0.0395 (+0.004 to +0.082); above zero 98.5%; limit 0.039

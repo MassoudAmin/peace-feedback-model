@@ -1,8 +1,8 @@
 # Peace as a Coupled Feedback System — replication package
 
-Version 3.0, November 12, 2026. Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
+Version 3.0, November 12, 2026; additions and one correction of December 18, 2026 (last section). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
 
-Additions of December 18, 2026 (no change to the Version 3.0 files): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
+Additions of December 18, 2026 (two Version 3.0 files, `panels/borders.csv` and `code/two_more_equations.py`, were corrected the same day; see the last section): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
 
 Everything here is public. The derived panels are shipped, so the yearly results can be checked without downloading any source data. The remaining results need the public source files listed in `data/README.md`.
 
@@ -115,7 +115,7 @@ On December 18, 2026, on a fresh copy of this repository, every script in `code/
 Notes:
 
 - The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`; those of the 2026 Candidate Events file, the ACLED aggregates, the IOM file and the fiscal space workbook are in `data/README.md`. The remaining downloads have no recorded value.
-- `README_additions.md`, under "What the shipped scripts need changed", lists four known points in the Version 3.0 files (`ucdp_family_tests2.py` block F, the border merge in `two_more_equations.py`, the binning in `fit2.py`, and the DECO workbook note for `data/README.md`). The Version 3.0 files are left as released; the added scripts `onset_coding_check.py` and `arms_equation_check.py` give the corrected counts.
+- `README_additions.md`, under "What the shipped scripts need changed", lists four known points in the Version 3.0 files. One is corrected: the border merge in `two_more_equations.py`, with the border list (last section). The other three (`ucdp_family_tests2.py` block F, the binning in `fit2.py`, and the DECO workbook note for `data/README.md`) are left as released; the added script `onset_coding_check.py` gives the corrected count for the first.
 
 ## Table and figure numbers
 
@@ -155,8 +155,18 @@ Monthly (`fit2.py`): the first month with at least 25 state-based battle deaths 
 
 ## Added in version 2.7
 
-`panels/borders.csv` lists 320 pairs of countries that share a land border, and `panels/country_size.csv` gives one population and one area per country. Both come from the country list of the `countryinfo` Python package, version 1.0.1, with Kosovo added by hand. `data/iom_dtm_admin0.csv` is not shipped. To build it, download the IOM Displacement Tracking Matrix file (admin 0 to 2, from the DTM API), keep the rows with `adminLevel` 0, and sum `numPresentIdpInd` by `admin0Name`, `yearReportingDate`, `monthReportingDate` and `reportingDate` into a column `idp`. Without the file `precursor_pathways.py` skips the displacement test.
+`panels/borders.csv` lists 312 pairs of countries that share a land border (320 until the correction of December 18, 2026, described in the last section), and `panels/country_size.csv` gives one population and one area per country. Both come from the country list of the `countryinfo` Python package, version 1.0.1, with Kosovo added by hand. `data/iom_dtm_admin0.csv` is not shipped. To build it, download the IOM Displacement Tracking Matrix file (admin 0 to 2, from the DTM API), keep the rows with `adminLevel` 0, and sum `numPresentIdpInd` by `admin0Name`, `yearReportingDate`, `monthReportingDate` and `reportingDate` into a column `idp`. Without the file `precursor_pathways.py` skips the displacement test.
 
 ## Added in version 2.9
 
 `panels/fiscal_space.csv` holds four indicators (government debt and fiscal balance as shares of GDP, government debt as a share of average tax revenues, and the sovereign rating) for the panel countries, 1990 to 2024, taken from the World Bank Cross-Country Database of Fiscal Space, Fall 2026 version (https://www.worldbank.org/en/research/brief/fiscal-space). Cite: Kose, M. A., S. Kurlat, F. Ohnsorge, and N. Sugawara. 2022. "A Cross-Country Database of Fiscal Space." Journal of International Money and Finance 128: 102682.
+
+## Corrected on December 18, 2026
+
+**The border list.** Eight pairs were removed from `panels/borders.csv` because they are not land borders between the two countries' main territories today: Afghanistan and India (a claim), Albania and Serbia (they meet only along Kosovo, which the list carries separately), Bhutan and Myanmar, Chad and South Sudan, Cyprus and the United Kingdom (the base areas), France and Suriname (French Guiana), India and Sri Lanka, Iran and Kuwait. The list now has 312 pairs. For the countries of the panel it agrees pair for pair with the `borders` field of the open countries dataset of M. Le Doze (https://github.com/mledoze/countries, read December 18, 2026). The list is one present-day list for all years; it does not follow the border changes of 1989 to 2011.
+
+**The arms equation.** `two_more_equations.py` read the first column of the list as the country and the second as its neighbors, so each country was given only the neighbors that follow it in the alphabet. It now reads the list in both directions, as `precursor_pathways.py` and `within_country.py` always did. It also prints the arms equation without Kuwait, whose 1991 row (military spending of 117 percent of GDP) decides the fit on all country-years. The reserve equation is unchanged to the last printed digit. Without Kuwait: 3,554 country-years, 141 countries, restraint 0.270 (-0.004 to 0.520), reaction to neighbors +0.034 (-0.048 to +0.121). Before the correction the same line read 0.263 (-0.046 to 0.524) and +0.002 (-0.057 to +0.079) on 2,642 country-years; `arms_equation_check.py`, step 7, reproduces that reading.
+
+**Outputs rerun on the corrected list:** `two_more_equations_output.txt`, `arms_equation_check_output.txt`, `realtime_two_more_equations_<version>.txt`, `precursor_pathways_realtime_<rule>_output.txt`, `within_country_realtime_<rule>_output.txt`, and in `book_checks/outputs/` `lead_time_and_neighbors_output.txt`, `lead_time_and_neighbors.json` and `neighbors_check_output.txt`. Only the lines that use neighbors change.
+
+**Not rerun.** `precursor_pathways_output.txt` and `within_country_output.txt` need `panels/monthly_panel.csv` with its ACLED columns, which is not shipped. Their lines that use neighbors' deaths are those of the 320-pair list; the same lines on the corrected list, for the UCDP inputs, are in `precursor_pathways_realtime_recorded_output.txt` and `within_country_realtime_recorded_output.txt`. `loops4.py` reads `data/adjacency.csv`, a border list that was never shipped, so its contagion row could not be checked against the corrected list.

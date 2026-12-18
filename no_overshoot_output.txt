@@ -1,8 +1,0 @@
-d=1  K_c=0.2500 (25% of the stability limit 1.0000): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=2  K_c=0.1481 (24% of the stability limit 0.6180): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=3  K_c=0.1055 (24% of the stability limit 0.4450): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=4  K_c=0.0819 (24% of the stability limit 0.3473): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=5  K_c=0.0670 (24% of the stability limit 0.2846): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=6  K_c=0.0567 (24% of the stability limit 0.2411): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=7  K_c=0.0491 (23% of the stability limit 0.2091): sign change at 40 gains up to K_c: False ; at 5 gains above: True
-d=8  K_c=0.0433 (23% of the stability limit 0.1845): sign change at 40 gains up to K_c: False ; at 5 gains above: True

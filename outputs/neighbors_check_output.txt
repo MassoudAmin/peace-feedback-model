@@ -1,7 +1,0 @@
-history + small violence (base)                                            0.8325  0.838 0.828 0.805 0.859  top tenth 31 of 58   last-window coefficients on the added inputs []
-+ neighbours deaths t and t-1                                              0.8965  0.933 0.908 0.869 0.876  top tenth 35 of 58   last-window coefficients on the added inputs [0.208 0.069]
-+ neighbours deaths t only                                                 0.8871  0.933 0.908 0.836 0.871  top tenth 35 of 58   last-window coefficients on the added inputs [0.269]
-+ neighbours deaths t-1 only                                               0.9025  0.929 0.912 0.885 0.885  top tenth 35 of 58   last-window coefficients on the added inputs [0.256]
-+ share of neighbours with 25 or more deaths in t-1 (loops4.py measure)    0.8839  0.903 0.884 0.861 0.888  top tenth 31 of 58   last-window coefficients on the added inputs [1.41]
-+ neighbours deaths t and t-1, release 26.1 counts                         0.8962  0.933 0.908 0.869 0.875  top tenth 35 of 58
-placebo, neighbour lists permuted across countries, 200 draws: mean AUC 0.8329, 2.5% 0.8213, 97.5% 0.8447, max 0.8607

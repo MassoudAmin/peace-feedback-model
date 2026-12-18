@@ -1,1 +1,0 @@
-ged_dyadic: rows 6766; ldeaths changed in 196; ldeaths_prev changed in 133

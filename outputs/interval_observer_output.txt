@@ -1,4 +1,0 @@
-gain 0.40, tau1 = 1, tau2 = 4: worst trajectory settles at x1 = 1.667 dbar (1/(1-g) = 1.667); interval-observer width on x1 = 0.430 dbar, on x2 = 0.150 dbar; enclosure violations in 5,000 steps: 0
-gain 0.40, tau1 = 4, tau2 = 1: worst trajectory settles at x1 = 1.667 dbar (1/(1-g) = 1.667); interval-observer width on x1 = 0.120 dbar, on x2 = 0.042 dbar; enclosure violations in 5,000 steps: 0
-gain 0.90, tau1 = 1, tau2 = 4: worst trajectory settles at x1 = 10.000 dbar (1/(1-g) = 10.000); interval-observer width on x1 = 0.487 dbar, on x2 = 0.255 dbar; enclosure violations in 5,000 steps: 0
-gain 0.90, tau1 = 4, tau2 = 1: worst trajectory settles at x1 = 10.000 dbar (1/(1-g) = 10.000); interval-observer width on x1 = 0.124 dbar, on x2 = 0.065 dbar; enclosure violations in 5,000 steps: 0

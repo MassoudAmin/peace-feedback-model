@@ -114,7 +114,7 @@ On December 18, 2026, on a fresh copy of this repository, every script in `code/
 
 Notes:
 
-- The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`. Those of the other downloads are not recorded in this repository.
+- The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`; those of the 2026 Candidate Events file, the ACLED aggregates, the IOM file and the fiscal space workbook are in `data/README.md`. The remaining downloads have no recorded value.
 - `README_additions.md`, under "What the shipped scripts need changed", lists four known points in the Version 3.0 files (`ucdp_family_tests2.py` block F, the border merge in `two_more_equations.py`, the binning in `fit2.py`, and the DECO workbook note for `data/README.md`). The Version 3.0 files are left as released; the added scripts `onset_coding_check.py` and `arms_equation_check.py` give the corrected counts.
 
 ## Table and figure numbers
@@ -159,4 +159,4 @@ Monthly (`fit2.py`): the first month with at least 25 state-based battle deaths 
 
 ## Added in version 2.9
 
-`panels/fiscal_space.csv` holds four indicators (government debt and fiscal balance as shares of GDP, government debt as a share of average tax revenues, and the sovereign rating) for the panel countries, 1990 to 2024, taken from the World Bank Cross-Country Database of Fiscal Space, Fall 2025 version (https://www.worldbank.org/en/research/brief/fiscal-space). Cite: Kose, M. A., S. Kurlat, F. Ohnsorge, and N. Sugawara. 2022. "A Cross-Country Database of Fiscal Space." Journal of International Money and Finance 128: 102682.
+`panels/fiscal_space.csv` holds four indicators (government debt and fiscal balance as shares of GDP, government debt as a share of average tax revenues, and the sovereign rating) for the panel countries, 1990 to 2024, taken from the World Bank Cross-Country Database of Fiscal Space, Fall 2026 version (https://www.worldbank.org/en/research/brief/fiscal-space). Cite: Kose, M. A., S. Kurlat, F. Ohnsorge, and N. Sugawara. 2022. "A Cross-Country Database of Fiscal Space." Journal of International Money and Finance 128: 102682.

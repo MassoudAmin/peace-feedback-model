@@ -1,67 +1,62 @@
-== 1. As shipped (two_more_equations.py prints restraint 0.660, -0.742 to -0.072 on own spending; reaction +0.072, -0.025 to +0.291)
-all country-years                                          n 2671, 108 countries: restraint m 0.660 (0.072 to 0.742); reaction k +0.072 (-0.025 to +0.291); violence +0.106 (-0.002 to +0.169); m > k in 99%, k > 0 in 85%, m > 0 in 99% of resamples
+== 1. As shipped (two_more_equations.py prints, for all country-years, -0.660, -0.741 to -0.082 on own spending; reaction +0.154, -0.017 to +0.272)
+all country-years                                          n 3583, 142 countries: restraint m 0.660 (0.082 to 0.741); reaction k +0.154 (-0.017 to +0.272); violence +0.055 (+0.001 to +0.098); m > k in 100%, k > 0 in 93%, m > 0 in 99% of resamples
 
-== 2. Leave one observation out: all 2671 rows. Range of restraint m without one row: 0.330 to 0.683; of reaction k: +0.016 to +0.138
+== 2. Leave one observation out: all 3583 rows. Range of restraint m without one row: 0.335 to 0.684; of reaction k: +0.054 to +0.183
    rows that move restraint by more than 0.02 or reaction by more than 0.01 when dropped:
    country                  year   mil[t]  mil[t+1]  neighbors  leverage  m without  k without
-   Kuwait                   1991   117.35     31.79      12.47     0.745      0.330     +0.016
-   Iran                     1991     2.17      1.79      42.56     0.445      0.664     +0.138
-   Liberia                  1993    18.98     29.73       1.31     0.070      0.683     +0.076
-   check by refitting without Kuwait 1991: m 0.330, k +0.016
-   largest leverages: Kuwait 1991 0.745; Iran 1991 0.445; Turkmenistan 1997 0.250; Turkmenistan 1994 0.250; Turkmenistan 1995 0.250; Turkmenistan 1996 0.250; median leverage 0.0357
-   without the listed rows, no single row moves restraint by more than 0.011 or reaction by more than 0.066
+   Kuwait                   1991   117.35     31.79      12.47     0.740      0.335     +0.054
+   Djibouti                 1999     5.48      5.07      21.94     0.131      0.661     +0.164
+   Saudi Arabia             1991    12.47     11.28      31.68     0.213      0.663     +0.183
+   Liberia                  1993    18.98     29.73       1.21     0.071      0.684     +0.166
+   check by refitting without Kuwait 1991: m 0.335, k +0.054
+   largest leverages: Kuwait 1991 0.740; Saudi Arabia 1991 0.213; Turkmenistan 1997 0.200; Turkmenistan 1994 0.200; Turkmenistan 1998 0.200; Turkmenistan 1996 0.200; median leverage 0.0350
+   without the listed rows, no single row moves restraint by more than 0.010 or reaction by more than 0.029
 
-== 3. Leave one country out: 108 countries
-   restraint m without one country: 0.263 to 0.694; reaction k: +0.002 to +0.152
-   without Kuwait                   m 0.263  k +0.002
-   without Iran                     m 0.665  k +0.152
-   without Liberia                  m 0.694  k +0.073
-   with Kuwait already out, leaving out one more country: m 0.183 (without Angola) to 0.391 (without Liberia); k -0.011 to +0.016
+== 3. Leave one country out: 142 countries
+   restraint m without one country: 0.270 to 0.696; reaction k: +0.034 to +0.178
+   without Kuwait                   m 0.270  k +0.034
+   without Sierra Leone             m 0.662  k +0.168
+   without Ethiopia                 m 0.662  k +0.141
+   without Djibouti                 m 0.663  k +0.175
+   without Saudi Arabia             m 0.663  k +0.178
+   without Liberia                  m 0.696  k +0.169
+   with Kuwait already out, leaving out one more country: m 0.196 (without Angola) to 0.393 (without Liberia); k +0.013 to +0.069
 
 == 4. Kuwait. Military spending as a share of GDP, 1989-1995 rows of the panel:
    1991: 117.3; 1992: 31.8; 1993: 12.4; 1994: 13.3; 1995: 13.6; 1996: 10.3
-   land neighbors of Kuwait in panels/borders.csv: ['Saudi Arabia']
-all country-years                                          n 2671, 108 countries: restraint m 0.660 (0.072 to 0.742); reaction k +0.072 (-0.025 to +0.291); violence +0.106 (-0.002 to +0.169); m > k in 99%, k > 0 in 85%, m > 0 in 99% of resamples
-without Kuwait 1991 (the row with mil = 117)               n 2670, 108 countries: restraint m 0.330 (0.057 to 0.538); reaction k +0.016 (-0.027 to +0.136); violence +0.051 (-0.002 to +0.115); m > k in 99%, k > 0 in 75%, m > 0 in 98% of resamples
-without Kuwait                                             n 2642, 107 countries: restraint m 0.263 (-0.046 to 0.524); reaction k +0.002 (-0.057 to +0.079); violence +0.036 (-0.021 to +0.113); m > k in 97%, k > 0 in 53%, m > 0 in 95% of resamples
-Kuwait 1991 removed from the data (own rows and neighbors' mean) n 2670, 108 countries: restraint m 0.334 (0.056 to 0.539); reaction k +0.038 (-0.037 to +0.147); violence +0.051 (-0.003 to +0.114); m > k in 99%, k > 0 in 82%, m > 0 in 98% of resamples
-without country-years above 20 percent of GDP              n 2659, 108 countries: restraint m 0.260 (0.091 to 0.452); reaction k +0.013 (-0.019 to +0.099); violence +0.031 (-0.009 to +0.085); m > k in 100%, k > 0 in 74%, m > 0 in 100% of resamples
-   as shipped, all country-years: held-out changes 2021-2024, 387 country-years; squared error 0.564 against 0.396 for no change beyond the country mean (-43 percent)
-   as shipped, without Kuwait: held-out changes 2021-2024, 383 country-years; squared error 0.297 against 0.276 for no change beyond the country mean (-7 percent)
+   land neighbors of Kuwait in panels/borders.csv: ['Iraq', 'Saudi Arabia']
+all country-years                                          n 3583, 142 countries: restraint m 0.660 (0.082 to 0.741); reaction k +0.154 (-0.017 to +0.272); violence +0.055 (+0.001 to +0.098); m > k in 100%, k > 0 in 93%, m > 0 in 99% of resamples
+without Kuwait 1991 (the row with mil = 117)               n 3582, 142 countries: restraint m 0.335 (0.075 to 0.547); reaction k +0.054 (-0.031 to +0.145); violence +0.030 (-0.000 to +0.074); m > k in 100%, k > 0 in 89%, m > 0 in 99% of resamples
+without Kuwait                                             n 3554, 141 countries: restraint m 0.270 (-0.004 to 0.520); reaction k +0.034 (-0.048 to +0.121); violence +0.022 (-0.008 to +0.072); m > k in 99%, k > 0 in 83%, m > 0 in 97% of resamples
+Kuwait 1991 removed from the data (own rows and neighbors' mean) n 3582, 142 countries: restraint m 0.338 (0.075 to 0.549); reaction k +0.068 (-0.030 to +0.171); violence +0.030 (-0.001 to +0.074); m > k in 100%, k > 0 in 91%, m > 0 in 99% of resamples
+without country-years above 20 percent of GDP              n 3571, 142 countries: restraint m 0.274 (0.107 to 0.469); reaction k +0.048 (-0.007 to +0.118); violence +0.019 (-0.006 to +0.051); m > k in 100%, k > 0 in 95%, m > 0 in 100% of resamples
+   as shipped, all country-years: held-out changes 2021-2024, 520 country-years; squared error 3.354 against 1.487 for no change beyond the country mean (-126 percent)
+   as shipped, without Kuwait: held-out changes 2021-2024, 516 country-years; squared error 1.810 against 1.406 for no change beyond the country mean (-29 percent)
    country-years above 20 percent of GDP in the fitted sample: Eritrea 1993 (21); Eritrea 1996 (20); Eritrea 1998 (32); Eritrea 1999 (34); Eritrea 2000 (33); Eritrea 2001 (22); Eritrea 2002 (21); Kuwait 1991 (117); Kuwait 1992 (32)
 
 == 5. Median and Huber regressions on the same within-country deviations (all country-years, Kuwait included)
-   median regression: restraint m 0.231 (0.229 to 0.234); reaction k +0.015 (+0.009 to +0.021); violence +0.020
-   Huber regression:  restraint m 0.262 (0.258 to 0.266); reaction k +0.010 (+0.003 to +0.018); violence +0.026
-   median regression, intervals from 500 resamples of countries: restraint m 0.231 (0.132 to 0.496); reaction k +0.015 (-0.011 to +0.100)
+   median regression: restraint m 0.225 (0.222 to 0.227); reaction k +0.031 (+0.025 to +0.037); violence +0.014
+   Huber regression:  restraint m 0.258 (0.255 to 0.261); reaction k +0.039 (+0.032 to +0.046); violence +0.017
+   median regression, intervals from 500 resamples of countries: restraint m 0.225 (0.135 to 0.436); reaction k +0.031 (+0.003 to +0.111)
 
 == 6. The arms row of coupled_system.py (the sample needs a reserves figure)
    1997 country-years, 117 countries: persistence of military spending 0.738, so restraint 0.262
    Kuwait rows in that sample: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018] ... ; Kuwait 1990 or 1991 present: False; largest mil in the sample 15.6 (Israel 1991)
 
-== 7. The border list read in both directions (each country gets all its land neighbors)
-   panels/borders.csv: 320 rows; pairs listed in both directions: 0; countries in the first column 116, in either column 158
-   neighbors of Kuwait as two_more_equations.py reads the list: ['Saudi Arabia']; in both directions: ['Iran', 'Iraq', 'Saudi Arabia']
-   the list has Iran - Kuwait, which share no land border; the fits below are given with and without that pair
-both directions: all country-years                         n 3641, 144 countries: restraint m 0.650 (0.078 to 0.731); reaction k +0.101 (-0.018 to +0.230); violence +0.063 (+0.002 to +0.109); m > k in 100%, k > 0 in 91%, m > 0 in 99% of resamples
-both directions: without Kuwait 1991                       n 3640, 144 countries: restraint m 0.328 (0.072 to 0.541); reaction k +0.033 (-0.020 to +0.130); violence +0.033 (+0.002 to +0.077); m > k in 100%, k > 0 in 87%, m > 0 in 99% of resamples
-both directions: without Kuwait                            n 3612, 143 countries: restraint m 0.267 (0.010 to 0.496); reaction k +0.019 (-0.029 to +0.091); violence +0.026 (-0.005 to +0.067); m > k in 99%, k > 0 in 79%, m > 0 in 98% of resamples
-both directions: Kuwait out of the data (also as a neighbor) n 3612, 143 countries: restraint m 0.273 (0.008 to 0.511); reaction k +0.045 (-0.041 to +0.141); violence +0.025 (-0.005 to +0.067); m > k in 99%, k > 0 in 82%, m > 0 in 98% of resamples
-both directions: without country-years above 20 percent of GDP n 3629, 144 countries: restraint m 0.265 (0.118 to 0.487); reaction k +0.025 (-0.008 to +0.100); violence +0.023 (-0.002 to +0.064); m > k in 100%, k > 0 in 89%, m > 0 in 100% of resamples
-code/arms_equation_check.py:152: IterationLimitWarning: Maximum number of iterations (1000) reached.
-  qb = sm.QuantReg(yb, sm.add_constant(Xb)).fit(q=0.5); lo, hi = boot_stat(ub, lambda X_, y_: sm.QuantReg(y_, sm.add_constant(X_)).fit(q=0.5).params[1:3])
-   both directions: median regression, all country-years: restraint m 0.222 (0.137 to 0.447); reaction k +0.023 (-0.006 to +0.099)
-   both directions, all country-years: held-out changes 2021-2024, 528 country-years; squared error 3.240 against 1.464 for no change beyond the country mean (-121 percent)
-   both directions, without Kuwait: held-out changes 2021-2024, 524 country-years; squared error 1.774 against 1.385 for no change beyond the country mean (-28 percent)
-both directions, Iran - Kuwait pair removed: all country-years n 3641, 144 countries: restraint m 0.658 (0.078 to 0.741); reaction k +0.156 (-0.024 to +0.266); violence +0.059 (+0.002 to +0.107); m > k in 100%, k > 0 in 92%, m > 0 in 99% of resamples
-both directions, Iran - Kuwait pair removed: without Kuwait 1991 n 3640, 144 countries: restraint m 0.335 (0.072 to 0.551); reaction k +0.055 (-0.029 to +0.152); violence +0.032 (+0.001 to +0.076); m > k in 100%, k > 0 in 88%, m > 0 in 99% of resamples
-both directions, Iran - Kuwait pair removed: without Kuwait n 3612, 143 countries: restraint m 0.271 (0.008 to 0.511); reaction k +0.035 (-0.038 to +0.123); violence +0.025 (-0.005 to +0.066); m > k in 99%, k > 0 in 81%, m > 0 in 98% of resamples
-both directions, Iran - Kuwait pair removed: Kuwait out of the data (also as a neighbor) n 3612, 143 countries: restraint m 0.273 (0.008 to 0.511); reaction k +0.045 (-0.041 to +0.141); violence +0.025 (-0.005 to +0.067); m > k in 99%, k > 0 in 82%, m > 0 in 98% of resamples
-both directions, Iran - Kuwait pair removed: without country-years above 20 percent of GDP n 3629, 144 countries: restraint m 0.274 (0.119 to 0.496); reaction k +0.049 (-0.005 to +0.127); violence +0.022 (-0.003 to +0.062); m > k in 100%, k > 0 in 96%, m > 0 in 100% of resamples
-   both directions, Iran - Kuwait pair removed: median regression, all country-years: restraint m 0.225 (0.138 to 0.455); reaction k +0.029 (+0.004 to +0.101)
-   both directions, Iran - Kuwait pair removed, all country-years: held-out changes 2021-2024, 528 country-years; squared error 3.291 against 1.464 for no change beyond the country mean (-125 percent)
-   both directions, Iran - Kuwait pair removed, without Kuwait: held-out changes 2021-2024, 524 country-years; squared error 1.784 against 1.385 for no change beyond the country mean (-29 percent)
+== 7. Before the correction of December 18, 2026: the former list of 320 pairs, read one way (as two_more_equations.py then did) and read both ways
+   panels/borders.csv now: 312 rows; pairs listed in both directions: 0; countries in the first column 115, in either column 156
+   pairs removed from the former list: Afghanistan - India; Albania - Serbia (Yugoslavia); Bhutan - Myanmar (Burma); Chad - South Sudan; Cyprus - United Kingdom; France - Suriname; India - Sri Lanka; Iran - Kuwait
+former list, one way: all country-years                    n 2671, 108 countries: restraint m 0.660 (0.072 to 0.742); reaction k +0.072 (-0.025 to +0.291); violence +0.106 (-0.002 to +0.169); m > k in 99%, k > 0 in 85%, m > 0 in 99% of resamples
+former list, one way: without Kuwait 1991                  n 2670, 108 countries: restraint m 0.330 (0.057 to 0.538); reaction k +0.016 (-0.027 to +0.136); violence +0.051 (-0.002 to +0.115); m > k in 99%, k > 0 in 75%, m > 0 in 98% of resamples
+former list, one way: without Kuwait                       n 2642, 107 countries: restraint m 0.263 (-0.046 to 0.524); reaction k +0.002 (-0.057 to +0.079); violence +0.036 (-0.021 to +0.113); m > k in 97%, k > 0 in 53%, m > 0 in 95% of resamples
+   former list, one way, all country-years: held-out changes 2021-2024, 387 country-years; squared error 0.564 against 0.396 for no change beyond the country mean (-43 percent)
+   former list, one way, without Kuwait: held-out changes 2021-2024, 383 country-years; squared error 0.297 against 0.276 for no change beyond the country mean (-7 percent)
+former list, both ways: all country-years                  n 3641, 144 countries: restraint m 0.650 (0.078 to 0.731); reaction k +0.101 (-0.018 to +0.230); violence +0.063 (+0.002 to +0.109); m > k in 100%, k > 0 in 91%, m > 0 in 99% of resamples
+former list, both ways: without Kuwait 1991                n 3640, 144 countries: restraint m 0.328 (0.072 to 0.541); reaction k +0.033 (-0.020 to +0.130); violence +0.033 (+0.002 to +0.077); m > k in 100%, k > 0 in 87%, m > 0 in 99% of resamples
+former list, both ways: without Kuwait                     n 3612, 143 countries: restraint m 0.267 (0.010 to 0.496); reaction k +0.019 (-0.029 to +0.091); violence +0.026 (-0.005 to +0.067); m > k in 99%, k > 0 in 79%, m > 0 in 98% of resamples
+   former list, both ways, all country-years: held-out changes 2021-2024, 528 country-years; squared error 3.240 against 1.464 for no change beyond the country mean (-121 percent)
+   former list, both ways, without Kuwait: held-out changes 2021-2024, 524 country-years; squared error 1.774 against 1.385 for no change beyond the country mean (-28 percent)
 
 == The same fit with violence at home taken from the death record as released (annual-release rule, Dyadic)
-all country-years, as-released deaths                      n 2671, 108 countries: restraint m 0.661 (0.073 to 0.743); reaction k +0.072 (-0.025 to +0.284); violence +0.118 (+0.000 to +0.191); m > k in 99%, k > 0 in 85%, m > 0 in 99% of resamples
-without Kuwait, as-released deaths                         n 2642, 107 countries: restraint m 0.266 (-0.046 to 0.533); reaction k +0.002 (-0.059 to +0.080); violence +0.048 (-0.020 to +0.134); m > k in 97%, k > 0 in 53%, m > 0 in 95% of resamples
+all country-years, as-released deaths                      n 3583, 142 countries: restraint m 0.661 (0.083 to 0.741); reaction k +0.153 (-0.017 to +0.271); violence +0.063 (+0.002 to +0.119); m > k in 100%, k > 0 in 93%, m > 0 in 99% of resamples
+without Kuwait, as-released deaths                         n 3554, 141 countries: restraint m 0.272 (-0.004 to 0.527); reaction k +0.034 (-0.048 to +0.120); violence +0.030 (-0.003 to +0.094); m > k in 99%, k > 0 in 82%, m > 0 in 97% of resamples

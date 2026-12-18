@@ -151,3 +151,7 @@ In the first part of this bundle one line was changed: line 51 of `outputs/arms_
 - A fresh download from UCDP or MATPOWER. The files used were the working copies, with the SHA-256 values listed in the README.
 - Windows and macOS; other versions of Python and the libraries.
 - The scripts of `README_additions.md`, beyond five that were run in the same copy as a check that the two parts work side by side: `realtime_inputs_check.py`, `realtime_candidate_check.py`, `silence_realtime.py` and `ladders_realtime.py` give their recorded outputs line for line; `arms_equation_check.py` (nine minutes) gives every result line of its recorded output, with its two warning lines on the error stream.
+
+## After the border list was corrected (December 18, 2026)
+
+Eight pairs were removed from `panels/borders.csv` (last section of the main `README.md`). The two scripts here that read the list, `lead_time_and_neighbors.py` and `neighbors_check.py`, were run again in the same environment, and their recorded outputs and `lead_time_and_neighbors.json` are the new ones. No other script in this folder reads the list, and their outputs are unchanged.

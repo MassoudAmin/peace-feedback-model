@@ -1,0 +1,22 @@
+(a) record under feedback u = -K x, 40 samples
+    rank of the window matrix (u, x), L = 2: 1  (m L + n = 3 needed)
+    rank of the depth-3 Hankel matrix of u: 1 of 3: not persistently exciting of order 3
+    least squares for (a, b): rank 1; minimum-norm answer a = 0.560, b = -0.280; truth a = 1.2, b = 1.0
+    every pair (a + g K, b + g) fits the record exactly; the record fixes only a - bK = 0.700 (truth 0.700)
+    test point at distance   0.1 from the recorded relation: one-step error 0.1280  (ratio 1.2800 = kappa)
+    test point at distance   1.0 from the recorded relation: one-step error 1.2800  (ratio 1.2800 = kappa)
+    test point at distance  10.0 from the recorded relation: one-step error 12.8000  (ratio 1.2800 = kappa)
+
+(b) five samples with an exciting input
+    depth-3 Hankel matrix of u is 3 x 3, rank 3: persistently exciting of order 3
+    rank of the window matrix (u, x), L = 2: 3 = m L + n = 3
+    1,000 windows of the plant, 100 times farther out than the record: largest relative distance from the span of the recorded windows 9.6e-16
+    minimum record length for order 3: T >= (m+1)(L+n) - 1 = 5
+
+(c) Chapter 13 example, gamma = 2.0, eps = 0.05, kappa = 0.3: state after 200 steps 0.25; bound (13.5) 0.25
+
+(c) Chapter 13 example, gamma = 2.0, eps = 0.05, kappa = 0.5: state after 200 steps 20; bound (13.5) inf
+    with an excited record of a linear relation the fitted model is exact off the data: kappa = 0, bound (13.5) = gamma*eps = 0.10; with noise-free data eps = 0 and the bound is 0
+(d) n = 1, m = 1: one-step window L = 2, excitation order L + n = 3, shortest record 5 samples
+(d) n = 2, m = 1: one-step window L = 3, excitation order L + n = 5, shortest record 9 samples
+(d) n = 3, m = 1: one-step window L = 4, excitation order L + n = 7, shortest record 13 samples

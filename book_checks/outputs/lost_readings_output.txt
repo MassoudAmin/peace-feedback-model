@@ -1,0 +1,14 @@
+(a) paper example A = -1.25: 0.36
+(b) a = 2: critical arrival probability = 0.7500
+    arrival probability 0.70: lower-bound sequence -> 1.052e+12   upper-bound sequence -> 3.149e+12   ((1-q)a^2 = 1.20)
+    arrival probability 0.74: lower-bound sequence -> 1.692e+08   upper-bound sequence -> 6.28e+08   ((1-q)a^2 = 1.04)
+    arrival probability 0.76: lower-bound sequence -> 25   upper-bound sequence -> 100.2   ((1-q)a^2 = 0.96)
+    arrival probability 0.80: lower-bound sequence -> 5   upper-bound sequence -> 20.25   ((1-q)a^2 = 0.80)
+    arrival probability 0.90: lower-bound sequence -> 1.667   upper-bound sequence -> 6.908   ((1-q)a^2 = 0.40)
+    Monte Carlo, mean of P_k over 200,000 runs at k = 10, 20, 30, 40:
+    q = 0.70: 89, 177, 132, 112
+    q = 0.80: 16.9, 16.5, 15, 16.6
+(c) Figure 8.2 loop, gain 1.05: sampled eigenvalue 1.00497 -> 0.0099
+    stable loop (Texas gains 0.215 to 0.43) or a reserve with eigenvalue one: bound 1 - 1/alpha^2 <= 0 -> no threshold
+(d) worst case in the one-bit example: with the bit lost at one step the operator knows only |x| <= 0.6,
+    needs u <= -0.2 and u >= 0.2 at once: a single lost reading ends the guarantee (book, Chapter 8).

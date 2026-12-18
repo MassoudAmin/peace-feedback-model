@@ -1,6 +1,5 @@
 country,neighbour
 Afghanistan,China
-Afghanistan,India
 Afghanistan,Iran
 Afghanistan,Pakistan
 Afghanistan,Tajikistan
@@ -10,7 +9,6 @@ Albania,Greece
 Albania,Kosovo
 Albania,Montenegro
 Albania,North Macedonia
-Albania,Serbia (Yugoslavia)
 Algeria,Libya
 Algeria,Mali
 Algeria,Mauritania
@@ -63,7 +61,6 @@ Benin,Nigeria
 Benin,Togo
 Bhutan,China
 Bhutan,India
-Bhutan,Myanmar (Burma)
 Bolivia,Brazil
 Bolivia,Chile
 Bolivia,Paraguay
@@ -114,7 +111,6 @@ Central African Republic,Sudan
 Chad,Libya
 Chad,Niger
 Chad,Nigeria
-Chad,South Sudan
 Chad,Sudan
 Chile,Peru
 China,India
@@ -141,7 +137,6 @@ Croatia,Hungary
 Croatia,Montenegro
 Croatia,Serbia (Yugoslavia)
 Croatia,Slovenia
-Cyprus,United Kingdom
 Czech Republic,Germany
 Czech Republic,Poland
 Czech Republic,Slovakia
@@ -179,7 +174,6 @@ France,Italy
 France,Luxembourg
 France,Monaco
 France,Spain
-France,Suriname
 France,Switzerland
 Gambia,Senegal
 Georgia,Russia (Soviet Union)
@@ -212,11 +206,9 @@ Hungary,Ukraine
 India,Myanmar (Burma)
 India,Nepal
 India,Pakistan
-India,Sri Lanka
 Indonesia,Malaysia
 Indonesia,Papua New Guinea
 Iran,Iraq
-Iran,Kuwait
 Iran,Pakistan
 Iran,Turkey
 Iran,Turkmenistan

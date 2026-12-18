@@ -15,11 +15,14 @@ Steps
   5. cross-checks that do not rest on single rows: a median regression and a Huber robust regression
      on the same within-country deviations;
   6. the arms row of code/coupled_system.py, whose sample needs a reserves figure;
-  7. the neighbor mean. panels/borders.csv lists each border once (320 pairs, the alphabetically
-     earlier country in the first column). two_more_equations.py reads the first column as the
-     country and the second as its neighbors, so each country is given only the neighbors that
-     follow it in the alphabet, and a country with none drops out. precursor_pathways.py and
-     within_country.py read the list in both directions. The fit is repeated with both directions.
+  7. the reading before the correction of December 18, 2026. panels/borders.csv lists each border once,
+     the alphabetically earlier country in the first column. Until then two_more_equations.py read the
+     first column as the country and the second as its neighbors, so each country was given only the
+     neighbors that follow it in the alphabet, and a country with none dropped out; and the list held
+     eight pairs that are not land borders between the countries' main territories today (REMOVED,
+     below). Both are corrected: the script reads the list in both directions, as precursor_pathways.py
+     and within_country.py always did, and the list has 312 pairs. Step 7 repeats the fit on the former
+     list, read one way and read both ways, so that the change in the estimate can be traced.
 The death input (violence at home) is also replaced by the as-released count, to show that the
 look-ahead in the death record does not move this equation.
 
@@ -30,11 +33,14 @@ import sys, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore')
 import statsmodels.api as sm
 XS = ['mil', 'nbr', 'ldeaths']
+REMOVED = [('Afghanistan', 'India'), ('Albania', 'Serbia (Yugoslavia)'), ('Bhutan', 'Myanmar (Burma)'), ('Chad', 'South Sudan'),
+           ('Cyprus', 'United Kingdom'), ('France', 'Suriname'), ('India', 'Sri Lanka'), ('Iran', 'Kuwait')]
 
-def build(p, both=False, drop_pairs=()):
-    """The regression table of two_more_equations.py. both=True reads the border list in both directions."""
+def build(p, both=True, former_list=False):
+    """The regression table of two_more_equations.py. both=False reads the border list one way and
+    former_list=True adds the eight removed pairs: together, the reading before the correction."""
     r = pd.read_csv('panels/panel4.csv')[['country', 'year', 'res_mo']]; b = pd.read_csv('panels/borders.csv')
-    for a_, b_ in drop_pairs: b = b[~(((b.country == a_) & (b.neighbour == b_)) | ((b.country == b_) & (b.neighbour == a_)))]
+    if former_list: b = pd.concat([b, pd.DataFrame(REMOVED, columns=['country', 'neighbour'])]).drop_duplicates().sort_values(['country', 'neighbour'])
     if both: b = pd.concat([b, b.rename(columns={'country': 'neighbour', 'neighbour': 'country'})]).drop_duplicates()
     m = p.merge(b, on='country').merge(p.rename(columns={'country': 'neighbour', 'mil': 'nmil'})[['neighbour', 'year', 'nmil']], on=['neighbour', 'year'])
     nbr = m.groupby(['country', 'year']).nmil.mean().rename('nbr').reset_index()
@@ -67,7 +73,7 @@ def heldout(label, trn, full):
 
 p = pd.read_csv('panels/panel2.csv')[['country', 'year', 'mil', 'ldeaths']]
 d = build(p); tr = d[d.year <= 2019]
-print('== 1. As shipped (two_more_equations.py prints restraint 0.660, -0.742 to -0.072 on own spending; reaction +0.072, -0.025 to +0.291)')
+print('== 1. As shipped (two_more_equations.py prints, for all country-years, -0.660, -0.741 to -0.082 on own spending; reaction +0.154, -0.017 to +0.272)')
 beta, used = report('all country-years', tr)
 
 # ---------------------------------------------------------------- 2. leave one observation out (exact)
@@ -99,7 +105,7 @@ print(f'   with Kuwait already out, leaving out one more country: m {lo_.m:.3f} 
 # ---------------------------------------------------------------- 4. the estimate with and without Kuwait 1991
 print('\n== 4. Kuwait. Military spending as a share of GDP, 1989-1995 rows of the panel:')
 kk = p[(p.country == 'Kuwait') & (p.year <= 1996)]; print('   ' + '; '.join(f'{r.year}: {r.mil:.1f}' for r in kk.itertuples()))
-nb = pd.read_csv('panels/borders.csv'); print('   land neighbors of Kuwait in panels/borders.csv:', sorted(nb[nb.country == 'Kuwait'].neighbour))
+nb = pd.read_csv('panels/borders.csv'); print('   land neighbors of Kuwait in panels/borders.csv:', sorted(set(nb[nb.country == 'Kuwait'].neighbour) | set(nb[nb.neighbour == 'Kuwait'].country)))
 isk = (tr.country == 'Kuwait')
 report('all country-years', tr)
 report('without Kuwait 1991 (the row with mil = 117)', tr[~(isk & (tr.year == 1991))])
@@ -134,23 +140,16 @@ gg = c.groupby('country'); A = np.linalg.lstsq((c[V3] - gg[V3].transform('mean')
 print(f'   {len(c)} country-years, {c.country.nunique()} countries: persistence of military spending {A[1]:.3f}, so restraint {1 - A[1]:.3f}')
 print(f'   Kuwait rows in that sample: {sorted(c[c.country == "Kuwait"].year.tolist())[:8]} ... ; Kuwait 1990 or 1991 present: {bool(((c.country == "Kuwait") & c.year.isin([1990, 1991])).any())}; largest mil in the sample {c.mil.max():.1f} ({c.loc[c.mil.idxmax(), "country"]} {int(c.loc[c.mil.idxmax(), "year"])})')
 
-# ---------------------------------------------------------------- 7. the neighbor mean read in both directions
-print('\n== 7. The border list read in both directions (each country gets all its land neighbors)')
+# ---------------------------------------------------------------- 7. the reading before the correction
+print('\n== 7. Before the correction of December 18, 2026: the former list of 320 pairs, read one way (as two_more_equations.py then did) and read both ways')
 bl = pd.read_csv('panels/borders.csv'); fwd = set(zip(bl.country, bl.neighbour))
-print(f'   panels/borders.csv: {len(bl)} rows; pairs listed in both directions: {sum((b_, a_) in fwd for a_, b_ in fwd)}; countries in the first column {bl.country.nunique()}, in either column {len(set(bl.country) | set(bl.neighbour))}')
-print(f'   neighbors of Kuwait as two_more_equations.py reads the list: {sorted(bl[bl.country == "Kuwait"].neighbour)}; in both directions: {sorted(set(bl[bl.country == "Kuwait"].neighbour) | set(bl[bl.neighbour == "Kuwait"].country))}')
-print('   the list has Iran - Kuwait, which share no land border; the fits below are given with and without that pair')
-for lab, kwargs in [('both directions', dict(both=True)), ('both directions, Iran - Kuwait pair removed', dict(both=True, drop_pairs=[('Iran', 'Kuwait')]))]:
+print(f'   panels/borders.csv now: {len(bl)} rows; pairs listed in both directions: {sum((b_, a_) in fwd for a_, b_ in fwd)}; countries in the first column {bl.country.nunique()}, in either column {len(set(bl.country) | set(bl.neighbour))}')
+print('   pairs removed from the former list: ' + '; '.join(f'{a_} - {b_}' for a_, b_ in REMOVED))
+for lab, kwargs in [('former list, one way', dict(both=False, former_list=True)), ('former list, both ways', dict(both=True, former_list=True))]:
     db = build(p, **kwargs); trb = db[db.year <= 2019]
     report(f'{lab}: all country-years', trb)
     report(f'{lab}: without Kuwait 1991', trb[~((trb.country == 'Kuwait') & (trb.year == 1991))])
     report(f'{lab}: without Kuwait', trb[trb.country != 'Kuwait'])
-    dbx = build(p[p.country != 'Kuwait'], **kwargs); trx = dbx[dbx.year <= 2019]
-    report(f'{lab}: Kuwait out of the data (also as a neighbor)', trx)
-    report(f'{lab}: without country-years above 20 percent of GDP', trb[(trb.mil <= 20) & (trb.mil1 <= 20)])
-    bb, ub = fit(trb); gb = ub.groupby('country'); Xb = (ub[XS] - gb[XS].transform('mean')).values; yb = (ub.dmil - gb.dmil.transform('mean')).values
-    qb = sm.QuantReg(yb, sm.add_constant(Xb)).fit(q=0.5); lo, hi = boot_stat(ub, lambda X_, y_: sm.QuantReg(y_, sm.add_constant(X_)).fit(q=0.5).params[1:3])
-    print(f'   {lab}: median regression, all country-years: restraint m {-qb.params[1]:.3f} ({-hi[0]:.3f} to {-lo[0]:.3f}); reaction k {qb.params[2]:+.3f} ({lo[1]:+.3f} to {hi[1]:+.3f})')
     heldout(f'{lab}, all country-years', trb, db); heldout(f'{lab}, without Kuwait', trb[trb.country != 'Kuwait'], db[db.country != 'Kuwait'])
 
 # ---------------------------------------------------------------- as-released death input

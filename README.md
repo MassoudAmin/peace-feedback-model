@@ -2,6 +2,8 @@
 
 Version 3.0, November 12, 2026. Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
 
+Additions of December 18, 2026 (no change to the Version 3.0 files): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
+
 Everything here is public. The derived panels are shipped, so the yearly results can be checked without downloading any source data. The remaining results need the public source files listed in `data/README.md`.
 
 ## Layout
@@ -12,7 +14,11 @@ panels/    derived country-year, pair-year, and survey panels
 outputs/   recorded output of the runs reported in the book
 figures/   figures of the paper and the book
 data/      empty; put the downloaded source files here (see data/README.md)
+book_checks/   added December 18, 2026: scripts, recorded outputs, and two derived records
+               for the numbers added to the book (see book_checks/README.md)
 ```
+
+Three files describe the package: this file (the Version 3.0 scripts), `README_additions.md` (the eighteen real-time scripts added to `code/`, with six panels in `panels/` and their recorded outputs in `outputs/`), and `book_checks/README.md` (thirty-five scripts, with a table that leads from each number in the book to its script and output; `book_checks/TESTED.md` records the test of each).
 
 ## Start here: results that run from the shipped panels
 
@@ -86,6 +92,56 @@ No fitted model objects are stored. Each script refits when it is run.
 ## What has been checked, and what has not
 
 On November 10, 2026, in a fresh environment, every script was compiled, and the scripts that run from the shipped panels were run. They reproduce Table 11.2 exactly, Table D.2 to within 0.01, and the counts of Tables D.11 and D.12. The scripts that need source files were run on those files when the results were first produced (September and October 2026), and their recorded output is in `outputs/`. For this release the input file names in those scripts were made uniform and matched to `data/README.md`; they have not been rerun against the source files since that change. A rebuild of the panels from the source files by a second party is the independent test that remains.
+
+## Added December 18, 2026
+
+The added files are already in place. The copy steps at the top of `README_additions.md` and under "How to add this to the repository" in `book_checks/README.md` describe how they were put here and need no action.
+
+To try them from the repository root, with no download:
+
+```
+pip install -r requirements.txt
+python3 code/realtime_inputs_check.py        # under a minute
+python3 code/silence_realtime.py
+python3 code/realtime_table_19_1.py          # about six minutes
+pip install networkx                          # used by three scripts in book_checks; not in requirements.txt
+python3 book_checks/code/delay_limit.py
+```
+
+Each prints its results; the recorded output of `code/<name>.py` is `outputs/<name>_output.txt`, and that of `book_checks/code/<name>.py` is `book_checks/outputs/<name>_output.txt`. Arguments, run times, and the downloads that some scripts need are listed in the two README files. PyTorch is optional: the gated recurrent network is skipped without it.
+
+On December 18, 2026, on a fresh copy of this repository, every script in `code/` and `book_checks/code/` compiled, and `code/realtime_inputs_check.py`, `code/silence_realtime.py` and `book_checks/code/delay_limit.py` reproduced their recorded outputs line for line.
+
+Notes:
+
+- `README_additions.md` refers to a file `RESULTS.md` for the sizes and SHA-256 values of the downloads. That file is not in this repository. The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`.
+- `README_additions.md`, under "What the shipped scripts need changed", lists four known points in the Version 3.0 files (`ucdp_family_tests2.py` block F, the border merge in `two_more_equations.py`, the binning in `fit2.py`, and the DECO workbook note for `data/README.md`). The Version 3.0 files are left as released; the added scripts `onset_coding_check.py` and `arms_equation_check.py` give the corrected counts.
+
+## Table and figure numbers
+
+The tables elsewhere in this file use the numbers of the November manuscript (Chapter 11, Appendix D). In the manuscript of December 18, 2026 the same material is in Chapters 17 to 20 and Appendix C. The correspondence, matched by caption:
+
+| November manuscript | December manuscript |
+|---|---|
+| Chapter 11 | Chapters 17 to 20 |
+| Appendix D | Appendix C |
+| Table 11.1 | Table 18.1 |
+| Table 11.2 | Table 18.2 |
+| Table D.1 | Table C.1 |
+| Table D.2 | Table C.2 |
+| Table D.4 | Table C.3 |
+| Table D.5 | Table 18.5 |
+| Table D.6 | Table 20.4 |
+| Table D.8 | Table C.5 |
+| Table D.9 | Table 19.2 |
+| Table D.10 | Table C.6 |
+| Tables D.11 and D.12 | Tables 18.3 and 18.4 |
+| Table D.13 | Table 19.3 |
+| Figure 11.3 | Figure 18.1 |
+| Figure 11.5 | Figure 17.4 |
+| Figure D.2 | Figure 19.2 |
+
+Equation numbers (11.1) to (11.5), Figure D.3, and "Chapter 15, open problem 11" are also November numbers.
 
 ## Definitions
 

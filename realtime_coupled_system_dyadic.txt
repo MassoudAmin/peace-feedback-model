@@ -1,0 +1,36 @@
+== Coupled system: 1997 country-years, 117 countries, fitted on 1991-2020
+   entry of A (row: next year; column: this year)
+   violence  <- violence  +0.547  (95 percent interval +0.417 to +0.634)
+   violence  <- arms      +0.023  (95 percent interval -0.092 to +0.133)
+   violence  <- reserves  -0.009  (95 percent interval -0.035 to +0.013)
+   arms      <- violence  -0.002  (95 percent interval -0.043 to +0.027)
+   arms      <- arms      +0.738  (95 percent interval +0.680 to +0.812)
+   arms      <- reserves  -0.003  (95 percent interval -0.012 to +0.003)
+   reserves  <- violence  +0.068  (95 percent interval +0.005 to +0.120)
+   reserves  <- arms      -0.140  (95 percent interval -0.235 to -0.017)
+   reserves  <- reserves  +0.830  (95 percent interval +0.762 to +0.882)
+   eigenvalues of A: [0.833 0.733 0.549]; largest in size 0.833 (interval 0.772 to 0.881); below 1 in 100 percent of resamples
+   largest eigenvalue of the uncoupled form: 0.835
+   half-life of the slowest mode: 3.8 years
+   loop gain violence -> arms -> reserves -> violence: -0.00000 (interval -0.00006 to +0.00010)
+   share of in-sample error removed by the cross terms: violence 0.09 percent, arms 0.04 percent, reserves 0.79 percent
+   chance of a share that large with unrelated cross series: violence 0.360, arms 0.678, reserves 0.002
+
+== Held-out, one year ahead, 2021-2024: 435 country-years
+   coupled    squared error: violence 1.053, arms 2.052, reserves 1.604
+   uncoupled  squared error: violence 1.066, arms 2.047, reserves 1.488
+   no change  squared error: violence 1.087, arms 1.561, reserves 1.820
+
+== Held-out, free run from the 2020 state through 2024: 105 countries
+   coupled    squared error: violence 1.415, arms 6.252, reserves 3.607
+   uncoupled  squared error: violence 1.400, arms 6.247, reserves 3.652
+   no change  squared error: violence 1.589, arms 5.855, reserves 6.646
+
+== Bounds on the largest eigenvalue
+   with country constants 0.833; without them 0.989; with constants, countries with 25 or more years (31 countries) 0.897
+   couplings into violence without constants: arms +0.015, reserves +0.005; into reserves: violence +0.037, arms +0.002
+
+== Violence row refitted on years with fighting under way: 351 country-years, 27 countries
+   violence  <- violence  +0.573  (95 percent interval +0.426 to +0.727)
+   violence  <- arms      -0.044  (95 percent interval -0.250 to +0.164)
+   violence  <- reserves  -0.032  (95 percent interval -0.104 to +0.033)

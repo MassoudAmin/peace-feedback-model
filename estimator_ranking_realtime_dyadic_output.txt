@@ -1,0 +1,68 @@
+death inputs: dyadic
+Onsets per window: [18, 20, 9, 11]  escalations to war per window: [7, 8, 7, 12]
+rank estimator                                                  mean onset AUC  2006-10 2011-15 2016-20 2021-24   top tenth  mean war AUC  top tenth
+1    Ensemble (mean rank of all estimators)                              0.878    0.878   0.887   0.860   0.888    33 of 58         0.942   28 of 34
+2    Kalman filter                                                       0.872    0.875   0.869   0.850   0.893    33 of 58         0.937   29 of 34
+3    Tobit Kalman filter                                                 0.869    0.882   0.875   0.848   0.870    32 of 58         0.937   29 of 34
+4    Gradient boosting                                                   0.866    0.813   0.884   0.871   0.898    31 of 58         0.938   27 of 34
+5    Random forest                                                       0.866    0.822   0.844   0.880   0.918    28 of 58         0.936   27 of 34
+6    Unscented Kalman filter                                             0.865    0.879   0.858   0.854   0.871    29 of 58         0.937   29 of 34
+7    Echo state network                                                  0.861    0.844   0.873   0.819   0.909    31 of 58         0.943   28 of 34
+8    Hurdle model                                                        0.860    0.847   0.885   0.841   0.869    34 of 58         0.943   27 of 34
+9    Logistic, same inputs as the filters                                0.856    0.869   0.857   0.825   0.872    33 of 58         0.941   27 of 34
+10   Radial-basis-function network                                       0.855    0.859   0.866   0.824   0.871    29 of 58         0.939   28 of 34
+11   Recurrent high-order neural network                                 0.852    0.844   0.865   0.820   0.880    28 of 58         0.938   28 of 34
+12   Neural network (feed-forward)                                       0.852    0.825   0.882   0.851   0.849    32 of 58         0.932   25 of 34
+13   Extended Kalman filter                                              0.848    0.876   0.847   0.845   0.826    29 of 58         0.929   27 of 34
+14   Particle filter (censored likelihood)                               0.834    0.873   0.828   0.809   0.825    32 of 58         0.907   27 of 34
+15   Logistic, history and recorded deaths below the threshold           0.833    0.838   0.828   0.805   0.859    31 of 58         0.914   27 of 34
+16   Hidden Markov model, three regimes                                  0.823    0.821   0.825   0.824   0.820    29 of 58         0.909   27 of 34
+17   Logistic, conflict history (baseline)                               0.811    0.814   0.796   0.801   0.834    26 of 58         0.914   27 of 34
+18   Wavelet preprocessing + RBF network                                 0.811    0.731   0.800   0.820   0.892    28 of 58         0.937   29 of 34
+19   Recurrent network (GRU)                                             0.793    0.688   0.845   0.756   0.880    28 of 58         0.907   25 of 34
+20   Markov chain on death bands                                         0.704    0.666   0.706   0.754   0.691    26 of 58         0.859   22 of 34
+
+Estimators within 0.02 of the best mean onset AUC (0.878): Ensemble (mean rank of all estimators); Kalman filter; Tobit Kalman filter; Gradient boosting; Random forest; Unscented Kalman filter; Echo state network; Hurdle model
+Of the 16 single estimators, 9 score below the logistic regression on the same inputs (0.856).
+
+estimator                                                    gain over conflict history (95%)    gain over the regression on the same inputs (95%)
+Ensemble (mean rank of all estimators)                              +0.067 (+0.025 to +0.119)                            +0.022 (+0.006 to +0.042)
+Kalman filter                                                       +0.060 (+0.024 to +0.109)                            +0.016 (-0.001 to +0.038)
+Tobit Kalman filter                                                 +0.057 (+0.021 to +0.103)                            +0.013 (-0.006 to +0.035)
+Gradient boosting                                                   +0.055 (+0.009 to +0.108)                            +0.011 (-0.014 to +0.044)
+Random forest                                                       +0.055 (+0.001 to +0.118)                            +0.010 (-0.016 to +0.043)
+Unscented Kalman filter                                             +0.054 (+0.018 to +0.101)                            +0.010 (-0.009 to +0.032)
+Echo state network                                                  +0.050 (-0.009 to +0.116)                            +0.005 (-0.018 to +0.029)
+Hurdle model                                                        +0.049 (+0.011 to +0.096)                            +0.004 (-0.019 to +0.030)
+Logistic, same inputs as the filters                                +0.045 (-0.003 to +0.098)
+Radial-basis-function network                                       +0.044 (-0.016 to +0.112)                            -0.001 (-0.026 to +0.024)
+Recurrent high-order neural network                                 +0.041 (-0.017 to +0.106)                            -0.004 (-0.027 to +0.019)
+Neural network (feed-forward)                                       +0.040 (-0.020 to +0.111)                            -0.004 (-0.041 to +0.033)
+Extended Kalman filter                                              +0.037 (+0.005 to +0.080)                            -0.007 (-0.038 to +0.021)
+Particle filter (censored likelihood)                               +0.022 (-0.020 to +0.067)                            -0.022 (-0.066 to +0.026)
+Logistic, history and recorded deaths below the threshold           +0.021 (+0.005 to +0.043)                            -0.023 (-0.074 to +0.021)
+Hidden Markov model, three regimes                                  +0.012 (-0.045 to +0.076)                            -0.033 (-0.072 to +0.002)
+Wavelet preprocessing + RBF network                                 -0.000 (-0.072 to +0.074)                            -0.045 (-0.092 to -0.004)
+Recurrent network (GRU)                                             -0.019 (-0.099 to +0.060)                            -0.063 (-0.118 to -0.018)
+Markov chain on death bands                                         -0.107 (-0.177 to -0.037)                            -0.151 (-0.209 to -0.098)
+
+estimator                                                  release 26.1 this version                   loss (95%)
+Ensemble (mean rank of all estimators)                            0.911        0.878    +0.033 (+0.005 to +0.071)
+Kalman filter                                                     0.900        0.872    +0.028 (+0.002 to +0.065)
+Tobit Kalman filter                                               0.904        0.869    +0.035 (+0.004 to +0.079)
+Gradient boosting                                                 0.887        0.866    +0.021 (-0.004 to +0.051)
+Random forest                                                     0.895        0.866    +0.029 (+0.003 to +0.066)
+Unscented Kalman filter                                           0.872        0.865    +0.007 (-0.002 to +0.018)
+Echo state network                                                0.892        0.861    +0.031 (-0.001 to +0.078)
+Hurdle model                                                      0.891        0.860    +0.030 (-0.001 to +0.073)
+Logistic, same inputs as the filters                              0.894        0.856    +0.039 (+0.001 to +0.091)
+Radial-basis-function network                                     0.893        0.855    +0.039 (-0.001 to +0.090)
+Recurrent high-order neural network                               0.892        0.852    +0.040 (+0.001 to +0.093)
+Neural network (feed-forward)                                     0.901        0.852    +0.049 (+0.013 to +0.097)
+Extended Kalman filter                                            0.850        0.848    +0.002 (-0.005 to +0.008)
+Particle filter (censored likelihood)                             0.885        0.834    +0.052 (+0.000 to +0.107)
+Logistic, history and recorded deaths below the threshold         0.864        0.833    +0.031 (+0.006 to +0.065)
+Hidden Markov model, three regimes                                0.877        0.823    +0.054 (+0.013 to +0.112)
+Wavelet preprocessing + RBF network                               0.853        0.811    +0.041 (-0.007 to +0.102)
+Recurrent network (GRU)                                           0.815        0.793    +0.022 (-0.013 to +0.066)
+Markov chain on death bands                                       0.765        0.704    +0.061 (+0.019 to +0.112)

@@ -1,0 +1,10 @@
+wrote panels/monthly_panel_ucdp.csv: countries 199, months 453, rows 90147; share of country-months with zero state-based deaths 0.875
+event countries outside the panel: []
+units in release 26.1: state-based 459, non-state 1001, one-sided 378; units that never reach 25 deaths in a calendar year: 0
+state-based: first active year in the Dyadic Dataset before 1989 for 54 pairs; for the other 405 it equals the first 25-death year of the event sums in 405
+non-state: first active year in the Non-State Dataset equals the first 25-death year of the event sums for 1001 of 1001 pairs; one-sided (One-sided Dataset, by actor): 378 of 378 actors
+wrote panels/pair_month.csv: 18392 pair-months with state-based deaths, 459 pairs
+wrote panels/pre_entry_events.csv: 4841 rows
+  state-based: deaths before the unit's entry month 4588 in 915 country-months (0.18 percent of all state-based deaths; 8.0 percent of country-months with state-based deaths); of these, before the first 25-death year 1805, inside it before the month of entry 2783
+  non-state  : deaths before the unit's entry month 8509 in 1141 country-months (2.08 percent of all non-state deaths; 24.8 percent of country-months with non-state deaths); of these, before the first 25-death year 3127, inside it before the month of entry 5382
+  one-sided  : deaths before the unit's entry month 5841 in 1510 country-months (0.46 percent of all one-sided deaths; 16.2 percent of country-months with one-sided deaths); of these, before the first 25-death year 2878, inside it before the month of entry 2963

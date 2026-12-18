@@ -1,0 +1,29 @@
+Last window: fit on rows through 2020, test rows 2021-2024 (onsets of 2022-2025)
+death inputs                                                                    history        + deaths                 gain (95%)   filter inputs
+release 26.1 (as published)                                                       0.834 0.917 (8 of 11)  +0.083 (-0.017 to +0.218) 0.934 (8 of 11)
+annual-release rule (Dyadic)                                                      0.834 0.859 (7 of 11)  +0.024 (-0.025 to +0.104) 0.872 (7 of 11)
+releases as published: years t and t-1 from the release that covers year t        0.834 0.860 (7 of 11)  +0.025 (-0.026 to +0.108) 0.879 (7 of 11)
+January of t+1: year t from the Candidate file (Clear events), t-1 from its release    0.834 0.891 (8 of 11)  +0.057 (-0.013 to +0.146) 0.922 (7 of 11)
+January of t+1: year t from the Candidate file (all events), t-1 from its release    0.834 0.889 (6 of 11)  +0.054 (-0.019 to +0.138) 0.915 (6 of 11)
+
+At-risk test rows 2021-2024: 645. Rows with any state-based deaths in year t: release 26.1 40; rule 37; release of year t 37; Candidate, Clear events 42; Candidate, all events 83
+Rows before the eleven test onsets, deaths of year t:
+   country                  row   release 26.1   rule   release of year t   Candidate Clear   Candidate all
+   Angola                   2023            0      0                   0                 0              21
+   Armenia                  2021           10     10                  10                 9              10
+   Benin                    2021           11      0                   0                 7               9
+   Burundi                  2022           10     10                   0                 1              88
+   Cambodia (Kampuchea)     2024            0      0                   0                 0               0
+   Haiti                    2023            0      0                   0                 3               3
+   Lebanon                  2022            0      0                   0                 0               0
+   South Sudan              2023            2      2                   2                 0              12
+   Tajikistan               2021           16     16                  16                16              16
+   Togo                     2021            0      0                   0                 0               0
+   Uganda                   2021           22      0                   6                25              32
+
+Four-window means (the Candidate files change only the test rows 2021-2024; windows 1 to 3 as in the vintage version)
+release 26.1                                       history + deaths 0.864 (36 of 58), by window 0.844 0.856 0.837 0.917;   filter inputs 0.894 (35 of 58)
+rule (Dyadic)                                      history + deaths 0.833 (31 of 58), by window 0.838 0.828 0.805 0.859;   filter inputs 0.856 (33 of 58)
+releases as published                              history + deaths 0.831 (31 of 58), by window 0.838 0.823 0.802 0.860;   filter inputs 0.853 (32 of 58)
+Candidate file, Clear events, in the last window   history + deaths 0.838 (32 of 58), by window 0.838 0.823 0.802 0.891;   filter inputs 0.864 (32 of 58)
+Candidate file, all events, in the last window     history + deaths 0.838 (30 of 58), by window 0.838 0.823 0.802 0.889;   filter inputs 0.863 (31 of 58)

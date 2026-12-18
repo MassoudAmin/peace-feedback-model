@@ -1,0 +1,176 @@
+fitted on 1991-2020: phi 0.80 per year, process variance 5.20, measurement variance 0.39
+
+== Fit period 1991-2020: 500 panels simulated from the fitted equation
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.81              0.80    0.79 to 0.81    yes
+new conflicts (25 or more after two years below)                     113               113     102 to 125     yes
+share of new conflicts that follow a year with zero deaths          0.69              0.22    0.17 to 0.27    NO
+war onsets (1,000 or more after two years below)                      62                48      39 to 56      NO
+country-years at 1,000 or more deaths                                248               129     104 to 155     NO
+P(1,000 or more next year | 0 this year), percent                   0.23              0.00    0.00 to 0.04    NO
+P(1,000 or more next year | 1-24 this year), percent                1.60              1.17    0.64 to 1.72    yes
+P(1,000 or more next year | 25-99 this year), percent               3.19              6.31    4.25 to 8.83    NO
+P(1,000 or more next year | 100-499 this year), percent             6.82             15.60   11.76 to 19.01   NO
+P(1,000 or more next year | 500-999 this year), percent            26.98             26.42   18.91 to 34.05   yes
+year-to-year correlation of log deaths, active years                0.78              0.64    0.60 to 0.68    NO
+countries with any year at 25 or more deaths                          84                74      69 to 79      NO
+4 of 12 record statistics lie inside the simulated 10-90 percent band
+
+== Held-out years 2021-2024: 500 panels simulated forward from the 2020 state
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.77              0.77    0.76 to 0.79    yes
+new conflicts (25 or more after two years below)                   13.00             13.00    9.00 to 17.00   yes
+share of new conflicts that follow a year with zero deaths          0.54              0.27    0.12 to 0.44    NO
+war onsets (1,000 or more after two years below)                    9.00             11.00    8.00 to 15.00   yes
+country-years at 1,000 or more deaths                                 43                31      23 to 39      NO
+P(1,000 or more next year | 0 this year), percent                   0.00              0.00    0.00 to 0.16    yes
+P(1,000 or more next year | 1-24 this year), percent                0.00              1.49    0.00 to 4.11    yes
+P(1,000 or more next year | 25-99 this year), percent               4.88              7.50    2.70 to 13.93   yes
+P(1,000 or more next year | 100-499 this year), percent            10.26             17.65    9.98 to 27.59   yes
+P(1,000 or more next year | 500-999 this year), percent               25                25      12 to 40      yes
+year-to-year correlation of log deaths, active years                0.78              0.63    0.54 to 0.69    NO
+countries with any year at 25 or more deaths                          42                38      34 to 42      yes
+9 of 12 record statistics lie inside the simulated 10-90 percent band
+
+second form, fitted on 1991-2020 by maximum likelihood: persistence in active years rho 0.78; shift when active +0.85; shock: 55 percent sd 0.70, 45 percent mean +0.04 sd 3.36; log-likelihood -2854
+
+== Second form, fit period 1991-2020: 500 panels
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.81              0.81    0.80 to 0.82    yes
+new conflicts (25 or more after two years below)                     113                95      86 to 105     NO
+share of new conflicts that follow a year with zero deaths          0.69              0.34    0.28 to 0.41    NO
+war onsets (1,000 or more after two years below)                      62                67      59 to 75      yes
+country-years at 1,000 or more deaths                                248               281     246 to 316     yes
+P(1,000 or more next year | 0 this year), percent                   0.23              0.06    0.02 to 0.12    NO
+P(1,000 or more next year | 1-24 this year), percent                1.60              2.95    1.94 to 4.03    NO
+P(1,000 or more next year | 25-99 this year), percent               3.19              8.16    5.64 to 10.77   NO
+P(1,000 or more next year | 100-499 this year), percent             6.82             15.14   11.87 to 18.24   NO
+P(1,000 or more next year | 500-999 this year), percent            26.98             28.95   22.66 to 36.27   yes
+year-to-year correlation of log deaths, active years                0.78              0.74    0.71 to 0.77    NO
+countries with any year at 25 or more deaths                          84                74      69 to 78      NO
+4 of 12 record statistics lie inside the simulated 10-90 percent band
+
+== Second form, held-out years 2021-2024: 500 panels simulated forward from the 2020 record
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.77              0.80    0.79 to 0.81    NO
+new conflicts (25 or more after two years below)                   13.00              8.00    5.00 to 11.00   NO
+share of new conflicts that follow a year with zero deaths          0.54              0.33    0.12 to 0.50    NO
+war onsets (1,000 or more after two years below)                    9.00             14.00   11.00 to 18.00   NO
+country-years at 1,000 or more deaths                                 43                47      37 to 57      yes
+P(1,000 or more next year | 0 this year), percent                   0.00              0.00    0.00 to 0.16    yes
+P(1,000 or more next year | 1-24 this year), percent                0.00              2.70    0.00 to 6.90    yes
+P(1,000 or more next year | 25-99 this year), percent               4.88              8.33    3.23 to 16.67   yes
+P(1,000 or more next year | 100-499 this year), percent            10.26             17.11    9.75 to 26.68   yes
+P(1,000 or more next year | 500-999 this year), percent               25                32      19 to 48      yes
+year-to-year correlation of log deaths, active years                0.78              0.69    0.62 to 0.75    NO
+countries with any year at 25 or more deaths                          42                38      35 to 41      NO
+6 of 12 record statistics lie inside the simulated 10-90 percent band
+
+third form, 3 hidden regimes, fitted on 1990-2020: log-likelihood -3448
+  regime 1: records zero in 99 percent of years; level when recorded exp(2.5) = 11 deaths; stays 99 percent; moves to 2: 0.9, 3: 0.4
+  regime 2: records zero in 15 percent of years; level when recorded exp(3.3) = 25 deaths; stays 87 percent; moves to 1: 7.5, 3: 5.4
+  regime 3: records zero in 1 percent of years; level when recorded exp(6.7) = 788 deaths; stays 92 percent; moves to 1: 3.2, 2: 5.0
+
+== Third form (3 regimes), fit period 1991-2020: 500 panels
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.81              0.80    0.78 to 0.82    yes
+new conflicts (25 or more after two years below)                     113               137     119 to 156     NO
+share of new conflicts that follow a year with zero deaths          0.69              0.58    0.52 to 0.64    NO
+war onsets (1,000 or more after two years below)                      62               114      97 to 133     NO
+country-years at 1,000 or more deaths                                248               286     238 to 331     yes
+P(1,000 or more next year | 0 this year), percent                   0.23              0.26    0.16 to 0.37    yes
+P(1,000 or more next year | 1-24 this year), percent                1.60              2.68    1.51 to 4.20    yes
+P(1,000 or more next year | 25-99 this year), percent               3.19              8.97    6.54 to 11.68   NO
+P(1,000 or more next year | 100-499 this year), percent             6.82             29.35   25.34 to 33.46   NO
+P(1,000 or more next year | 500-999 this year), percent            26.98             38.25   33.12 to 43.49   NO
+year-to-year correlation of log deaths, active years                0.78              0.53    0.49 to 0.56    NO
+countries with any year at 25 or more deaths                          84               102      93 to 110     NO
+4 of 12 record statistics lie inside the simulated 10-90 percent band
+
+== Third form (3 regimes), held-out years 2021-2024: 500 panels simulated forward from 2020
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.77              0.79    0.78 to 0.81    NO
+new conflicts (25 or more after two years below)                   13.00             20.00   15.00 to 24.00   NO
+share of new conflicts that follow a year with zero deaths          0.54              0.52    0.39 to 0.65    yes
+war onsets (1,000 or more after two years below)                    9.00             19.00   15.00 to 23.00   NO
+country-years at 1,000 or more deaths                                 43                39      31 to 47      yes
+P(1,000 or more next year | 0 this year), percent                   0.00              0.16    0.00 to 0.62    yes
+P(1,000 or more next year | 1-24 this year), percent                0.00              2.56    0.00 to 6.07    yes
+P(1,000 or more next year | 25-99 this year), percent               4.88              6.90    2.70 to 13.99   yes
+P(1,000 or more next year | 100-499 this year), percent            10.26             30.00   21.62 to 39.40   NO
+P(1,000 or more next year | 500-999 this year), percent               25                38      25 to 52      yes
+year-to-year correlation of log deaths, active years                0.78              0.54    0.45 to 0.62    NO
+countries with any year at 25 or more deaths                          42                47      43 to 52      NO
+6 of 12 record statistics lie inside the simulated 10-90 percent band
+
+third form, 4 hidden regimes, fitted on 1990-2020: log-likelihood -3350
+  regime 1: records zero in 100 percent of years; level when recorded exp(1.0) = 2 deaths; stays 99 percent; moves to 2: 0.3, 3: 0.7, 4: 0.2
+  regime 2: records zero in 78 percent of years; level when recorded exp(1.5) = 3 deaths; stays 83 percent; moves to 1: 4.0, 3: 10.8, 4: 2.0
+  regime 3: records zero in 2 percent of years; level when recorded exp(3.8) = 45 deaths; stays 73 percent; moves to 1: 4.9, 2: 15.6, 4: 6.9
+  regime 4: records zero in 1 percent of years; level when recorded exp(6.8) = 923 deaths; stays 91 percent; moves to 1: 1.6, 2: 2.2, 3: 5.6
+
+== Third form (4 regimes), fit period 1991-2020: 500 panels
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.81              0.80    0.78 to 0.83    yes
+new conflicts (25 or more after two years below)                     113               112      97 to 129     yes
+share of new conflicts that follow a year with zero deaths          0.69              0.62    0.56 to 0.67    NO
+war onsets (1,000 or more after two years below)                      62               104      87 to 120     NO
+country-years at 1,000 or more deaths                                248               282     234 to 330     yes
+P(1,000 or more next year | 0 this year), percent                   0.23              0.21    0.13 to 0.32    yes
+P(1,000 or more next year | 1-24 this year), percent                1.60              2.44    1.27 to 3.89    yes
+P(1,000 or more next year | 25-99 this year), percent               3.19              7.43    5.15 to 10.08   NO
+P(1,000 or more next year | 100-499 this year), percent             6.82             27.94   23.93 to 31.74   NO
+P(1,000 or more next year | 500-999 this year), percent            26.98             40.85   35.70 to 46.46   NO
+year-to-year correlation of log deaths, active years                0.78              0.54    0.51 to 0.57    NO
+countries with any year at 25 or more deaths                          84                89      81 to 96      yes
+6 of 12 record statistics lie inside the simulated 10-90 percent band
+
+== Third form (4 regimes), held-out years 2021-2024: 500 panels simulated forward from 2020
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.77              0.80    0.78 to 0.82    NO
+new conflicts (25 or more after two years below)                   13.00             15.00   11.00 to 19.00   yes
+share of new conflicts that follow a year with zero deaths          0.54              0.57    0.40 to 0.70    yes
+war onsets (1,000 or more after two years below)                    9.00             18.00   14.00 to 22.00   NO
+country-years at 1,000 or more deaths                                 43                41      33 to 49      yes
+P(1,000 or more next year | 0 this year), percent                   0.00              0.16    0.00 to 0.47    yes
+P(1,000 or more next year | 1-24 this year), percent                0.00              2.78    0.00 to 6.67    yes
+P(1,000 or more next year | 25-99 this year), percent               4.88              6.90    2.50 to 12.92   yes
+P(1,000 or more next year | 100-499 this year), percent            10.26             30.23   20.93 to 40.00   NO
+P(1,000 or more next year | 500-999 this year), percent               25                42      28 to 56      NO
+year-to-year correlation of log deaths, active years                0.78              0.53    0.44 to 0.61    NO
+countries with any year at 25 or more deaths                          42                44      40 to 49      yes
+7 of 12 record statistics lie inside the simulated 10-90 percent band
+
+fourth form, fitted on 1991-2020 by maximum likelihood: log-likelihood -2975; persistence in active years rho 0.59; quiet-year level calm -5.21, tense -1.38; yearly chance calm to tense 0.9 percent, tense to calm 5.4 percent; share of time tense 14 percent
+
+== Fourth form, fit period 1991-2020: 500 panels
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.81              0.79    0.78 to 0.80    NO
+new conflicts (25 or more after two years below)                     113               110     101 to 121     yes
+share of new conflicts that follow a year with zero deaths          0.69              0.33    0.27 to 0.39    NO
+war onsets (1,000 or more after two years below)                      62                79      69 to 87      NO
+country-years at 1,000 or more deaths                                248               195     171 to 221     NO
+P(1,000 or more next year | 0 this year), percent                   0.23              0.04    0.02 to 0.11    NO
+P(1,000 or more next year | 1-24 this year), percent                1.60              1.62    0.87 to 2.32    yes
+P(1,000 or more next year | 25-99 this year), percent               3.19              7.62    5.64 to 10.00   NO
+P(1,000 or more next year | 100-499 this year), percent             6.82             17.55   14.57 to 20.42   NO
+P(1,000 or more next year | 500-999 this year), percent            26.98             28.99   23.28 to 34.89   yes
+year-to-year correlation of log deaths, active years                0.78              0.60    0.57 to 0.63    NO
+countries with any year at 25 or more deaths                          84                76      71 to 80      NO
+3 of 12 record statistics lie inside the simulated 10-90 percent band
+
+== Fourth form, held-out years 2021-2024: 500 panels simulated forward from 2020
+statistic                                                         record  simulated median    10-90 percent  inside
+share of country-years with zero recorded deaths                    0.77              0.79    0.78 to 0.80    NO
+new conflicts (25 or more after two years below)                   13.00             10.00    7.00 to 13.00   yes
+share of new conflicts that follow a year with zero deaths          0.54              0.30    0.12 to 0.50    NO
+war onsets (1,000 or more after two years below)                    9.00             15.00   12.00 to 19.00   NO
+country-years at 1,000 or more deaths                                 43                38      29 to 46      yes
+P(1,000 or more next year | 0 this year), percent                   0.00              0.00    0.00 to 0.16    yes
+P(1,000 or more next year | 1-24 this year), percent                0.00              2.17    0.00 to 4.76    yes
+P(1,000 or more next year | 25-99 this year), percent               4.88              9.09    3.03 to 16.14   yes
+P(1,000 or more next year | 100-499 this year), percent            10.26             20.93   12.79 to 30.00   NO
+P(1,000 or more next year | 500-999 this year), percent               25                30      18 to 46      yes
+year-to-year correlation of log deaths, active years                0.78              0.59    0.51 to 0.67    NO
+countries with any year at 25 or more deaths                          42                40      37 to 43      yes
+7 of 12 record statistics lie inside the simulated 10-90 percent band

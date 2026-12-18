@@ -5,19 +5,19 @@ state-based: 84 onset episodes in the test windows
   conflict history and institutions          0.847 (windows 0.81-0.90)   silent months 0.846
   + recent deaths of the same kind           0.898 (windows 0.88-0.91)   silent months 0.846   step gain +0.051 (+0.022 to +0.085), 4/4
   + recent deaths of the other two kinds     0.906 (windows 0.88-0.95)   silent months 0.864   step gain +0.008 (-0.004 to +0.023), 2/4
-  + deaths in neighbouring countries         0.916 (windows 0.89-0.95)   silent months 0.877   step gain +0.010 (-0.004 to +0.026), 4/4
+  + deaths in neighbouring countries         0.915 (windows 0.88-0.95)   silent months 0.873   step gain +0.009 (-0.006 to +0.026), 4/4
 
 non-state (communal, sectarian, militia): 82 onset episodes in the test windows
   conflict history and institutions          0.811 (windows 0.74-0.85)   silent months 0.802
   + recent deaths of the same kind           0.867 (windows 0.83-0.89)   silent months 0.811   step gain +0.057 (+0.029 to +0.090), 4/4
   + recent deaths of the other two kinds     0.889 (windows 0.85-0.91)   silent months 0.838   step gain +0.021 (+0.007 to +0.038), 4/4
-  + deaths in neighbouring countries         0.888 (windows 0.85-0.92)   silent months 0.836   step gain -0.001 (-0.011 to +0.008), 1/4
+  + deaths in neighbouring countries         0.888 (windows 0.85-0.92)   silent months 0.836   step gain -0.001 (-0.010 to +0.008), 1/4
 
 one-sided (killing of civilians): 99 onset episodes in the test windows
   conflict history and institutions          0.822 (windows 0.81-0.83)   silent months 0.810
   + recent deaths of the same kind           0.877 (windows 0.86-0.90)   silent months 0.803   step gain +0.055 (+0.029 to +0.088), 4/4
   + recent deaths of the other two kinds     0.894 (windows 0.87-0.92)   silent months 0.812   step gain +0.017 (+0.004 to +0.031), 4/4
-  + deaths in neighbouring countries         0.900 (windows 0.86-0.93)   silent months 0.828   step gain +0.006 (-0.005 to +0.019), 3/4
+  + deaths in neighbouring countries         0.897 (windows 0.86-0.92)   silent months 0.811   step gain +0.003 (-0.009 to +0.017), 3/4
 
 
 B. Onset of organized violence in a province within twelve months (all three kinds summed)

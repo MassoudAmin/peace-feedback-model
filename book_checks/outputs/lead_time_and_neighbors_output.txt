@@ -31,7 +31,7 @@
   package Tobit filter: lead 1 over lead 2                           +0.0129 (+0.001 to +0.027); above zero  98.5%; sd 0.0067; limit 0.013
   package Tobit filter: lead 1 over lead 3                           +0.0104 (-0.006 to +0.029); above zero  89.1%; sd 0.0090; limit 0.018
 
-== (2) neighbours: 320 border rows read two-way; countries with at least one neighbour 158 of 199; names not in the panel: []
-  history alone              0.8112 (26 of 58) -> with neighbours' deaths 0.8845 (31 of 58): +0.0733 (+0.034 to +0.117); above zero 100.0%; limit 0.042
-  history + small violence   0.8325 (31 of 58) -> with neighbours' deaths 0.8965 (35 of 58): +0.0640 (+0.025 to +0.107); above zero 100.0%; limit 0.041
-  logistic, all inputs       0.8558 (33 of 58) -> with neighbours' deaths 0.8953 (38 of 58): +0.0395 (+0.004 to +0.082); above zero 98.5%; limit 0.039
+== (2) neighbours: 312 border rows read two-way; countries with at least one neighbour 156 of 199; names not in the panel: []
+  history alone              0.8112 (26 of 58) -> with neighbours' deaths 0.8877 (31 of 58): +0.0765 (+0.037 to +0.121); above zero 100.0%; limit 0.042
+  history + small violence   0.8325 (31 of 58) -> with neighbours' deaths 0.8995 (36 of 58): +0.0670 (+0.028 to +0.111); above zero 100.0%; limit 0.041
+  logistic, all inputs       0.8558 (33 of 58) -> with neighbours' deaths 0.8978 (38 of 58): +0.0420 (+0.007 to +0.084); above zero 99.1%; limit 0.039

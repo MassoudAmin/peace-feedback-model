@@ -1,0 +1,22 @@
+== (1) Proposition 19.1(c): closed form against Monte Carlo (2,000,000 draws per case)
+    xp    Pp     r       a       b | mean: formula Monte Carlo | var: formula Monte Carlo |     kept
+  -6.0   5.0   0.5    -inf    0.00 |       -6.0324     -6.0324 |       4.8222      4.8239 |  1989567
+  -1.0   5.0   0.5    -inf    0.00 |       -2.1677     -2.1666 |       2.5749      2.5765 |  1328732
+  -1.0   5.0   0.5    -inf    3.22 |       -1.1749     -1.1737 |       4.2984      4.2975 |  1928104
+   2.0   5.0   0.5    -inf    3.22 |        0.9360      0.9351 |       2.6888      2.6876 |  1397287
+   4.0   3.0   0.3    -inf    3.22 |        2.1995      2.2014 |       1.0367      1.0346 |   665592
+   2.0   5.0   0.5    1.79    3.40 |        2.5213      2.5206 |       0.6299      0.6290 |   520787
+   0.0   2.0   0.1    0.69    3.26 |        1.4711      1.4708 |       0.4537      0.4534 |   608706
+   3.0   1.0   1.0    2.90    3.10 |        3.0000      3.0012 |       0.5008      0.5006 |   112698
+   1.0   4.0   0.6    0.50     inf |        2.2228      2.2236 |       1.9732      1.9735 |  1183505
+largest gap between formula and Monte Carlo mean, in Monte Carlo standard errors: 1.52
+limit a = b = 2.0 with xp = 1.0, Pp = 5.0, r = 0.5: mean 1.909091 (Kalman 1.909091); variance 0.454546 (Kalman 0.454545)
+
+== (2) known-truth test: 199 countries, 34 years, package parameters fitted through 2020 on the real-time record: phi 0.822, q 4.88, r 0.45
+mean per replication: at-risk rows 5882, onsets 126.0; at-risk rows with a small count the real-time record does not show 288, onsets among them 40.1
+  floor-zero Tobit filter, real-time record        onset AUC 0.8993 (se 0.0020);  among rows with a zero in real time 0.8531;  RMSE of the state on at-risk rows 3.477
+  observer of Proposition 19.1, real-time record   onset AUC 0.9068 (se 0.0021);  among rows with a zero in real time 0.8668;  RMSE of the state on at-risk rows 3.423
+  floor-zero Tobit filter, complete record         onset AUC 0.9379 (se 0.0016);  among rows with a zero in real time 0.9282;  RMSE of the state on at-risk rows 3.181
+  Proposition 19.1 observer minus floor-zero filter, real-time record: +0.0075 (se 0.0006); positive in 39 of 40 replications
+  complete record minus Proposition 19.1 observer on the real-time record: +0.0311 (se 0.0012); positive in 40 of 40 replications
+  same first difference among rows with a zero in real time: +0.0138 (se 0.0012)

@@ -1,0 +1,13 @@
+
+== Arms equation: 2671 country-years, 108 countries, fitted on changes 1991-2020
+   own spending (minus restraint m)               -0.661   (95 percent interval -0.743 to -0.073)
+   neighbors' spending (reaction k)               +0.072   (95 percent interval -0.025 to +0.285)
+   violence at home                               +0.119   (95 percent interval +0.001 to +0.193)
+   held-out changes 2021-2024: 387 country-years; squared error 0.562 against 0.396 for a forecast of no change beyond the country mean (-42 percent)
+   restraint m 0.661, reaction k 0.072; m exceeds k in 99 percent of resamples; reaction k above zero in 85 percent
+
+== Reserve equation: 2002 country-years, 117 countries, fitted on changes 1991-2020
+   own reserves (minus adjustment a)              -0.171   (95 percent interval -0.238 to -0.107)
+   military spending (minus kappa)                -0.151   (95 percent interval -0.250 to -0.032)
+   violence at home (minus theta)                 +0.077   (95 percent interval +0.014 to +0.130)
+   held-out changes 2021-2024: 435 country-years; squared error 1.898 against 2.239 for a forecast of no change beyond the country mean (+15 percent)

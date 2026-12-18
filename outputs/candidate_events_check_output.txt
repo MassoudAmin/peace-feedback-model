@@ -1,0 +1,73 @@
+Candidate GEDEvent_v20_01_20_12.csv: 12963 events, 7893 state-based dated 2020, 49046 deaths; code_status Clear in 92% of them; countries not in the panel: []
+Candidate GEDEvent_v21_01_21_12.csv: 17407 events, 9972 state-based dated 2021, 88546 deaths; code_status Clear in 89% of them; countries not in the panel: []
+Candidate GEDEvent_v22_01_22_12.csv: 17646 events, 10674 state-based dated 2022, 195828 deaths; code_status Clear in 92% of them; countries not in the panel: []
+Candidate GEDEvent_v23_01_23_12.csv: 25256 events, 15984 state-based dated 2023, 130597 deaths; code_status Clear in 95% of them; countries not in the panel: []
+Candidate GEDEvent_v24_01_24_12.csv: 30210 events, 21197 state-based dated 2024, 126710 deaths; code_status Clear in 95% of them; countries not in the panel: []
+
+== A. pair-country-years 2020-2024 hidden by the annual-release rule: 25, deaths in the complete record 231
+   the year-end Candidate file shows deaths for the same pair, country and year in 13 of 25; deaths shown 171 (code_status Clear: 157)
+   share of the hidden deaths carried in real time: sum of min(candidate, complete) / complete = 111 / 231 = 0.481
+      2020: 5 hidden pair-country-years, 35 deaths; Candidate shows some in 2, 6 deaths
+      2021: 8 hidden pair-country-years, 90 deaths; Candidate shows some in 4, 48 deaths
+      2022: 4 hidden pair-country-years, 38 deaths; Candidate shows some in 4, 37 deaths
+      2023: 5 hidden pair-country-years, 41 deaths; Candidate shows some in 3, 20 deaths
+      2024: 3 hidden pair-country-years, 27 deaths; Candidate shows some in 0, 0 deaths
+ pair                                                 name                  country  year  complete  candidate  candidate_clear  first25
+16685                           Government of Benin - JNIM                    Benin  2020         1          0                0     2022
+17249  Government of Colombia - FARC - Segunda Marquetalia                 Colombia  2020         5          0                0     2024
+16129 Government of DR Congo (Zaire) - Mayi Mayi Kyandenga         DR Congo (Zaire)  2020        23          0                0     2022
+15174                           Government of Niger - JNIM                    Niger  2020         2          2                2     2021
+16617              Government of Yemen (North Yemen) - STC      Yemen (North Yemen)  2020         4          4                4     2025
+16685                           Government of Benin - JNIM                    Benin  2021        11          9                7     2022
+17249  Government of Colombia - FARC - Segunda Marquetalia                 Colombia  2021        18          0                0     2024
+16129 Government of DR Congo (Zaire) - Mayi Mayi Kyandenga         DR Congo (Zaire)  2021        15          0                0     2022
+16823                Government of DR Congo (Zaire) - FABB         DR Congo (Zaire)  2021         6          0                0     2022
+16920                         Government of Ethiopia - GLF                 Ethiopia  2021         3          3                0     2022
+10988                  Government of Myanmar (Burma) - CNF          Myanmar (Burma)  2021        14         68               62     2023
+16938                            Government of Uganda - IS                   Uganda  2021        22         22               19     2022
+17249  Government of Colombia - FARC - Segunda Marquetalia                Venezuela  2021         1          0                0     2024
+12291   Government of Afghanistan - Government of Pakistan              Afghanistan  2022         7          6                6     2024
+17249  Government of Colombia - FARC - Segunda Marquetalia                 Colombia  2022        11         17               17     2024
+10988                  Government of Myanmar (Burma) - CNF          Myanmar (Burma)  2022        11         11               11     2023
+12291   Government of Afghanistan - Government of Pakistan                 Pakistan  2022         9          9                9     2024
+12291   Government of Afghanistan - Government of Pakistan              Afghanistan  2023        15         15               15     2024
+17249  Government of Colombia - FARC - Segunda Marquetalia                 Colombia  2023         3          3                3     2024
+17740                 Government of DR Congo (Zaire) - AFC         DR Congo (Zaire)  2023         4          0                0     2024
+12291   Government of Afghanistan - Government of Pakistan                 Pakistan  2023         2          2                2     2024
+17738 Government of United Kingdom, Government of Unite...      Yemen (North Yemen)  2023        17          0                0     2024
+18304       Government of Central African Republic - CPC-F Central African Republic  2024        13          0                0     2025
+18128                        Government of Colombia - EMBF                 Colombia  2024         7          0                0     2025
+18195 Government of Israel - Government of Yemen (North...      Yemen (North Yemen)  2024         7          0                0     2025
+
+Candidate state-based deaths 2020-2024 in pairs that are not in GED 26.1 at all: 8801 deaths in 189 country-years (placeholder or never-included pairs)
+
+== B. last window: 645 at-risk rows, 11 onsets
+   rows whose rule-based inputs differ from release 26.1: 4 (onset rows 2); rows the Candidate deaths change: 94 (onset rows 6); both: 4
+      Angola                   row 2023 onset 1: deaths in t: rule 0, +candidate 21, release 26.1 0;  in t-1: rule 20, +candidate 20, release 26.1 20
+      Benin                    row 2021 onset 1: deaths in t: rule 0, +candidate 9, release 26.1 11;  in t-1: rule 0, +candidate 0, release 26.1 1
+      Burundi                  row 2022 onset 1: deaths in t: rule 10, +candidate 93, release 26.1 10;  in t-1: rule 24, +candidate 67, release 26.1 24
+      Haiti                    row 2023 onset 1: deaths in t: rule 0, +candidate 3, release 26.1 0;  in t-1: rule 0, +candidate 0, release 26.1 0
+      South Sudan              row 2023 onset 1: deaths in t: rule 2, +candidate 12, release 26.1 2;  in t-1: rule 23, +candidate 48, release 26.1 23
+      Uganda                   row 2021 onset 1: deaths in t: rule 0, +candidate 26, release 26.1 22;  in t-1: rule 0, +candidate 0, release 26.1 0
+      Venezuela                row 2021 onset 0: deaths in t: rule 0, +candidate 11, release 26.1 1;  in t-1: rule 0, +candidate 4, release 26.1 0
+      Venezuela                row 2022 onset 0: deaths in t: rule 0, +candidate 5, release 26.1 0;  in t-1: rule 0, +candidate 11, release 26.1 1
+   quiet at-risk rows to which the Candidate deaths add something: 88 of 634
+
+   model                                                                                 AUC  top tenth
+   history alone                                                                      0.8344   7 of 11
+   history + small violence, rule-based real-time record                              0.8588   7 of 11
+     the same model, test inputs + Candidate deaths of pairs not yet included         0.8887   6 of 11
+     the same model, test inputs from release 26.1                                    0.8963   7 of 11
+   history + small violence, fitted and scored on release 26.1 (published row)        0.9173   8 of 11
+   package Tobit filter, rule-based real-time record                                  0.8695   7 of 11
+     the same filter, last two readings + Candidate deaths                            0.9233   7 of 11
+
+   Candidate deaths added to the rule-based record (small-violence model)             +0.0299 (-0.018 to +0.095), above zero in 85.5% of 10000 draws
+   release 26.1 test inputs over the rule-based record, same fitted model             +0.0376 (-0.001 to +0.118), above zero in 86.2% of 10000 draws
+   release 26.1 test inputs over the Candidate-augmented record, same fitted model    +0.0077 (-0.024 to +0.038), above zero in 69.3% of 10000 draws
+   published row over the rule-based row                                              +0.0585 (-0.003 to +0.164), above zero in 94.7% of 10000 draws
+   Candidate deaths added to the rule-based record (Tobit filter)                     +0.0538 (-0.031 to +0.192), above zero in 76.6% of 10000 draws
+   small violence (rule-based) over history alone, this window                        +0.0244 (-0.025 to +0.107), above zero in 67.9% of 10000 draws
+   small violence (rule-based + Candidate) over history alone, this window            +0.0543 (-0.017 to +0.145), above zero in 91.8% of 10000 draws
+
+   share of the AUC lost to the rule that the Candidate deaths restore, last window, same fitted model: 0.80

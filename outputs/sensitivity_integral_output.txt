@@ -1,0 +1,21 @@
+(1),(2)  K, d : Bode integral (should be 0) ; crossover period (disturbances slower than this are reduced) ; peak amplification and its period
+  K=0.500 d=0 : integral -1.34e-16 ; crossover period 8.69 periods ; peak |S| = 1.33 at period 2.00 ; share of frequencies amplified 0.77
+  K=1.000 d=0 : integral -1.41e-16 ; crossover period 6.00 periods ; peak |S| = 2.00 at period 2.00 ; share of frequencies amplified 0.67
+  K=1.500 d=0 : integral +0.00e+00 ; crossover period 4.77 periods ; peak |S| = 4.00 at period 2.00 ; share of frequencies amplified 0.58
+  K=0.250 d=1 : integral -7.83e-17 ; crossover period 21.37 periods ; peak |S| = 1.41 at period 8.69 ; share of frequencies amplified 0.56
+  K=0.500 d=1 : integral -4.12e-17 ; crossover period 14.82 periods ; peak |S| = 2.20 at period 7.24 ; share of frequencies amplified 0.50
+  K=0.900 d=1 : integral -1.86e-17 ; crossover period 10.65 periods ; peak |S| = 11.45 at period 6.18 ; share of frequencies amplified 0.42
+  K=0.148 d=2 : integral -9.61e-15 ; crossover period 35.92 periods ; peak |S| = 1.40 at period 14.76 ; share of frequencies amplified 0.53
+  K=0.250 d=2 : integral +5.30e-17 ; crossover period 27.30 periods ; peak |S| = 1.84 at period 12.83 ; share of frequencies amplified 0.50
+  K=0.500 d=2 : integral +1.96e-14 ; crossover period 18.66 periods ; peak |S| = 6.03 at period 10.62 ; share of frequencies amplified 0.45
+  K=0.600 d=2 : integral -1.04e-15 ; crossover period 16.77 periods ; peak |S| = 40.13 at period 10.08 ; share of frequencies amplified 0.43
+
+(1') an unstable loop gains nothing: K=0.7, d=2 (beyond the limit 0.618): Jensen gives sum of ln|closed-loop poles outside the circle| subtracted
+   closed-loop poles [ 0.8256+0.6273j  0.8256-0.6273j -0.6511+0.j    ]  -> formula does not apply (loop unstable)
+
+(3) standing gap for a rising target, rule (24.4), report current (d=0) and one period old (d=1)
+  K=0.50 d=0 slope r=1.0 : gap after 399 periods = 2.0000 ; r/K = 2.0000 ; constant target gap -> 0
+  K=0.50 d=1 slope r=1.0 : gap after 399 periods = 2.0000 ; r/K = 2.0000 ; constant target gap -> 0
+  K=0.25 d=2 slope r=1.0 : gap after 399 periods = 4.0000 ; r/K = 4.0000 ; constant target gap -> 0
+  K=1.00 d=0 slope r=1.0 : gap after 399 periods = 1.0000 ; r/K = 1.0000 ; constant target gap -> 0
+  with a second sum (K=0.5, Ki=0.1): gap after 399 periods = 0.00e+00

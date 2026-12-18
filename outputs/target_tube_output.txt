@@ -1,0 +1,29 @@
+(a) state measured: largest band kept for ever (the viability kernel of the tube |x| <= 1)
+    dbar = 0.00: kernel |x| <= 1.0000   (closed form 1 - dbar = 1.0000)
+    dbar = 0.10: kernel |x| <= 0.9000   (closed form 1 - dbar = 0.9000)
+    dbar = 0.20: kernel |x| <= 0.8000   (closed form 1 - dbar = 0.8000)
+    dbar = 0.25: kernel |x| <= 0.7500   (closed form 1 - dbar = 0.7500)
+    dbar = 0.50: kernel |x| <= 0.5000   (closed form 1 - dbar = 0.5000)
+(b) a reading of N cells per step: bands [-c, c] of possible states that can be kept for ever
+    N = 2 (1.000 bits), dbar = 0.00: 0.000 <= c <= 1.000
+    N = 2 (1.000 bits), dbar = 0.10: none
+    N = 2 (1.000 bits), dbar = 0.20: none
+    N = 2 (1.000 bits), dbar = 0.25: none
+    N = 3 (1.585 bits), dbar = 0.00: 0.000 <= c <= 1.000
+    N = 3 (1.585 bits), dbar = 0.10: 0.300 <= c <= 0.900
+    N = 3 (1.585 bits), dbar = 0.20: 0.600 <= c <= 0.800
+    N = 3 (1.585 bits), dbar = 0.25: 0.750 <= c <= 0.750
+    N = 4 (2.000 bits), dbar = 0.00: 0.000 <= c <= 1.000
+    N = 4 (2.000 bits), dbar = 0.10: 0.200 <= c <= 0.900
+    N = 4 (2.000 bits), dbar = 0.20: 0.400 <= c <= 0.800
+    N = 4 (2.000 bits), dbar = 0.25: 0.500 <= c <= 0.750
+    N = 8 (3.000 bits), dbar = 0.00: 0.000 <= c <= 1.000
+    N = 8 (3.000 bits), dbar = 0.10: 0.133 <= c <= 0.900
+    N = 8 (3.000 bits), dbar = 0.20: 0.267 <= c <= 0.800
+    N = 8 (3.000 bits), dbar = 0.25: 0.333 <= c <= 0.750
+(c) no reading: a band of half-width c becomes 2c + dbar after one step whatever u; no band of positive width is kept
+    from the book's band 0.6 with dbar = 0: outside the limit after 1 step (2 x 0.6 = 1.2 > 1)
+
+Reading of the result: with no disturbance, one bit per step keeps every band up to c = 1, the whole kernel of the
+fully measured problem. In the sense of Bertsekas and Rhodes (1973) the sign of x is sufficiently informative there:
+a finer sensor adds nothing to the set that can be guaranteed. In Theorem 8.3's class the empty reading is.

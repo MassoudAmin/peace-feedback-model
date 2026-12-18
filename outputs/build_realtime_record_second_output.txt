@@ -1,0 +1,66 @@
+[panel] pairs 459, countries 199; pair deaths and panel deaths have the same world total in every year 1990-2024 (sum 2364915)
+[panel] every pair name starts with "Government of <country>"; pairs with a government on both sides: 19; side A with more than one government: 2
+[panel] country-years 1990-2024: 6965; panel deaths equal the sum of home-mapped pair deaths in 6290; panel larger in 334; smaller in 341
+[panel] country-years with 1-24 panel deaths: 334; reconciled exactly by the home rule: 197
+[raw] GED 26.1: 417968 events, 292121 state-based (type_of_violence 1), 459 pairs, 2574474 deaths (best), years 1989-2025
+[raw] Country-Year 26.1 rows 7132; my GED aggregation (state-based, sum of best by country and year) equals sb_total_deaths_best in 7132 of 7132 rows; totals 2574474 and 2574474
+[raw] panel2 rows 6766: with a Country-Year row 6591, all equal: True; without a Country-Year row 175, panel deaths in those rows sum to 0
+[raw] GED pair-year sums equal the shipped pair panel in every cell, and GED country-year sums equal the panel death columns in every cell 1990-2024
+[raw] share of deaths 1990-2024 that GED locates in the pair's home country: 0.8316 (398292 deaths elsewhere)
+[raw] Dyadic 26.1: 3518 pair-years, 697 pairs, 1946-2025; pair-years from 1989 on: 2081; GED pair-years with >= 25 deaths: 2081; the two sets are identical: True
+[first25] Dyadic first year before 1989: 54 pairs; equal to the panel-strict year: 405; other: 0
+[first25] strict   : pairs with deaths in 1990-2024 before first25: 116, such deaths 1933; pairs treated differently from dyadic: 6
+[first25] lenient  : pairs with deaths in 1990-2024 before first25: 106, such deaths 1667; pairs treated differently from dyadic: 10
+[first25] lenient91: pairs with deaths in 1990-2024 before first25: 103, such deaths 1585; pairs treated differently from dyadic: 13
+[first25] dyadic   : pairs with deaths in 1990-2024 before first25: 110, such deaths 1731; pairs treated differently from dyadic: 0
+[first25] pairs hidden for some years under strict but established before 1989 in the Dyadic file:
+        628 Government of Indonesia - OPM                                dyadic first year 1965, panel-strict 2018, deaths before 52
+        634 Government of Cambodia (Kampuchea) - Government of Thailand  dyadic first year 1977, panel-strict 2011, deaths before 23
+        649 Government of Israel - Government of Syria                   dyadic first year 1967, panel-strict 2025, deaths before 91
+        720 Government of Indonesia - CNRT                               dyadic first year 1975, panel-strict 1992, deaths before 2
+        763 Government of Spain - ETA                                    dyadic first year 1978, panel-strict 1991, deaths before 19
+        768 Government of India - PLA                                    dyadic first year 1982, panel-strict 1995, deaths before 15
+[first25] pairs that lenient treats as established from the start but the Dyadic file first lists in 1989 or later (their early deaths are look-ahead that lenient leaves in):
+        451 Government of India - PWG                                    dyadic first year 1991, deaths before 7
+        477 Government of Israel - Hamas                                 dyadic first year 1993, deaths before 29
+        595 Government of Burundi - Frolina                              dyadic first year 1997, deaths before 12
+        822 Government of Turkey - DHKP-C                                dyadic first year 1991, deaths before 7
+        827 Government of Algeria - Takfir wa'l Hijra                    dyadic first year 1991, deaths before 1
+      11990 Government of China - ETIM                                   dyadic first year 2008, deaths before 23
+      16900 Government of Turkey - TKP-ML                                dyadic first year 2000, deaths before 114
+[build] location home first25 strict   : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 29, in 8 country-years; country-years whose own-year count changes at its own vintage: 215 (deaths removed 1901)
+[build] location ged  first25 strict   : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 0, in 0 country-years; country-years whose own-year count changes at its own vintage: 232 (deaths removed 1933)
+[build] location home first25 lenient  : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 24, in 7 country-years; country-years whose own-year count changes at its own vintage: 187 (deaths removed 1636)
+[build] location ged  first25 lenient  : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 0, in 0 country-years; country-years whose own-year count changes at its own vintage: 203 (deaths removed 1667)
+[build] location home first25 lenient91: country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 24, in 7 country-years; country-years whose own-year count changes at its own vintage: 175 (deaths removed 1554)
+[build] location ged  first25 lenient91: country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 0, in 0 country-years; country-years whose own-year count changes at its own vintage: 188 (deaths removed 1585)
+[build] location home first25 dyadic   : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 29, in 8 country-years; country-years whose own-year count changes at its own vintage: 191 (deaths removed 1699)
+[build] location ged  first25 dyadic   : country-year-vintage cells where the hidden deaths exceed the panel count (cleaned count set to 0): 0, in 0 country-years; country-years whose own-year count changes at its own vintage: 205 (deaths removed 1731)
+written book_checks/data/realtime_record_second.npz
+[location] first25 strict: deaths 1990-2024 recorded before the pair's first25: 1933; GED locates 208 of them outside the home country (40 pair-years)
+[location] first25 dyadic: deaths 1990-2024 recorded before the pair's first25: 1731; GED locates 102 of them outside the home country (25 pair-years)
+      (np.int64(478), 'Government of Israel - PIJ', np.int64(1992), np.int64(8), np.int64(1), 'Lebanon 1')
+      (np.int64(478), 'Government of Israel - PIJ', np.int64(1993), np.int64(8), np.int64(1), 'Lebanon 1')
+      (np.int64(478), 'Government of Israel - PIJ', np.int64(1994), np.int64(10), np.int64(3), 'Lebanon 3')
+      (np.int64(755), 'Government of Iran - Jondullah', np.int64(2005), np.int64(10), np.int64(9), 'Pakistan 9')
+      (np.int64(11798), 'Government of Burundi - FNL-Ubugabo-Burihabwa', np.int64(2012), np.int64(1), np.int64(1), 'DR Congo (Zaire) 1')
+      (np.int64(11798), 'Government of Burundi - FNL-Ubugabo-Burihabwa', np.int64(2014), np.int64(16), np.int64(11), 'DR Congo (Zaire) 11')
+      (np.int64(11798), 'Government of Burundi - FNL-Ubugabo-Burihabwa', np.int64(2017), np.int64(7), np.int64(2), 'DR Congo (Zaire) 2')
+      (np.int64(11990), 'Government of China - ETIM', np.int64(2003), np.int64(1), np.int64(1), 'Pakistan 1')
+      (np.int64(12291), 'Government of Afghanistan - Government of Pakistan', np.int64(2005), np.int64(15), np.int64(15), 'Pakistan 15')
+      (np.int64(12291), 'Government of Afghanistan - Government of Pakistan', np.int64(2007), np.int64(14), np.int64(2), 'Pakistan 2')
+      (np.int64(12291), 'Government of Afghanistan - Government of Pakistan', np.int64(2012), np.int64(1), np.int64(1), 'Pakistan 1')
+      (np.int64(12291), 'Government of Afghanistan - Government of Pakistan', np.int64(2022), np.int64(16), np.int64(9), 'Pakistan 9')
+      (np.int64(12291), 'Government of Afghanistan - Government of Pakistan', np.int64(2023), np.int64(17), np.int64(2), 'Pakistan 2')
+      (np.int64(12556), 'Government of Iran - Jaish al-Adl', np.int64(2017), np.int64(17), np.int64(1), 'Pakistan 1')
+      (np.int64(14117), 'Government of Russia (Soviet Union) - Government of Ukr', np.int64(2014), np.int64(3), np.int64(3), 'Ukraine 3')
+      (np.int64(14117), 'Government of Russia (Soviet Union) - Government of Ukr', np.int64(2016), np.int64(2), np.int64(2), 'Ukraine 2')
+      (np.int64(14236), 'Government of Kyrgyzstan - Government of Tajikistan', np.int64(2014), np.int64(3), np.int64(3), 'Tajikistan 3')
+      (np.int64(14236), 'Government of Kyrgyzstan - Government of Tajikistan', np.int64(2019), np.int64(4), np.int64(4), 'Tajikistan 4')
+      (np.int64(14842), 'Government of Burundi - RED-TABARA', np.int64(2012), np.int64(10), np.int64(1), 'DR Congo (Zaire) 1')
+      (np.int64(15633), 'Government of Iran - Government of Israel', np.int64(2017), np.int64(2), np.int64(2), 'Syria 2')
+      (np.int64(15993), 'Government of Angola - FLEC-FAC-TN', np.int64(2011), np.int64(2), np.int64(1), 'Congo 1')
+      (np.int64(15993), 'Government of Angola - FLEC-FAC-TN', np.int64(2012), np.int64(2), np.int64(2), 'Congo 2')
+      (np.int64(17249), 'Government of Colombia - FARC - Segunda Marquetalia', np.int64(2021), np.int64(19), np.int64(1), 'Venezuela 1')
+      (np.int64(17738), 'Government of United Kingdom, Government of United Stat', np.int64(2023), np.int64(17), np.int64(17), 'Yemen (North Yemen) 17')
+      (np.int64(18195), 'Government of Israel - Government of Yemen (North Yemen', np.int64(2024), np.int64(7), np.int64(7), 'Yemen (North Yemen) 7')

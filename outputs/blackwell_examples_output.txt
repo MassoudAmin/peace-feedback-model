@@ -1,0 +1,26 @@
+Value of information, equation (23.2), in the units of Exercise 23.1
+test                    q=0.3, Lw=  100  q=0.1, Lw=  100  q=0.3, Lw=   15
+perfect                          14.000            8.000            0.000
+garbled (9 in 10)                10.200            5.400           -0.000
+A (never misses)                  9.800            2.600            0.000
+B (no false alarm)                6.800            5.600            0.000
+frozen screen                     0.000            0.000            0.000
+
+Garbling relations (Blackwell): is the second a garbling of the first?
+  garbled (9 in 10)    a garbling of perfect             : True
+  perfect              a garbling of garbled (9 in 10)   : False
+  A (never misses)     a garbling of perfect             : True
+  B (no false alarm)   a garbling of perfect             : True
+  B (no false alarm)   a garbling of A (never misses)    : False
+  A (never misses)     a garbling of B (no false alarm)  : False
+  frozen screen        a garbling of garbled (9 in 10)   : True
+  garbled (9 in 10)    a garbling of A (never misses)    : False
+  garbled (9 in 10)    a garbling of B (no false alarm)  : False
+  A (never misses)     a garbling of garbled (9 in 10)   : False
+  B (no false alarm)   a garbling of garbled (9 in 10)   : False
+
+20,000 random decision problems (random prior, three actions, random losses):
+  largest (expected loss with the finer test) - (expected loss with the coarser), garbled vs perfect: 1.42e-14  (never positive)
+  largest (expected loss with the finer test) - (expected loss with the coarser), A vs perfect: 1.42e-14  (never positive)
+  largest (expected loss with the finer test) - (expected loss with the coarser), B vs perfect: 1.42e-14  (never positive)
+  A does strictly worse than B in 6688 problems and strictly better or equal in 13312: no order between A and B

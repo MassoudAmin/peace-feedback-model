@@ -1,0 +1,57 @@
+net open-loop persistence a = b2 - b4*T = 0.220 ; own gain b2 = 0.25 ; rule of thumb (17.11): 1/max(b2,c2h) = 4.0 rounds
+
+(2) local bound a < 2 sin(pi/(2(2d+1)))
+  total delay d=2: limit 0.6180  a=0.22 -> stable ; spectral radius 0.7445 ; with own gain 0.25: stable
+  total delay d=3: limit 0.4450  a=0.22 -> stable ; spectral radius 0.8670 ; with own gain 0.25: stable
+  total delay d=4: limit 0.3473  a=0.22 -> stable ; spectral radius 0.9306 ; with own gain 0.25: stable
+  total delay d=5: limit 0.2846  a=0.22 -> stable ; spectral radius 0.9673 ; with own gain 0.25: stable
+  total delay d=6: limit 0.2411  a=0.22 -> stable ; spectral radius 0.9900 ; with own gain 0.25: UNSTABLE
+  total delay d=7: limit 0.2091  a=0.22 -> UNSTABLE ; spectral radius 1.0049 ; with own gain 0.25: UNSTABLE
+  total delay d=8: limit 0.1845  a=0.22 -> UNSTABLE ; spectral radius 1.0149 ; with own gain 0.25: UNSTABLE
+  total delay d=9: limit 0.1652  a=0.22 -> UNSTABLE ; spectral radius 1.0219 ; with own gain 0.25: UNSTABLE
+  largest stable whole delay: net gain 0.22 -> 6 rounds ; own gain 0.25 -> 5 rounds
+
+(3) full linearization of (V, F) with the observation y = chi V(t - tau_d) + (1 - chi) F(t), u = K y(t - tau_a), no shocks, arms at zero
+  chi = 0.9, K = 1.5, tau_d = 1
+    total delay 2: spectral radius 0.7659 stable (V* = 0.401)
+    total delay 3: spectral radius 0.8719 stable (V* = 0.401)
+    total delay 4: spectral radius 0.9322 stable (V* = 0.401)
+    total delay 5: spectral radius 0.9678 stable (V* = 0.401)
+    total delay 6: spectral radius 0.9900 stable (V* = 0.401)
+    total delay 7: spectral radius 1.0046 UNSTABLE (V* = 0.401)
+    total delay 8: spectral radius 1.0145 UNSTABLE (V* = 0.401)
+    total delay 9: spectral radius 1.0215 UNSTABLE (V* = 0.401)
+  chi = 1.0, K = 1.5, tau_d = 1
+    total delay 2: spectral radius 0.7445 stable (V* = 0.407)
+    total delay 3: spectral radius 0.8670 stable (V* = 0.407)
+    total delay 4: spectral radius 0.9306 stable (V* = 0.407)
+    total delay 5: spectral radius 0.9673 stable (V* = 0.407)
+    total delay 6: spectral radius 0.9900 stable (V* = 0.407)
+    total delay 7: spectral radius 1.0049 UNSTABLE (V* = 0.407)
+    total delay 8: spectral radius 1.0149 UNSTABLE (V* = 0.407)
+    total delay 9: spectral radius 1.0219 UNSTABLE (V* = 0.407)
+  the same with other team gains (chi = 0.9, tau_d = 1): the limit does not move with K
+    K=0.4: ['5:0.968', '6:0.990', '7:1.005', '8:1.015']
+    K=1.5: ['5:0.968', '6:0.990', '7:1.005', '8:1.015']
+    K=6.0: ['5:0.968', '6:0.990', '7:1.005', '8:1.015']
+
+(4) deterministic game: no shocks, no noise, started 20 percent above V*; peak of V over 600 rounds / V*
+  total delay 2: late-run max/V* = 1.000  min/V* = 1.000  (settles) ; war level 8.0 = 19.9 V*
+  total delay 3: late-run max/V* = 1.000  min/V* = 1.000  (settles) ; war level 8.0 = 19.9 V*
+  total delay 4: late-run max/V* = 1.000  min/V* = 1.000  (settles) ; war level 8.0 = 19.9 V*
+  total delay 5: late-run max/V* = 1.000  min/V* = 1.000  (settles) ; war level 8.0 = 19.9 V*
+  total delay 6: late-run max/V* = 1.009  min/V* = 0.992  (sustained swing) ; war level 8.0 = 19.9 V*
+  total delay 7: late-run max/V* = 1.647  min/V* = 0.463  (sustained swing) ; war level 8.0 = 19.9 V*
+  total delay 8: late-run max/V* = 2.329  min/V* = 0.132  (sustained swing) ; war level 8.0 = 19.9 V*
+  total delay 9: late-run max/V* = 2.864  min/V* = 0.033  (sustained swing) ; war level 8.0 = 19.9 V*
+
+(1) the book's delay sweep, package function delay_sweep(chi=0.9), 1,000 plays per cell
+
+Failure share against total delay tau_d + tau_a (K = 1.5, chi = 0.9); bound (11.5) is 4 rounds
+  total delay 2: 0.00
+  total delay 3: 0.00
+  total delay 4: 0.00
+  total delay 5: 0.00
+  total delay 6: 0.03
+  total delay 7: 0.10
+  total delay 8: 0.30

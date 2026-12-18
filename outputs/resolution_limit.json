@@ -1,0 +1,272 @@
+[
+ {
+  "label": "small violence over history alone",
+  "diff": 0.021315659412040333,
+  "delong_se": 0.010318407055629978,
+  "rho": 0.9560142272902508,
+  "delong_limit": 0.020224077829034758,
+  "boot_sd": 0.010178181777140834,
+  "boot_limit": 0.019949236283196035,
+  "boot_ci": [
+   0.004559072437917433,
+   0.04358075989036599
+  ],
+  "clears_delong": true,
+  "clears_boot": true
+ },
+ {
+  "label": "institutional levels over small violence",
+  "diff": 0.02332184460794215,
+  "delong_se": 0.02345227903137804,
+  "rho": 0.7326628152791986,
+  "delong_limit": 0.045966466901500955,
+  "boot_sd": 0.02410391539749118,
+  "boot_limit": 0.047243674179082706,
+  "boot_ci": [
+   -0.0219313585492125,
+   0.07387714812069192
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "logistic with all inputs over history alone",
+  "diff": 0.04463750401998248,
+  "delong_se": 0.025275716622622096,
+  "rho": 0.6998322352593042,
+  "delong_limit": 0.04954040458033931,
+  "boot_sd": 0.025936545222628737,
+  "boot_limit": 0.050835628636352326,
+  "boot_ci": [
+   -0.0029842940149401027,
+   0.10000896897672908
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "package Tobit filter over logistic on the same inputs",
+  "diff": 0.013484736604387232,
+  "delong_se": 0.009991696747507424,
+  "rho": 0.9332130262424901,
+  "delong_limit": 0.01958372562511455,
+  "boot_sd": 0.010370730760422508,
+  "boot_limit": 0.020326632290428116,
+  "boot_ci": [
+   -0.0050001766391699065,
+   0.03551492322640339
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "package Kalman filter over logistic on the same inputs",
+  "diff": 0.01619918906037185,
+  "delong_se": 0.008862213887390821,
+  "rho": 0.9566337424257564,
+  "delong_limit": 0.01736993921928601,
+  "boot_sd": 0.009518294791550941,
+  "boot_limit": 0.018655857791439846,
+  "boot_ci": [
+   -0.000301536687023951,
+   0.036926462107675875
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "package Tobit filter over package Kalman filter",
+  "diff": -0.0027144524559846173,
+  "delong_se": 0.006052195604412737,
+  "rho": 0.9732066481360354,
+  "delong_limit": 0.011862303384648963,
+  "boot_sd": 0.006178670082114083,
+  "boot_limit": 0.012110193360943601,
+  "boot_ci": [
+   -0.016057223490557125,
+   0.008013066881397773
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "package Tobit filter over small violence",
+  "diff": 0.03680658121232938,
+  "delong_se": 0.018167466058252184,
+  "rho": 0.855630439144863,
+  "delong_limit": 0.03560823347417428,
+  "boot_sd": 0.018566259163299455,
+  "boot_limit": 0.036389867960066935,
+  "boot_ci": [
+   0.006045015923340102,
+   0.07694018957195205
+  ],
+  "clears_delong": true,
+  "clears_boot": true
+ },
+ {
+  "label": "package Tobit filter over history alone",
+  "diff": 0.058122240624369714,
+  "delong_se": 0.022019011363756044,
+  "rho": 0.7811756292785821,
+  "delong_limit": 0.04315726227296184,
+  "boot_sd": 0.021869279670282942,
+  "boot_limit": 0.042863788153754565,
+  "boot_ci": [
+   0.0210907981072476,
+   0.1056858119916383
+  ],
+  "clears_delong": true,
+  "clears_boot": true
+ },
+ {
+  "label": "real-time observer (I25) over package Tobit filter",
+  "diff": -0.008505370228990505,
+  "delong_se": 0.0045930084973875825,
+  "rho": 0.9852761062964266,
+  "delong_limit": 0.00900229665487966,
+  "boot_sd": 0.004409820209689541,
+  "boot_limit": 0.0086432476109915,
+  "boot_ci": [
+   -0.017612358910869395,
+   -0.0003303924950790184
+  ],
+  "clears_delong": false,
+  "clears_boot": true
+ },
+ {
+  "label": "whole-interval observer (I25b) over package Tobit filter",
+  "diff": -0.0025567054665237843,
+  "delong_se": 0.002630303296512178,
+  "rho": 0.9959523194646809,
+  "delong_limit": 0.005155394461163869,
+  "boot_sd": 0.0027937049440115774,
+  "boot_limit": 0.005475661690262691,
+  "boot_ci": [
+   -0.008323353935233003,
+   0.002537579594641826
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "soft-threshold observer (Ipi) over package Tobit filter",
+  "diff": 0.002552283004582462,
+  "delong_se": 0.004304858122219443,
+  "rho": 0.9854328705855023,
+  "delong_limit": 0.008437521919550108,
+  "boot_sd": 0.004418001639945324,
+  "boot_limit": 0.008659283214292834,
+  "boot_ci": [
+   -0.005762165367390793,
+   0.011720310104596577
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "real-time observer (I25) over history alone",
+  "diff": 0.04961687039537921,
+  "delong_se": 0.021792980495337327,
+  "rho": 0.7845364958689542,
+  "delong_limit": 0.04271424177086116,
+  "boot_sd": 0.021554426959409498,
+  "boot_limit": 0.042246676840442615,
+  "boot_ci": [
+   0.013021627806707714,
+   0.09629962855378477
+  ],
+  "clears_delong": true,
+  "clears_boot": true
+ },
+ {
+  "label": "published: small violence over history alone",
+  "diff": 0.05233052564292903,
+  "delong_se": 0.018832144838694716,
+  "rho": 0.8479252774348927,
+  "delong_limit": 0.036911003883841643,
+  "boot_sd": NaN,
+  "boot_limit": NaN,
+  "boot_ci": [
+   NaN,
+   NaN
+  ],
+  "clears_delong": true,
+  "clears_boot": false
+ },
+ {
+  "label": "published: institutional levels over small violence",
+  "diff": 0.03087098342241823,
+  "delong_se": 0.022565133994959106,
+  "rho": 0.7290096242261748,
+  "delong_limit": 0.044227662630119846,
+  "boot_sd": NaN,
+  "boot_limit": NaN,
+  "boot_ci": [
+   NaN,
+   NaN
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "published: Tobit filter over logistic on the same inputs",
+  "diff": 0.009172006247410408,
+  "delong_se": 0.008170358866099027,
+  "rho": 0.9191396811487352,
+  "delong_limit": 0.01601390337755409,
+  "boot_sd": NaN,
+  "boot_limit": NaN,
+  "boot_ci": [
+   NaN,
+   NaN
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "published: Tobit filter over Kalman filter",
+  "diff": 0.003924332648016532,
+  "delong_se": 0.003266445816872537,
+  "rho": 0.9857124562980882,
+  "delong_limit": 0.006402233801070172,
+  "boot_sd": NaN,
+  "boot_limit": NaN,
+  "boot_ci": [
+   NaN,
+   NaN
+  ],
+  "clears_delong": false,
+  "clears_boot": false
+ },
+ {
+  "label": "small violence: release 26.1 over real time",
+  "diff": 0.0310148662308887,
+  "delong_se": 0.014733107799009472,
+  "rho": 0.9040380480549228,
+  "delong_limit": 0.028876891286058564,
+  "boot_sd": 0.014860217806965878,
+  "boot_limit": 0.02912602690165312,
+  "boot_ci": [
+   0.00680721019359305,
+   0.06433297962036581
+  ],
+  "clears_delong": true,
+  "clears_boot": true
+ },
+ {
+  "label": "package Tobit: release 26.1 over real time",
+  "diff": 0.034251274688387956,
+  "delong_se": 0.01933771965610857,
+  "rho": 0.6528512712011915,
+  "delong_limit": 0.03790193052597279,
+  "boot_sd": 0.019501705308033183,
+  "boot_limit": 0.03822334240374504,
+  "boot_ci": [
+   0.0038068185382534427,
+   0.07752141795240422
+  ],
+  "clears_delong": false,
+  "clears_boot": true
+ }
+]

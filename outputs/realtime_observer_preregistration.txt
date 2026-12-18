@@ -1,0 +1,17 @@
+Written before any test score of the new observer was computed (2026-12-18, about 09:50 CT).
+
+Primary variant of the real-time observer (the one whose test score is reported as "the corrected observer"):
+  I25  - a recorded zero in the record of vintage t is read as  e <= log 25  (complete count at most 24),
+         a positive recorded count is read as exact (counts of included pairs are exact);
+         exact first two moments of the censored update (Proposition 19.1(c));
+         parameters by maximum likelihood under this reading model on the history as it stood at the end of the
+         last fitting year; for each test year t the filter runs over the history as it stood at the end of year t.
+Sensitivity variants, reported whatever they show, none of them selected on the test score:
+  I25b - the whole interval: positive R read as log(1+R) <= e <= log(25+R)
+  I0   - floor at zero with the same exact-moment update (separates the update form from the threshold)
+  Ipi  - soft threshold: P(record shows zero | 0 < e <= log 25) = pi, pi estimated from back-fills visible at the fit vintage
+  I25 with the package's parameters (quasi-likelihood at floor zero)
+Comparators on the same real-time inputs: history alone; history + small violence; logistic with all inputs;
+  package Kalman filter; package Tobit Kalman filter (floor at zero).
+Scoring: mean of the four window AUCs; onsets in the top tenth (k = round(0.1 n) per window);
+  bootstrap by country, 10,000 draws, seed 20261218, same draws in all windows, scores held fixed.

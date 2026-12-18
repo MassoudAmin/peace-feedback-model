@@ -1,0 +1,24 @@
+A. Country-months, 1989-2025, 106 countries with state-based deaths: share followed by a month with 25 or more deaths
+   deaths this month           release 26.1 (published)         as released, monthly rule   as released, calendar-year rule
+   0                                     1.1% of 36,003                    1.2% of 36,276                    1.1% of 36,132
+   1-9                                   11.5% of 3,362                    11.9% of 3,176                    11.8% of 3,264
+   10-49                                 42.9% of 3,351                    43.6% of 3,278                    43.2% of 3,324
+   50-199                                79.7% of 2,631                    79.7% of 2,619                    79.7% of 2,627
+   200+                                  91.4% of 1,611                    91.4% of 1,609                    91.4% of 1,611
+   pooled monthly persistence of log(1 + deaths), release 26.1: 0.853 (fit2.py prints 0.854); this coefficient describes the record and is not a forecast input
+
+B. Pair-months, 459 pairs, first to last event of each pair: share followed by a month with 25 or more deaths
+   deaths this month           release 26.1 (published)         as released, monthly rule   as released, calendar-year rule
+   0                                     2.1% of 30,315                    2.2% of 26,291                    2.4% of 26,906
+   1-9                                    7.6% of 7,415                     7.8% of 6,672                     8.0% of 6,982
+   10-49                                 32.0% of 5,380                    32.4% of 5,237                    32.2% of 5,340
+   50-199                                73.7% of 2,659                    73.7% of 2,659                    73.7% of 2,659
+   200+                                  88.6% of 1,572                    88.6% of 1,572                    88.6% of 1,572
+
+C. Country-years below 1,000 deaths in the year and the year before: share at 1,000 or more the next year
+   deaths this year        release 26.1 (published)                 rule (Dyadic)         releases as published
+   0                                  0.2% of 5,386                 0.2% of 5,420                 0.2% of 5,427
+   1-24                                 1.6% of 321                   1.4% of 289                   1.4% of 295
+   25-99                                3.1% of 291                   3.1% of 289                   3.2% of 282
+   100-499                              6.8% of 281                   6.8% of 281                   7.5% of 279
+   500-999                             28.4% of 109                  28.4% of 109                  26.9% of 104

@@ -1,0 +1,74 @@
+death inputs: dyadic; countries 199, years 1991-2024, share of country-years with zero recorded deaths 0.80
+
+== State-space parameters (quasi-maximum likelihood on 1991-2020, censored likelihood)
+persistence phi 0.82 per year; process variance q 4.88; measurement variance r 0.45
+level mu = -5.17 -2.80*log(1+years since conflict) +0.21*log(1+conflict years) -0.72*rule of law -1.20*electoral democracy   (standardized inputs)
+
+== Held-out test: fit on rows through 2020; test rows 2021-2024, outcomes 2022-2025
+estimator                                                   onset AUC   95% interval  top tenth   gain over baseline (95%)  war AUC  top tenth
+Logistic, conflict history (baseline)                           0.834      0.68-0.96    7 of 11                               0.965   11 of 12
+Logistic, same inputs as the filters                            0.872      0.74-0.96    7 of 11    +0.038 (-0.04 to +0.13)    0.964   11 of 12
+Logistic, history and recorded deaths below the threshold       0.859      0.74-0.95    7 of 11    +0.024 (-0.03 to +0.10)    0.965   11 of 12
+Kalman filter                                                   0.893      0.81-0.97    8 of 11    +0.058 (-0.02 to +0.16)    0.966   12 of 12
+Extended Kalman filter                                          0.826      0.67-0.96    6 of 11    -0.009 (-0.05 to +0.04)    0.952   10 of 12
+Unscented Kalman filter                                         0.871      0.74-0.96    7 of 11    +0.036 (-0.04 to +0.16)    0.969   12 of 12
+Tobit Kalman filter                                             0.870      0.73-0.96    7 of 11    +0.035 (-0.05 to +0.16)    0.973   12 of 12
+Particle filter (censored likelihood)                           0.825      0.66-0.96    7 of 11    -0.009 (-0.11 to +0.12)    0.961   10 of 12
+Hidden Markov model, three regimes                              0.820      0.68-0.94    6 of 11    -0.014 (-0.12 to +0.12)    0.964   11 of 12
+Gradient boosting                                               0.898      0.82-0.96    7 of 11    +0.063 (-0.03 to +0.18)    0.965   11 of 12
+Neural network (feed-forward)                                   0.849      0.71-0.95    6 of 11    +0.014 (-0.07 to +0.11)    0.953   10 of 12
+Radial-basis-function network                                   0.871      0.72-0.97    7 of 11    +0.036 (-0.07 to +0.16)    0.971   12 of 12
+Wavelet preprocessing + RBF network                             0.892      0.77-0.97    7 of 11    +0.058 (-0.01 to +0.15)    0.963   12 of 12
+Recurrent high-order neural network                             0.880      0.75-0.96    6 of 11    +0.045 (-0.05 to +0.16)    0.967   12 of 12
+Echo state network                                              0.909      0.84-0.96    8 of 11    +0.074 (-0.02 to +0.19)    0.966   12 of 12
+Random forest                                                   0.918      0.87-0.96    6 of 11    +0.083 (-0.02 to +0.21)    0.962   11 of 12
+Hurdle model                                                    0.869      0.72-0.97    8 of 11    +0.034 (-0.04 to +0.16)    0.966   11 of 12
+Markov chain on death bands                                     0.691      0.54-0.86    5 of 11    -0.143 (-0.32 to +0.06)    0.946   10 of 12
+Recurrent network (GRU)                                         0.880      0.73-0.97    7 of 11    +0.046 (-0.05 to +0.16)    0.961   10 of 12
+Ensemble (mean rank of all estimators)                          0.888      0.78-0.97    8 of 11    +0.053 (-0.02 to +0.16)    0.969   12 of 12
+test rows: onset 645 with 11 onsets; war 746 with 12 escalations
+at-risk test rows with some recorded deaths below the threshold in t or t-1: 56 of 645; onsets among them 5 of 11
+same, fit rows: 270 of 4914; onsets among them 38 of 103
+
+== Onsets from recorded silence (zero recorded deaths in the year and the year before), test rows
+Logistic, conflict history (baseline)    AUC 0.835   (6 onsets in 589 rows)
+Logistic, same inputs as the filters     AUC 0.855   (6 onsets in 589 rows)
+Logistic, history and recorded deaths below the threshold AUC 0.836   (6 onsets in 589 rows)
+Kalman filter                            AUC 0.885   (6 onsets in 589 rows)
+Extended Kalman filter                   AUC 0.842   (6 onsets in 589 rows)
+Unscented Kalman filter                  AUC 0.844   (6 onsets in 589 rows)
+Tobit Kalman filter                      AUC 0.843   (6 onsets in 589 rows)
+Particle filter (censored likelihood)    AUC 0.757   (6 onsets in 589 rows)
+Hidden Markov model, three regimes       AUC 0.746   (6 onsets in 589 rows)
+Gradient boosting                        AUC 0.896   (6 onsets in 589 rows)
+Neural network (feed-forward)            AUC 0.860   (6 onsets in 589 rows)
+Radial-basis-function network            AUC 0.864   (6 onsets in 589 rows)
+Wavelet preprocessing + RBF network      AUC 0.882   (6 onsets in 589 rows)
+Recurrent high-order neural network      AUC 0.868   (6 onsets in 589 rows)
+Echo state network                       AUC 0.931   (6 onsets in 589 rows)
+Random forest                            AUC 0.937   (6 onsets in 589 rows)
+Hurdle model                             AUC 0.834   (6 onsets in 589 rows)
+Markov chain on death bands              AUC 0.500   (6 onsets in 589 rows)
+Recurrent network (GRU)                  AUC 0.850   (6 onsets in 589 rows)
+Ensemble (mean rank of all estimators)   AUC 0.880   (6 onsets in 589 rows)
+
+== One-year-ahead prediction of log(1 + deaths), test rows 2021-2023 (target years 2022-2024), all countries
+persistence (next year = this year)      RMSE 0.960
+Kalman filter                            RMSE 1.015
+Extended Kalman filter                   RMSE 1.134
+Unscented Kalman filter                  RMSE 1.003
+Tobit Kalman filter                      RMSE 0.960
+Particle filter (censored likelihood)    RMSE 0.974
+Hidden Markov model, three regimes       RMSE 1.106
+Gradient boosting                        RMSE 0.935
+Hurdle model                             RMSE 0.937
+
+== Known-truth test: data simulated from the fitted state-space model, 20 replications
+RMSE of the filtered latent state against the true state; "silent" = years with no recorded deaths
+Kalman filter                            RMSE all years 7.163   silent years 7.965   AUC for onset from silence 0.880
+Extended Kalman filter                   RMSE all years 3.419   silent years 3.505   AUC for onset from silence 0.875
+Unscented Kalman filter                  RMSE all years 3.179   silent years 3.329   AUC for onset from silence 0.890
+Tobit Kalman filter                      RMSE all years 3.008   silent years 3.254   AUC for onset from silence 0.895
+Particle filter (censored likelihood)    RMSE all years 2.905   silent years 3.216   AUC for onset from silence 0.877
+true state known (ceiling)                                                               AUC for onset from silence 0.953
+prior standard deviation of the latent state: 3.879

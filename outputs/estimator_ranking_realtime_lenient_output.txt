@@ -1,0 +1,25 @@
+death inputs: lenient
+Onsets per window: [18, 20, 9, 11]  escalations to war per window: [7, 8, 7, 12]
+rank estimator                                                  mean onset AUC  2006-10 2011-15 2016-20 2021-24   top tenth  mean war AUC  top tenth
+1    Ensemble (mean rank of all estimators)                              0.878    0.876   0.888   0.863   0.885    34 of 58         0.942   28 of 34
+2    Kalman filter                                                       0.871    0.874   0.866   0.850   0.893    33 of 58         0.937   29 of 34
+3    Tobit Kalman filter                                                 0.868    0.880   0.873   0.849   0.870    33 of 58         0.937   29 of 34
+4    Random forest                                                       0.866    0.823   0.845   0.880   0.916    28 of 58         0.936   27 of 34
+5    Unscented Kalman filter                                             0.865    0.879   0.855   0.855   0.871    30 of 58         0.936   29 of 34
+6    Echo state network                                                  0.864    0.845   0.881   0.820   0.909    32 of 58         0.943   28 of 34
+7    Gradient boosting                                                   0.864    0.815   0.874   0.879   0.887    30 of 58         0.937   28 of 34
+8    Hurdle model                                                        0.860    0.848   0.884   0.841   0.869    34 of 58         0.943   27 of 34
+9    Neural network (feed-forward)                                       0.856    0.837   0.882   0.858   0.848    31 of 58         0.934   25 of 34
+10   Radial-basis-function network                                       0.856    0.859   0.866   0.824   0.874    31 of 58         0.937   27 of 34
+11   Logistic, same inputs as the filters                                0.856    0.870   0.858   0.822   0.873    32 of 58         0.941   27 of 34
+12   Recurrent high-order neural network                                 0.854    0.845   0.867   0.824   0.879    29 of 58         0.939   28 of 34
+13   Particle filter (censored likelihood)                               0.850    0.836   0.863   0.839   0.863    32 of 58         0.908   27 of 34
+14   Extended Kalman filter                                              0.850    0.880   0.849   0.845   0.826    31 of 58         0.932   27 of 34
+15   Logistic, history and recorded deaths below the threshold           0.833    0.837   0.830   0.805   0.859    31 of 58         0.915   27 of 34
+16   Hidden Markov model, three regimes                                  0.827    0.835   0.827   0.823   0.820    30 of 58         0.911   27 of 34
+17   Wavelet preprocessing + RBF network                                 0.815    0.747   0.821   0.799   0.895    29 of 58         0.929   29 of 34
+18   Logistic, conflict history (baseline)                               0.811    0.814   0.796   0.801   0.834    26 of 58         0.915   27 of 34
+19   Recurrent network (GRU)                                             0.803    0.693   0.823   0.811   0.884    33 of 58         0.913   25 of 34
+20   Markov chain on death bands                                         0.705    0.669   0.706   0.754   0.691    26 of 58         0.859   22 of 34
+
+Estimators within 0.02 of the best mean onset AUC (0.878): Ensemble (mean rank of all estimators); Kalman filter; Tobit Kalman filter; Random forest; Unscented Kalman filter; Echo state network; Gradient boosting; Hurdle model

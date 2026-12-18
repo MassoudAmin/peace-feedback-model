@@ -1,10 +1,17 @@
 
-== Arms equation: 2671 country-years, 108 countries, fitted on changes 1991-2020
-   own spending (minus restraint m)               -0.661   (95 percent interval -0.743 to -0.073)
-   neighbors' spending (reaction k)               +0.072   (95 percent interval -0.025 to +0.284)
-   violence at home                               +0.118   (95 percent interval +0.000 to +0.191)
-   held-out changes 2021-2024: 387 country-years; squared error 0.567 against 0.396 for a forecast of no change beyond the country mean (-43 percent)
-   restraint m 0.661, reaction k 0.072; m exceeds k in 99 percent of resamples; reaction k above zero in 85 percent
+== Arms equation, all country-years: 3583 country-years, 142 countries, fitted on changes 1991-2020
+   own spending (minus restraint m)               -0.661   (95 percent interval -0.741 to -0.083)
+   neighbors' spending (reaction k)               +0.153   (95 percent interval -0.017 to +0.271)
+   violence at home                               +0.063   (95 percent interval +0.002 to +0.119)
+   held-out changes 2021-2024: 520 country-years; squared error 3.341 against 1.487 for a forecast of no change beyond the country mean (-125 percent)
+   restraint m 0.661, reaction k 0.153; m exceeds k in 100 percent of resamples; reaction k above zero in 93 percent
+
+== Arms equation, without Kuwait: 3554 country-years, 141 countries, fitted on changes 1991-2020
+   own spending (minus restraint m)               -0.272   (95 percent interval -0.527 to +0.004)
+   neighbors' spending (reaction k)               +0.034   (95 percent interval -0.048 to +0.120)
+   violence at home                               +0.030   (95 percent interval -0.003 to +0.094)
+   held-out changes 2021-2024: 516 country-years; squared error 1.805 against 1.406 for a forecast of no change beyond the country mean (-28 percent)
+   restraint m 0.272, reaction k 0.034; m exceeds k in 99 percent of resamples; reaction k above zero in 82 percent
 
 == Reserve equation: 2002 country-years, 117 countries, fitted on changes 1991-2020
    own reserves (minus adjustment a)              -0.171   (95 percent interval -0.238 to -0.108)

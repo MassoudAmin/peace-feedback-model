@@ -114,7 +114,7 @@ On December 18, 2026, on a fresh copy of this repository, every script in `code/
 
 Notes:
 
-- `README_additions.md` refers to a file `RESULTS.md` for the sizes and SHA-256 values of the downloads. That file is not in this repository. The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`.
+- The SHA-256 values of the UCDP files used by `book_checks` are in `book_checks/README.md`. Those of the other downloads are not recorded in this repository.
 - `README_additions.md`, under "What the shipped scripts need changed", lists four known points in the Version 3.0 files (`ucdp_family_tests2.py` block F, the border merge in `two_more_equations.py`, the binning in `fit2.py`, and the DECO workbook note for `data/README.md`). The Version 3.0 files are left as released; the added scripts `onset_coding_check.py` and `arms_equation_check.py` give the corrected counts.
 
 ## Table and figure numbers

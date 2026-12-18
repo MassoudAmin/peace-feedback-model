@@ -36,3 +36,19 @@ Two notes.
 `adjacency.csv` is not a download. It is a list of land-border pairs written in UCDP country names. Any land-contiguity source will serve once its country names are matched to UCDP's. The list used for the book is not shipped, so the contagion result of `loops4.py` is the one result here that a second party must rebuild an input for.
 
 The DECO workbook as downloaded did not open in pandas on the original run and was repaired before use. If `DECO_v.1.0.xlsx` fails to open, open it in a spreadsheet program, save it again as `DECO_fixed.xlsx` in this directory, and the script will use that copy.
+
+## Checksums of the author's copies
+
+SHA-256 of the copies on the author's computer, computed December 18, 2026. The values for `GEDEvent_v26_1.csv`, `Dyadic_v26_1.csv`, `OrganizedViolenceCYDataSet26_1.csv` and the Candidate Events files of 2020 to 2024 are in `book_checks/README.md`. The other downloads have no recorded value.
+
+| File | SHA-256 |
+|---|---|
+| `GEDEvent_v26_01_26_09.csv` | `134da9b3df08b65266802c4b662e572f396c70c92ab62297319be657540bcede` |
+| `acled/Africa_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `89433e46c244b997472098e723daffa31567db6eec56c4b8dc44eb2eb41380c3` |
+| `acled/Asia-Pacific_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `0c5a88021936c4344407b25972f84f7d47e7ac560c8802b38fbef2f4a7e4675f` |
+| `acled/Europe-Central-Asia_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `d38e750b1a2bd6b3faa432e5479fdf335400c861edd2cf8aa226856fcd2e8348` |
+| `acled/Latin-America-the-Caribbean_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `9a64d2454f4b5af929b4711e5614747708ab171a30f8c933916ac21257c3926e` |
+| `acled/Middle-East_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `ed83ecf0d729153efccb8d438ce72f4e854c5387383546585019bc634938ad56` |
+| `acled/US-and-Canada_aggregated_data_up_to_week_of-2026-10-31.xlsx` | `7ce20b0733dae7bb0f1bd0e26cd1dbf256e3233997d78a0a23ae5b0f3d65427e` |
+| `global-iom-dtm-from-api-admin-0-to-2.csv` (the IOM file from which `iom_dtm_admin0.csv` is built; see the main README) | `06393996cbf2c04f7b16ac9b62cf8ac7106be89062263e0307c270a8baa6e4b9` |
+| `Fiscal-space-data.xlsx` (World Bank fiscal space database, the source of `panels/fiscal_space.csv`; the 13,013 values of the shipped panel equal the workbook's) | `a18184642ec4c762058085219509973c5dc9e15621b914cc537f1e140d1a9f82` |

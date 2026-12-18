@@ -1,6 +1,6 @@
 # Additions: the tests rerun with the death record as it stood
 
-Offered for the replication package of *The Coupled World* (Chapters 17 to 20, Appendix C). Copy `code/*.py` into `code/`, `panels/*.csv` into `panels/`, and `outputs/*.txt` into `outputs/`. Every script runs from the package root as `python3 code/<name>.py`. Nothing shipped is changed.
+Offered for the replication package of *The Coupled World* (Chapters 17 to 20, Appendix C). Copy `code/*.py` into `code/`, `panels/*.csv` into `panels/`, and `outputs/*.txt` into `outputs/`. Every script runs from the package root as `python3 code/<name>.py`. Two shipped files were corrected on December 18, 2026, `panels/borders.csv` and `code/two_more_equations.py` (see the last section of `README.md`); nothing else shipped is changed.
 
 ## Why
 
@@ -46,7 +46,7 @@ Monthly scripts take `recorded`, `month` (a pair or actor counts from the month 
 | `monthly_observer_realtime.py <rule>` | shipped panels | the four UCDP-only rows of `monthly_observer.py` (Table 19.2) | `monthly_observer_realtime_<rule>_output.txt` |
 | `precursor_ranking_realtime.py <rule>`, `precursor_pathways_realtime.py <rule>` | shipped panels | the shipped scripts with deaths as released; the rows that need ACLED, food prices or displacement are not comparable | `precursor_*_realtime_<rule>_output.txt` |
 | `within_country_realtime.py <rule>` | shipped panels; part B reads the two GED event files | Table C.6 | `within_country_realtime_<rule>_output.txt` |
-| `arms_equation_check.py` | shipped panels | leave-one-out, Kuwait 1991, median and Huber regressions, the border list read in both directions | `arms_equation_check_output.txt` |
+| `arms_equation_check.py` | shipped panels | leave-one-out, Kuwait 1991, median and Huber regressions, and the fit as it was before the border list and its reading were corrected | `arms_equation_check_output.txt` |
 | `onset_coding_check.py` | the two UCDP onset files and the Country-Year file in `data/` | the panel's onsets against UCDP's onset dataset on unduplicated country-years | `onset_coding_check_output.txt` |
 
 `state_estimators_realtime.py`, `precursor_ranking_realtime.py`, `precursor_pathways_realtime.py` and `within_country_realtime.py` are the shipped scripts with the death inputs replaced and nothing else; a diff against the shipped file shows every changed line. With `recorded` they reproduce the shipped scripts: `state_estimators_realtime.py` to the last printed digit of all sixty-odd output lines, the others in every row that needs only UCDP data.
@@ -57,10 +57,10 @@ Run order for a rebuild: `build_realtime_inputs.py`, `build_realtime_monthly_inp
 
 From https://ucdp.uu.se/downloads/ into `data/`: `GEDEvent_v26_1.csv` (ged/ged261-csv.zip), `GEDEvent_v26_01_26_09.csv` (candidateged/), `Dyadic_v26_1.csv` (dyadic/ucdp-dyadic-261-csv.zip), `OrganizedViolenceCYDataSet26_1.csv` (organizedviolencecy/organizedviolencecy-261-csv.zip), `NonState_v26_1.csv` and `OneSided_v26_1.csv` (nsos/), and for `onset_coding_check.py` `ucdp-intrastate-conflict-onset-251.csv` and `ucdp-intrastate-country-onset-251.csv` (onset/). Into `data/_downloads/`, as zip files: `ged50-csv.zip`, `ged171-csv.zip`, `ged181-csv.zip`, `ged191-csv.zip`, `ged201-csv.zip`, `ged211-csv.zip`, `ged221-csv.zip`, `ged231-csv.zip`, `ged241-csv.zip`, `ged251-csv.zip` (ged/). `panels/candidate_country_year.csv` was built from `GEDEvent_v20_01_20_12.csv` to `GEDEvent_v24_01_24_12.csv` (candidateged/): state-based deaths of the file's year by country, all events and events flagged Clear. The SHA-256 values of `GEDEvent_v26_1.csv`, `Dyadic_v26_1.csv`, `OrganizedViolenceCYDataSet26_1.csv` and the Candidate Events files of 2020 to 2024 are in `book_checks/README.md`; those of `GEDEvent_v26_01_26_09.csv` are in `data/README.md`; the remaining downloads have no recorded value.
 
-## What the shipped scripts need changed (not changed here)
+## What the shipped scripts need changed (not changed here, except `two_more_equations.py`)
 
 - `ucdp_family_tests2.py`, block F: the left merge with the conflict-level onset file repeats panel rows (109 for 103 onsets). `onset_coding_check.py` gives the count on unduplicated country-years.
-- `two_more_equations.py`: the border list `panels/borders.csv` has each border once; the merge on the first column gives a country only the neighbors that follow it in the alphabet. `precursor_pathways.py` and `within_country.py` read the list in both directions. The arms estimate also rests on Kuwait 1991 (117 percent of GDP). See `arms_equation_check.py`.
+- `two_more_equations.py`: corrected on December 18, 2026. Until then the merge on the first column of `panels/borders.csv` gave a country only the neighbors that follow it in the alphabet, and the list held eight pairs that are not land borders. The script now reads the list in both directions, as `precursor_pathways.py` and `within_country.py` do, and prints the arms equation with and without Kuwait, whose 1991 row (117 percent of GDP) decides the fit on all country-years. See `arms_equation_check.py`.
 - `fit2.py`: counts pass through a logarithm and back before they are binned, and a count of 9 returns as 9.000000000000002, so 174 country-months drop out of the 1-9 band of Table 18.1.
 - `data/README.md`: the DECO workbook opens once the attribute `synchVertical` in its sheet XML is renamed `syncVertical`.
 

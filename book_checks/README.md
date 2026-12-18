@@ -1,6 +1,6 @@
 # book_checks: the scripts behind the numbers added in version 18
 
-Book file: The_Coupled_World_12-18-2026_v19.docx. Version 19 is version 18 after a final check; the equation numbers in this file are those of version 19.
+Book file: The_Coupled_World_12-18-2026_v20.docx. Version 19 is version 18 after a final check, and version 20 is version 19 with the border list corrected (last section of the main `README.md`); the equation numbers in this file are those of versions 19 and 20.
 
 Companion to S. Massoud Amin, *The Coupled World* (manuscript, December 18, 2026). Version 18 added results to Chapters 7, 8, 13, 15, 19, 20, 22, 23 and 24 and to Appendices A, C and D, each applied to the book's own numbers. This folder has the script and the recorded output for every such number, and a table that leads from each number to both.
 
@@ -195,6 +195,7 @@ Each row was checked twice: the value against the text of the book as it stood o
 | Ch. 19 | Institutional levels over small violence | +0.023 against 0.047 | `resolution_limit.py` | `resolution_limit_output.txt` |
 | Ch. 19; Ch. 20 | Tobit filter over the regression on the same inputs | +0.014 against 0.020; interval -0.005 to +0.036 | `resolution_limit.py` | `resolution_limit_output.txt` |
 | Ch. 19 | Ensemble over the Tobit filter | +0.011 against 0.013 | `ensemble_resolution.py` | `ensemble_resolution_output.txt` |
+| App. C | Second build of the record: mean AUC and onsets in the top tenth for the ensemble, the Kalman filter and the Tobit filter | 0.878, 0.871, 0.868; 34, 31, 33 of 58 (Table C.5, from `estimator_ranking_realtime_dyadic_output.txt`: 0.878, 0.872, 0.869; 33, 33, 32) | `ensemble_resolution.py` | `ensemble_resolution_output.txt` |
 | App. D, project D.10 | Gain from small violence, current release and record of each year | 0.052; 0.021 | `resolution_limit.py` | `resolution_limit_output.txt` |
 | Ch. 19 | Conflict history at leads of one, two, three years | 0.811; 0.812; 0.813 | `lead_time_and_neighbors.py` | `lead_time_and_neighbors_output.txt` |
 | Ch. 19 | Gain from small violence at one, two, three years | +0.021 (0.005 to 0.044); +0.007 (-0.004 to +0.019); +0.004 (-0.003 to +0.013) | `lead_time_and_neighbors.py` | `lead_time_and_neighbors_output.txt` |
@@ -205,7 +206,7 @@ Each row was checked twice: the value against the text of the book as it stood o
 | Ch. 19; Table 25.3 | Page's rule, one in about fifteen years | mean delay 8.6 months | `shortest_warning.py` | `shortest_warning_output.txt` |
 | Ch. 19 | First-order form of (19.3) at one false alarm in about seven years | 13.4 months | `shortest_warning.py` | `shortest_warning_output.txt` |
 | Ch. 19; Ch. 25, problem 13 | Build-ups with no recorded death; information the record supplies there | 60; 0.04 nats a month | `shortest_warning.py` | `shortest_warning_output.txt` |
-| Ch. 18; Ch. 20; Table 25.3 | Deaths across a land border added to the small-violence model | 0.833 to 0.897; 31 to 35 of 58; +0.064 (0.025 to 0.107); limit 0.041 | `lead_time_and_neighbors.py` | `lead_time_and_neighbors_output.txt` |
+| Ch. 18; Ch. 20; Table 25.3 | Deaths across a land border added to the small-violence model | 0.833 to 0.900; 31 to 36 of 58; +0.067 (0.028 to 0.111); limit 0.041 | `lead_time_and_neighbors.py` | `lead_time_and_neighbors_output.txt` |
 | Ch. 20 | The same with the neighbor lists shuffled among countries | stays at 0.833 | `neighbors_check.py` | `neighbors_check_output.txt` |
 | Ch. 20; Table 25.3 | What the filled-in release adds to the small-violence model | +0.031 (0.007 to 0.064) | `realtime_observer.py` | `realtime_observer_output.txt` |
 | Ch. 20 | Deaths the rule concealed, 2020 to 2024, that the Candidate Events showed | 111 of 231 | `candidate_events_check.py` | `candidate_events_check_output.txt` |

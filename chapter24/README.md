@@ -8,6 +8,10 @@ When many technologies or systems depend on one another, a group has to decide w
 
 It runs in a web browser. There is nothing to install, it works offline once open, and nothing entered in it leaves the device.
 
+Open it online: https://massoudamin.github.io/peace-feedback-model/chapter24/
+
+To use it offline, download `index.html` and open it in a browser.
+
 ## What it does
 
 - Ranks each element by how much it drives the others and how much it depends on them, including effects that pass through a third element.

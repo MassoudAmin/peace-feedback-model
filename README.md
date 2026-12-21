@@ -180,7 +180,7 @@ Monthly (`fit2.py`): the first month with at least 25 state-based battle deaths 
 
 In the manuscript of December 21, 2026, the peace model is still in Chapters 17 to 20 and Appendix C. A chapter was added before the last two, so the open problems are now in Chapter 26.
 
-The folder `chapter24` belongs to that added chapter, Scoring the Couplings. It has a calculator that runs in a web browser (`chapter24/index.html`), the scored matrices, the script that reproduces the chapter's numbers, and the check of the 2005 scores against the record (`chapter24/BENCHMARK.md`). It has its own `README.md`, `LICENSE`, and `CREDITS.md`.
+The folder `chapter24` belongs to that added chapter, Scoring the Couplings. It has a calculator that runs in a web browser (`chapter24/index.html`, online at https://massoudamin.github.io/peace-feedback-model/chapter24/), the scored matrices, the script that reproduces the chapter's numbers, and the check of the 2005 scores against the record (`chapter24/BENCHMARK.md`). It has its own `README.md`, `LICENSE`, and `CREDITS.md`.
 
 ## License
 

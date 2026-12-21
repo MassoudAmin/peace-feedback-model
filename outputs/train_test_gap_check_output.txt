@@ -1,0 +1,19 @@
+== AUC of each fitted model on its own training rows, by five-year block
+                                1991-95  1996-00  2001-05  2006-10  2011-15  2016-20
+Conflict history from 1989         0.58     0.68     0.83     0.76     0.77     0.82
+Conflict history from 1946         0.71     0.65     0.84     0.81     0.80     0.80
++ institutional level              0.73     0.72     0.87     0.84     0.83     0.82
++ institutional 3-year change      0.81     0.72     0.86     0.84     0.84     0.82
++ military share of GDP            0.80     0.75     0.87     0.88     0.85     0.83
+
+== Training years 2006-2020 against the test years 2021-2024
+                                train 1991-2020  train 2006-2020   test   test minus 2006-2020 (95 percent interval, 2,000 resamples of countries)
+Conflict history from 1989           0.721            0.777     0.825    +0.048  (-0.135 to +0.204)
+Conflict history from 1946           0.777            0.818     0.834    +0.017  (-0.137 to +0.150)
++ institutional level                0.801            0.836     0.835    -0.000  (-0.165 to +0.139)
++ institutional 3-year change        0.813            0.843     0.842    -0.001  (-0.161 to +0.136)
++ military share of GDP              0.831            0.860     0.844    -0.015  (-0.185 to +0.112)
+
+== Onsets with a conflict year since 1946 (ever46 > 0)
+1991-1995             10 of 17
+test years 2021-2024  9 of 11

@@ -1,6 +1,6 @@
-# Peace as a Coupled Feedback System — replication package
+# Peace as a Coupled Feedback System: replication package
 
-Version 3.0, November 12, 2026; additions and one correction of December 18, 2026 (last section). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
+Version 3.0, November 12, 2026; additions and one correction of December 18, 2026; one script and a license added December 21, 2026 (last two sections). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
 
 Additions of December 18, 2026 (two Version 3.0 files, `panels/borders.csv` and `code/two_more_equations.py`, were corrected the same day; see the last section): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
 
@@ -31,6 +31,7 @@ python3 code/trust_forecast_check.py
 python3 code/peace_game.py
 python3 code/state_estimators.py
 python3 code/estimator_ranking.py
+python3 code/train_test_gap_check.py  # under a minute
 python3 code/monthly_panel.py      # needs the source files listed in data/README.md
 python3 code/monthly_observer.py   # about twenty minutes
 python3 code/precursor_ranking.py  # about one minute
@@ -170,3 +171,13 @@ Monthly (`fit2.py`): the first month with at least 25 state-based battle deaths 
 **Outputs rerun on the corrected list:** `two_more_equations_output.txt`, `arms_equation_check_output.txt`, `realtime_two_more_equations_<version>.txt`, `precursor_pathways_realtime_<rule>_output.txt`, `within_country_realtime_<rule>_output.txt`, and in `book_checks/outputs/` `lead_time_and_neighbors_output.txt`, `lead_time_and_neighbors.json` and `neighbors_check_output.txt`. Only the lines that use neighbors change.
 
 **Not rerun.** `precursor_pathways_output.txt` and `within_country_output.txt` need `panels/monthly_panel.csv` with its ACLED columns, which is not shipped. Their lines that use neighbors' deaths are those of the 320-pair list; the same lines on the corrected list, for the UCDP inputs, are in `precursor_pathways_realtime_recorded_output.txt` and `within_country_realtime_recorded_output.txt`. `loops4.py` reads `data/adjacency.csv`, a border list that was never shipped, so its contagion row could not be checked against the corrected list.
+
+## Added December 21, 2026
+
+`code/train_test_gap_check.py` reads `panels/panel2.csv` and gives the figures behind the account, in Chapter 18, of why the test AUC is above the training AUC in every row of Table 18.2: the AUC of each fitted model on its own training rows by five-year block, the training years 2006-2020 beside the test years, the difference between them with an interval from 2,000 resamples of countries, and the onsets that had a conflict year since 1946. Its recorded output is `outputs/train_test_gap_check_output.txt`.
+
+In the manuscript of December 21, 2026, the peace model is still in Chapters 17 to 20 and Appendix C. A chapter was added before the last two, so the open problems are now in Chapter 26.
+
+## License
+
+The code in this repository is released under the MIT License (`LICENSE`). The source datasets belong to their providers and are used under their terms (`data/README.md` lists them). The derived panels are shared so that the reported results can be checked.

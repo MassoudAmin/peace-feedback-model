@@ -16,6 +16,8 @@ figures/   figures of the paper and the book
 data/      empty; put the downloaded source files here (see data/README.md)
 book_checks/   added December 18, 2026: scripts, recorded outputs, and two derived records
                for the numbers added to the book (see book_checks/README.md)
+chapter24/     added December 21, 2026: the calculator, data, and scripts for Chapter 24,
+               Scoring the Couplings (see chapter24/README.md)
 ```
 
 Three files describe the package: this file (the Version 3.0 scripts), `README_additions.md` (the eighteen real-time scripts added to `code/`, with six panels in `panels/` and their recorded outputs in `outputs/`), and `book_checks/README.md` (thirty-five scripts, with a table that leads from each number in the book to its script and output; `book_checks/TESTED.md` records the test of each).
@@ -177,6 +179,8 @@ Monthly (`fit2.py`): the first month with at least 25 state-based battle deaths 
 `code/train_test_gap_check.py` reads `panels/panel2.csv` and gives the figures behind the account, in Chapter 18, of why the test AUC is above the training AUC in every row of Table 18.2: the AUC of each fitted model on its own training rows by five-year block, the training years 2006-2020 beside the test years, the difference between them with an interval from 2,000 resamples of countries, and the onsets that had a conflict year since 1946. Its recorded output is `outputs/train_test_gap_check_output.txt`.
 
 In the manuscript of December 21, 2026, the peace model is still in Chapters 17 to 20 and Appendix C. A chapter was added before the last two, so the open problems are now in Chapter 26.
+
+The folder `chapter24` belongs to that added chapter, Scoring the Couplings. It has a calculator that runs in a web browser (`chapter24/index.html`), the scored matrices, the script that reproduces the chapter's numbers, and the check of the 2005 scores against the record (`chapter24/BENCHMARK.md`). It has its own `README.md`, `LICENSE`, and `CREDITS.md`.
 
 ## License
 

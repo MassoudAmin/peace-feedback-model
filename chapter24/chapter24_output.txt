@@ -1,0 +1,82 @@
+
+== Table 24.1 six broad technologies (Carlson 2004) ==
+grand total 128 | scale s 36 | largest eigenvalue of N 0.53 | one feedback group: True
+element                            S  rank  totalS rank   U  rank  totalU rank  indirect share of S
+Nanotechnology                     36   1    2.26   1   26   2    1.55   2   0.56
+Biotechnology                      13   5    0.59   5   36   1    2.01   1   0.38
+Software                           25   3    1.45   3    6   6    0.30   6   0.52
+Medical devices                     3   6    0.13   6   22   4    1.51   3   0.37
+Advanced materials                 36   1    2.26   1   15   5    0.93   5   0.56
+Microelectronics                   15   4    0.97   4   23   3    1.35   4   0.57
+chance of a one-level move per cell 0.1: nanotechnology and advanced materials are the two leading sources 93%; medical devices are the weakest source 99%
+chance of a one-level move per cell 0.2: nanotechnology and advanced materials are the two leading sources 80%; medical devices are the weakest source 97%
+chance of a one-level move per cell 0.3: nanotechnology and advanced materials are the two leading sources 67%; medical devices are the weakest source 93%
+
+== Table 24.2 one team, Galvin workshop 2005 (Table 3-1 of the report) ==
+grand total 296 | scale s 58 | largest eigenvalue of N 0.45 | one feedback group: True
+element                            S  rank  totalS rank   U  rank  totalU rank  indirect share of S
+Advanced materials                 32   3    1.16   3   25   7    0.72   8   0.53
+Nanotechnology                     52   2    1.74   2   45   2    1.41   3   0.48
+Meso- and micro-scale devices      32   3    0.98   4   35   4    1.17   4   0.44
+Advanced information science       58   1    2.01   1    6  10    0.12  10   0.50
+Bio-science                        28   5    0.85   5   45   2    1.49   2   0.43
+Enviromatics                       16   9    0.46   9   52   1    1.71   1   0.40
+Advanced sensors                   13  10    0.35  10   29   5    1.06   5   0.36
+Computing systems                  21   7    0.78   7    9   9    0.27   9   0.53
+Economics                          25   6    0.80   6   24   8    0.80   7   0.46
+Policy                             19   8    0.58   8   26   6    0.96   6   0.44
+chance of a one-level move per cell 0.1: advanced information science is the leading source 77%; enviromatics is the heaviest user 64%; nanotechnology is second source 76%
+chance of a one-level move per cell 0.2: advanced information science is the leading source 70%; enviromatics is the heaviest user 54%; nanotechnology is second source 65%
+chance of a one-level move per cell 0.3: advanced information science is the leading source 65%; enviromatics is the heaviest user 47%; nanotechnology is second source 56%
+
+== Galvin combined matrix, 17 elements (Table 3-2 of the report) ==
+grand total 973 | scale s 99 | largest eigenvalue of N 0.59 | one feedback group: True
+element                            S  rank  totalS rank   U  rank  totalU rank  indirect share of S
+Safety products                     6  17    0.13  17    9  17    0.18  17   0.52
+Environmentally friendly devices   13  16    0.18  16   19  16    0.35  16   0.26
+Hardened appliances                26  15    0.45  15   66   7    1.92   7   0.42
+Microgrids                         45   9    1.12  10   85   3    2.23   5   0.59
+Power quality technologies         35  14    0.67  14   78   5    2.34   3   0.47
+Efficient appliances               42  11    0.94  11   29  15    0.59  15   0.55
+Electrotechnologies                42  11    0.87  13   32  14    0.84  14   0.51
+Increased power flow               41  13    1.17   9   75   6    1.96   6   0.65
+Storage                            45   9    0.92  12   81   4    2.39   2   0.51
+Distributed generation             68   8    1.59   8   93   1    2.48   1   0.57
+Power electronics                  95   3    2.11   5   88   2    2.33   4   0.55
+Grid interface                     99   1    3.05   1   45  13    1.09  13   0.67
+Control hierarchy                  85   5    2.61   4   52  10    1.24   9   0.67
+DC systems                         72   7    1.60   7   64   8    1.66   8   0.54
+Sensors                            74   6    2.02   6   52  10    1.15  11   0.63
+Computational ability              86   4    2.71   3   49  12    1.13  12   0.68
+Communications                     99   1    2.97   2   56   9    1.23  10   0.66
+chance of a one-level move per cell 0.1: communications or grid interface is the leading source 80%
+chance of a one-level move per cell 0.2: communications or grid interface is the leading source 70%
+chance of a one-level move per cell 0.3: communications or grid interface is the leading source 63%
+
+== Genetic analysis on a chip, course example (calculator only; title changed, team not identified) ==
+grand total 406 | scale s 76 | largest eigenvalue of N 0.55 | one feedback group: True
+element                            S  rank  totalS rank   U  rank  totalU rank  indirect share of S
+BioMEMS                            62   1    1.77   1   52   3    1.44   4   0.54
+Photolithography                   26   9    0.76   9   26   7    0.77   7   0.55
+Biopsy technique                   19  10    0.57  10   22   8    0.66   9   0.56
+Genetic analysis                   45   4    1.26   5   76   1    2.22   1   0.53
+SNP analysis                       39   5    1.10   7   52   3    1.64   3   0.53
+Electrochemical sensors            59   2    1.71   2   45   5    1.15   6   0.55
+Microactuators                     49   3    1.54   3   22   8    0.69   8   0.58
+Battery                            39   5    1.27   4   16  10    0.37  10   0.59
+Cytometry                          36   7    1.12   6   55   2    1.66   2   0.58
+Big data analysis                  32   8    0.89   8   40   6    1.41   5   0.53
+chance of a one-level move per cell 0.1: BioMEMS is the single leading source 65%; Genetic analysis is the heaviest user 98%
+chance of a one-level move per cell 0.2: BioMEMS is the single leading source 55%; Genetic analysis is the heaviest user 92%
+chance of a one-level move per cell 0.3: BioMEMS is the single leading source 50%; Genetic analysis is the heaviest user 83%
+
+== Table 24.5 trend coupling, continuous glucose monitoring ==
+rows: strength [7, 5, 5, 7, 5, 4, 6, 6, 6, 4] net [3, 1, 1, 3, -1, -2, 6, 6, 4, 4] tension [4, 4, 4, 4, 4, 2, 0, 0, 2, 0]
+columns: strength [13, 15, 11, 16] net [-13, 15, 7, 16] tension [0, 0, 4, 0]
+
+== Measured gains ==
+Texas loop gain 0.215 amplification 1.27
+Texas loop gain 0.43 amplification 1.75
+arms: reaction 0.03 restraint 0.27 ratio 0.012 multiplier 1.01
+arms: reaction 0.12 restraint 0.27 ratio 0.198 multiplier 1.25
+space map point for shares 0.5, 0.3, 0.2: 0.4 0.17

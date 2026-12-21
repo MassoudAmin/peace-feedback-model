@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoring the Couplings: a calculator</title>
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 S. Massoud Amin. The scored matrices are not covered; see CREDITS.md. -->
+<style>
+:root{--ink:#111;--mut:#555;--line:#c9c9c9;--bg:#fff;--soft:#f3f3f3;--acc:#7A0019}
+@media (prefers-color-scheme:dark){:root{--ink:#eee;--mut:#aaa;--line:#444;--bg:#151515;--soft:#222;--acc:#e08a9a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.8em 0 .4em;border-top:1px solid var(--line);padding-top:.8em}
+p{margin:.5em 0}.mut{color:var(--mut);font-size:.92rem}button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}button.p{border-color:var(--acc);color:var(--acc)}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 6px;text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}td.c{cursor:pointer;min-width:34px;user-select:none}td.c:hover{background:var(--soft)}td.v10{font-weight:bold;color:var(--acc)}td.v0{color:var(--line)}
+.ok{color:#1a7f37}.bad{color:#b42318}svg{max-width:100%;height:auto}svg text{fill:var(--ink);font:13px Georgia,serif}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:.5em 0}
+select{max-width:100%}#tri svg,#plot svg{display:block;max-width:min(100%,600px)}@media (max-width:600px){svg text{font-size:18px}}
+details{margin:.6em 0}summary{cursor:pointer}textarea{font:14px/1.4 monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px}
+@media print{button,select,details,#file{display:none!important}h2{break-after:avoid}body{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Scoring the couplings</h1>
+<p>A free calculator for deciding what has to come first when many technologies or systems depend on one another. A group scores each connection by judgment, one pair at a time, and the page shows what the scores imply and how far they can be trusted. It accompanies Chapter 24 of <i>The Coupled World</i> by Massoud Amin.</p>
+<details open><summary><b>What it does, and who it is for</b></summary>
+<p class="mut"><b>It gives</b> an order of work, the elements that matter more than they look, the ones outside trends pull in two directions, and a dated record that can be checked later.</p>
+<p class="mut"><b>It is for</b> research directors and technology managers, small companies and startups, regulators and planners, hospitals and other institutions planning for continuity, and teachers and graduate students.</p>
+<p class="mut"><b>It does not give</b> a safety margin, a forecast with dates, or a return on investment. A score is a judgment. Do not use it alone for a decision about safety or money.</p></details>
+
+<div class="row"><label for="ds">Start from</label><select id="ds"></select><button id="addEl">Add element</button><button id="delEl">Remove last</button><button id="reset">Reset</button></div>
+<details><summary><b>How to use this page</b></summary>
+<ol class="mut"><li>Pick a loaded matrix to see how the method works, or pick the blank one for your own study.</li><li>Rename the elements, or paste a matrix from a spreadsheet in step 4.</li><li>Work down the page. Each step gives a result and a check.</li><li>At the end, save the study as a file. Open the file later to score again and compare.</li></ol>
+<p class="mut">Nothing you enter leaves your device. The page works offline once it is open.</p></details>
+<p class="mut">The steps follow the ten-step guide of the chapter and the worksheet used in the author's courses at the University of Minnesota.</p>
+
+<h2>1. The decision</h2>
+<div class="row"><input id="dq" placeholder="What has to be decided?" style="flex:2;min-width:220px" aria-label="Decision"><input id="dw" placeholder="For whom?" style="flex:1;min-width:140px" aria-label="For whom"><input id="dy" placeholder="By what year?" style="width:130px" aria-label="Year"></div>
+<p class="mut">Check: a person outside the group can repeat the decision in one sentence.</p>
+
+<h2>2. The list: position and value</h2>
+<p class="mut">For each element, rate the organization's competitive position and the element's value to the business. Use "new" for an element the organization does not yet have.</p>
+<div class="scroll" id="lst"></div>
+<p class="mut" style="margin-top:1em">Position against value. High value with a weak position is a candidate for investment or a partner. A strong position with low value is a candidate for licensing or release.</p>
+<div class="scroll" id="sv"></div>
+
+<h2>3. The space map</h2>
+<p class="mut">Name the three fields of knowledge under the work. For each element enter how much each field contributes; the three numbers are scaled to add to one. The circle is the zone of present strength: its center is the average position weighted by business value, and its radius is the spread σ. The loaded matrices carry no shares, so every element starts at the center until shares are entered.</p>
+<div class="row"><input id="c0" aria-label="Field 1" style="flex:1;min-width:150px"><input id="c1" aria-label="Field 2" style="flex:1;min-width:150px"><input id="c2" aria-label="Field 3" style="flex:1;min-width:150px"></div>
+<div class="scroll" id="shr"></div>
+<div id="tri"></div><p id="zone" class="mut"></p>
+
+<h2>4. The interaction matrix</h2>
+<p class="mut">The <b>column drives the row</b>. Tap a cell to change it: 0 none, 3 some, 10 strong. Tap a name to rename it. Points on the plot are numbered in the order of the rows.</p>
+<div class="scroll" id="mx"></div>
+<details><summary>Paste a matrix from a spreadsheet</summary><p class="mut">Copy the cells from Excel or Google Sheets, with the element names in the first column and one row per element, and paste them here. Scores must be 0, 3 or 10. Up to 20 elements.</p><textarea id="pm" rows="5" style="width:100%" aria-label="Matrix to paste"></textarea><div class="row"><button id="pmGo">Use this matrix</button><span id="pmMsg" class="mut"></span></div></details>
+<p id="chk"></p>
+
+<h2>5. Totals and rankings</h2>
+<p class="mut">S, the source score, is the column total: how much an element gives. U, the utilization score, is the row total: how much it takes. Total S and total U add the effects that pass through intermediate elements, T = N(I − N)<sup>−1</sup> with N = A/s.</p>
+<div class="scroll" id="tot"></div><p id="grp" class="mut"></p>
+
+<h2>6. The interaction plot</h2>
+<p class="mut">Lower right: foundations, which supply the others. Upper left: products, which draw on them. High on both: synergy. The region lines are a drawing convention.</p>
+<div id="plot"></div>
+
+<h2>7. How much the ranking depends on who scored</h2>
+<div class="row"><label for="pp">Chance that each score moves one level</label><select id="pp"><option value="0.1">1 in 10</option><option value="0.2">1 in 5</option><option value="0.3">3 in 10</option></select><button class="p" id="run">Run 5,000 trials</button></div>
+<p id="stab" class="mut">The scores are yours. Only the disagreement among scorers is sampled.</p>
+
+<h2>8. The trend coupling matrix</h2>
+<p class="mut">Rows are elements, columns are outside trends. Tap a cell: from −2, the trend works strongly against the element, to +2, it strongly favors it. Loaded: continuous glucose monitoring, scored by a 2017 graduate team (Table 24.5).</p>
+<div class="row"><button id="addTr">Add trend</button><button id="delTr">Remove last trend</button><button id="tcOwn">Use my elements as rows</button></div>
+<div class="scroll" id="tc"></div>
+<p class="mut">Strength is the sum of absolute scores. Net is the algebraic sum. Tension is strength minus the absolute value of net: the part that cancels. High tension marks an element, or a trend, that needs two plans.</p>
+
+<h2>9. What a score cannot give</h2>
+<div class="row"><label for="g">Measured loop gain g</label><input type="range" id="g" min="0" max="0.9" step="0.005" value="0.215"><b id="gv"></b></div>
+<p id="amp"></p>
+<p class="mut">A score ranks couplings. It has no units and cannot be turned into this number. The Texas gas and electricity loop of February 2021 had a gain between 0.215 and 0.43, from the public inquiry (Chapter 8). Only measurement gives the margin.</p>
+<h2>10. Keep the record</h2>
+<p class="mut">A scored matrix is worth most when it is dated and checked later against what happened.</p>
+<div class="row"><button class="p" id="save">Save the study (file)</button><button id="open">Open a saved study</button><input type="file" id="file" accept=".json,application/json" style="display:none" aria-label="Saved study file"><button id="dlr">Download the record for a spreadsheet</button><button id="copy">Copy the record as text</button><button id="prn">Print</button></div><p id="cp" class="mut"></p>
+<textarea id="out" rows="6" style="width:100%;display:none" aria-label="Record"></textarea>
+<h2>11. A public check: scores from 2005 against the record</h2>
+<p class="mut">A workshop for the Galvin Electricity Initiative scored seventeen elements of a more reliable power system in September 2005. The 2006 report placed them in groups, from foundations to pre-production. Ten have a public national measure.</p>
+<div class="scroll"><table><tr><th>Group in the 2006 report</th><th>Element</th><th>Measure</th><th>Latest share, United States</th></tr><tr><td>Foundation</td><td>Computing</td><td>Households with a computer</td><td>95% (2021)</td></tr><tr><td>Foundation</td><td>Communications</td><td>Households with broadband</td><td>90% (2021)</td></tr><tr><td>Foundation</td><td>Sensors</td><td>Advanced electric meters</td><td>87% (2025)</td></tr><tr><td>Feeder</td><td>Power electronics</td><td>Wind and utility-scale solar, share of generation</td><td>17% (2025)</td></tr><tr><td>Feeder</td><td>Control hierarchy</td><td>Systems that advise operators on isolating faults</td><td>15% (2024, estimate)</td></tr><tr><td>Feeder</td><td>Grid interface</td><td>Customers on net metering</td><td>3.5% (2025)</td></tr><tr><td>Feeder</td><td>Storage</td><td>Utility-scale batteries, share of capacity</td><td>2% (2024)</td></tr><tr><td>Feeder</td><td>Distributed generation</td><td>Small-scale solar, share of generation</td><td>2% (2025)</td></tr><tr><td>Synergy</td><td>Efficient appliances</td><td>LED for most or all home lighting</td><td>63% (2024)</td></tr><tr><td>Application</td><td>Microgrids</td><td>Share of electricity supplied</td><td>under 0.3% (2023)</td></tr></table></div>
+<p>The foundations are widespread, the feeders are at 2 to 17 percent, and microgrids are the smallest. Efficient lighting does not fit: it passed every feeder.</p>
+<p class="mut">This is modest support for the method and falls short of proof. The measures were chosen in 2026, with the outcomes known. Home computers and broadband were already common in 2005; without those two, a match this good would come up by chance about one time in seven. Seven elements could not be checked. The scores gave an order and no dates, and policy drove much of what was built. Method, figures, and sources are in the file BENCHMARK.md of the GitHub folder.</p>
+
+<h2>12. Terms, workshops, and credit</h2>
+<p class="mut">The code is free to use, change, and share under the MIT license. Copyright 2026 S. Massoud Amin. The scored matrices belong to their sources and are not covered by it.</p>
+<p class="mut">This page is the open part of a larger set of tools. In workshops and in-house consulting the author uses it together with proprietary tools of his own, which are not included here. Those tools are available under license, and through workshops and in-house work by Energy Policy &amp; Security Associates. Anyone can use this page without them. Information: <a href="https://eps-associates.com" style="color:var(--acc)">eps-associates.com</a></p>
+<p class="mut">To cite: M. Amin, <i>The Coupled World</i>, Chapter 24, "Scoring the Couplings."</p>
+<p class="mut">Sources: L. W. Carlson, Research-Technology Management 47 (5), 2004; Galvin Electricity Initiative, Technology Scanning, Mapping and Foresight, 2006, Tables 3-1 and 3-2; a graduate team in the Medical Device Innovation program, University of Minnesota, 2017, used with permission (continuous glucose monitoring); and a second graduate course team, shown under a changed title and without identification.</p>
+</main>
+<script>
+const DATA={"D": {"carlson": {"title": "Six broad technologies (Carlson 2004)", "names": ["Nanotechnology", "Biotechnology", "Software", "Medical devices", "Advanced materials", "Microelectronics"], "A": [[10, 0, 3, 0, 10, 3], [10, 0, 10, 3, 10, 3], [0, 0, 3, 0, 0, 3], [3, 10, 3, 0, 3, 3], [3, 3, 3, 0, 3, 3], [10, 0, 3, 0, 10, 0]]}, "galvin10": {"title": "One team, Galvin workshop, Chicago 2005 (Table 24.2)", "names": ["Advanced materials", "Nanotechnology", "Meso- and micro-scale devices", "Advanced information science", "Bio-science", "Enviromatics", "Advanced sensors", "Computing systems", "Economics", "Policy"], "A": [[0, 3, 3, 10, 3, 0, 0, 3, 3, 0], [10, 10, 3, 10, 3, 0, 0, 3, 3, 3], [10, 10, 3, 3, 3, 0, 0, 3, 3, 0], [0, 0, 0, 3, 0, 0, 0, 3, 0, 0], [3, 10, 10, 10, 0, 3, 3, 3, 0, 3], [0, 3, 3, 10, 10, 0, 10, 3, 3, 10], [3, 10, 10, 3, 3, 0, 0, 0, 0, 0], [3, 3, 0, 3, 0, 0, 0, 0, 0, 0], [3, 3, 0, 3, 3, 3, 0, 3, 3, 3], [0, 0, 0, 3, 3, 10, 0, 0, 10, 0]]}, "galvin17": {"title": "Seventeen elements, Galvin report 2006 (Table 24.4)", "names": ["Safety products", "Environmentally friendly devices", "Hardened appliances", "Microgrids", "Power quality technologies", "Efficient appliances", "Electrotechnologies", "Increased power flow", "Storage", "Distributed generation", "Power electronics", "Grid interface", "Control hierarchy", "DC systems", "Sensors", "Computational ability", "Communications"], "A": [[3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0], [0, 10, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0], [0, 0, 10, 0, 10, 3, 10, 0, 10, 3, 10, 0, 0, 10, 0, 0, 0], [0, 0, 0, 3, 3, 0, 3, 3, 3, 10, 10, 10, 10, 0, 10, 10, 10], [0, 0, 10, 10, 10, 0, 3, 0, 3, 10, 10, 3, 3, 10, 3, 0, 3], [0, 3, 0, 0, 3, 10, 10, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 10, 3, 0, 3, 3, 10, 0, 0, 3, 0, 0, 0], [0, 0, 0, 3, 0, 0, 0, 10, 3, 3, 10, 10, 3, 3, 10, 10, 10], [0, 0, 3, 10, 3, 0, 0, 3, 10, 10, 10, 3, 3, 10, 3, 3, 10], [0, 0, 0, 0, 0, 0, 0, 3, 10, 10, 10, 10, 10, 10, 10, 10, 10], [0, 0, 0, 10, 3, 3, 3, 10, 0, 3, 10, 10, 10, 10, 3, 10, 3], [0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 3, 10, 3, 0, 3, 10, 10], [0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 3, 10, 10, 0, 3, 10, 10], [0, 0, 3, 3, 3, 10, 10, 0, 3, 10, 3, 3, 3, 10, 0, 0, 3], [3, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 10, 10, 3, 10, 3, 10], [0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 10, 10, 0, 3, 10, 10], [0, 0, 0, 0, 0, 3, 0, 3, 0, 0, 0, 10, 10, 0, 10, 10, 10]]}, "chip": {"title": "Genetic analysis on a chip, course example", "names": ["BioMEMS", "Photolithography", "Biopsy technique", "Genetic analysis", "SNP analysis", "Electrochemical sensors", "Microactuators", "Battery", "Cytometry", "Big data analysis"], "A": [[10, 0, 0, 3, 3, 10, 10, 10, 3, 3], [10, 0, 0, 0, 0, 10, 3, 0, 0, 3], [3, 0, 0, 3, 3, 10, 0, 3, 0, 0], [10, 10, 10, 3, 10, 3, 10, 0, 10, 10], [10, 10, 3, 10, 0, 3, 3, 0, 10, 3], [3, 3, 3, 3, 0, 10, 10, 10, 3, 0], [3, 0, 0, 0, 3, 3, 0, 3, 10, 0], [0, 0, 0, 3, 0, 0, 3, 10, 0, 0], [3, 3, 3, 10, 10, 10, 10, 3, 0, 3], [10, 0, 0, 10, 10, 0, 0, 0, 0, 10]]}, "blank": {"title": "Your own system (blank, six elements)", "names": ["Element 1", "Element 2", "Element 3", "Element 4", "Element 5", "Element 6"], "A": [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]}}, "T": {"names": ["Monitor", "Transmitter", "Sensor", "Application software", "Contact lens sensing", "Sweat sensing", "Trend analysis software", "Data management", "Implantable sensor", "Lifestyle application"], "trends": ["Rising public cost of diabetes", "Adoption of technology in health care", "Payment for value", "Personalized medicine"], "T": [[-2, 2, 1, 2], [-2, 0, 1, 2], [-2, 0, 1, 2], [-2, 2, 1, 2], [-2, 2, -1, 0], [-2, 1, -1, 0], [0, 2, 2, 2], [0, 2, 2, 2], [-1, 2, 1, 2], [0, 2, 0, 2]]}};const D=DATA.D,TC0=DATA.T,LV=[0,3,10],$=i=>document.getElementById(i);
+let st={key:'galvin10',names:[],A:[],tn:[],tt:[],T:[],pos:[],val:[],sh:[],corners:['Physical science','Information science','Bio- and life sciences'],meta:{dq:'',dw:'',dy:''}};
+const POS=['leading','strong','capable','new'],VAL=['high','medium','low'],PW={leading:3,strong:2,capable:1,new:0},VW={high:3,medium:2,low:1};
+function fill(){const n=st.A.length;st.pos=st.names.map((_,i)=>st.pos[i]||'capable');st.val=st.names.map((_,i)=>st.val[i]||'medium');st.sh=st.names.map((_,i)=>st.sh[i]||[1,1,1]);st.pos.length=st.val.length=st.sh.length=n}
+function load(k){st.key=k;st.names=[...D[k].names];st.A=D[k].A.map(r=>[...r]);st.pos=[];st.val=[];st.sh=[];fill()}
+function loadT(){st.tn=[...TC0.names];st.tt=[...TC0.trends];st.T=TC0.T.map(r=>[...r]);}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function totals(A){const n=A.length;return{S:A[0].map((_,j)=>sum(A.map(r=>r[j]))),U:A.map(sum)}}
+function inv(M){const n=M.length,a=M.map((r,i)=>[...r,...r.map((_,j)=>i==j?1:0)]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[p][c]))p=r;if(Math.abs(a[p][c])<1e-12)return null;[a[c],a[p]]=[a[p],a[c]];const d=a[c][c];for(let j=0;j<2*n;j++)a[c][j]/=d;for(let r=0;r<n;r++)if(r!=c){const f=a[r][c];if(f)for(let j=0;j<2*n;j++)a[r][j]-=f*a[c][j]}}return a.map(r=>r.slice(n))}
+function totalInf(A){const n=A.length,{S,U}=totals(A),s=Math.max(...S,...U);if(!s)return null;const N=A.map(r=>r.map(v=>v/s)),I=inv(N.map((r,i)=>r.map((v,j)=>(i==j?1:0)-v)));if(!I)return null;const T=N.map(r=>I[0].map((_,j)=>sum(r.map((v,k)=>v*I[k][j]))));return{s,TS:T[0].map((_,j)=>sum(T.map(r=>r[j]))),TU:T.map(sum)}}
+const rank=v=>v.map(x=>1+v.filter(y=>y>x+1e-12).length);
+function oneGroup(A){const n=A.length,R=A.map(r=>r.map(v=>v>0));for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(R[i][k])for(let j=0;j<n;j++)if(R[k][j])R[i][j]=true;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!=j&&!(R[i][j]&&R[j][i]))return false;return true}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const A=st.A,n=A.length,{S,U}=totals(A);
+ let h='<table><tr><th>Row is driven by column</th>'+st.names.map((_,j)=>`<th>${j+1}</th>`).join('')+'<th>U</th></tr>';
+ A.forEach((r,i)=>{h+=`<tr><td class="nm" data-i="${i}">${i+1}&nbsp; ${esc(st.names[i])}</td>`+r.map((v,j)=>`<td class="c v${v}" data-i="${i}" data-j="${j}">${v}</td>`).join('')+`<td><b>${U[i]}</b></td></tr>`});
+ h+='<tr><th>Source S</th>'+S.map(v=>`<th>${v}</th>`).join('')+`<th>${sum(S)}</th></tr></table>`;$('mx').innerHTML=h;
+ $('chk').innerHTML=sum(S)===sum(U)?`<span class="ok">Check passed:</span> both sets of totals add to ${sum(S)}.`:'<span class="bad">Totals disagree.</span>';
+ const ti=totalInf(A);let t='<table><tr><th>Element</th><th>S</th><th>Rank</th><th>Total S</th><th>Rank</th><th>U</th><th>Rank</th><th>Total U</th><th>Rank</th></tr>';
+ const rS=rank(S),rU=rank(U),rT=ti?rank(ti.TS):[],rV=ti?rank(ti.TU):[];
+ st.names.forEach((nm,i)=>{t+=`<tr><td>${i+1}&nbsp; ${esc(nm)}</td><td>${S[i]}</td><td>${rS[i]}</td><td>${ti?ti.TS[i].toFixed(2):'-'}</td><td>${ti?rT[i]:'-'}</td><td>${U[i]}</td><td>${rU[i]}</td><td>${ti?ti.TU[i].toFixed(2):'-'}</td><td>${ti?rV[i]:'-'}</td></tr>`});
+ $('tot').innerHTML=t+'</table>';
+ $('grp').textContent=(ti?`Scale s = ${ti.s}. `:'')+(sum(S)?(oneGroup(A)?'All elements belong to one feedback group: each reaches every other and is reached back.':'The elements do not form one feedback group: at least one only feeds or only receives.'):'Enter some scores to begin.');
+ plot(S,U);drawL();drawTri();drawT();snap()}
+function plot(S,U){const m=Math.max(10,...S,...U)*1.12,W=520,H=520,L=56,B=50,P=W-L-16,Q=H-B-20,x=v=>L+v/m*P,y=v=>H-B-v/m*Q,r=0.27*m;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Interaction plot: source score across, utilization score up"><path d="M${x(0)} ${y(r)} A ${r/m*P} ${r/m*Q} 0 0 1 ${x(r)} ${y(0)} L${x(0)} ${y(0)}Z" fill="var(--soft)" stroke="var(--line)"/>`;
+ [12,28,58,76].forEach(d=>{const a=d*Math.PI/180,k=Math.min(m/Math.cos(a),m/Math.sin(a));s+=`<line x1="${x(r*Math.cos(a))}" y1="${y(r*Math.sin(a))}" x2="${x(k*Math.cos(a))}" y2="${y(k*Math.sin(a))}" stroke="var(--line)"/>`});
+ s+=`<line x1="${L}" y1="${y(0)}" x2="${x(m)}" y2="${y(0)}" stroke="var(--ink)"/><line x1="${L}" y1="${y(0)}" x2="${L}" y2="${y(m)}" stroke="var(--ink)"/>`;
+ const step=m>60?20:m>30?10:5;for(let v=0;v<=m;v+=step)s+=`<text x="${x(v)}" y="${y(0)+18}" text-anchor="middle">${v}</text><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ s+=`<text x="${L+P/2}" y="${H-8}" text-anchor="middle">Source score</text><text transform="translate(14 ${H-B-Q/2}) rotate(-90)" text-anchor="middle">Utilization score</text>`;
+ S.forEach((v,i)=>{s+=`<circle cx="${x(v)}" cy="${y(U[i])}" r="5" fill="var(--acc)"><title>${esc(st.names[i])}: S ${v}, U ${U[i]}</title></circle><text x="${x(v)+8}" y="${y(U[i])-7}">${i+1}</text>`});
+ $('plot').innerHTML=s+'</svg>'}
+function drawL(){const sel=(arr,v,k,i)=>`<select data-k="${k}" data-i="${i}" aria-label="${k}">`+arr.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')+'</select>';
+ $('lst').innerHTML='<table><tr><th>Element</th><th>Competitive position</th><th>Business value</th></tr>'+st.names.map((n,i)=>`<tr><td>${i+1}&nbsp; ${esc(n)}</td><td>${sel(POS,st.pos[i],'pos',i)}</td><td>${sel(VAL,st.val[i],'val',i)}</td></tr>`).join('')+'</table>';
+ let h='<table><tr><th>Value \\ Position</th>'+['new','capable','strong','leading'].map(p=>`<th>${p}</th>`).join('')+'</tr>';
+ VAL.forEach(v=>{h+=`<tr><th>${v}</th>`+['new','capable','strong','leading'].map(p=>`<td>${st.names.map((_,i)=>st.pos[i]===p&&st.val[i]===v?i+1:null).filter(x=>x).join(', ')||'&nbsp;'}</td>`).join('')+'</tr>'});$('sv').innerHTML=h+'</table>';
+ $('shr').innerHTML='<table><tr><th>Element</th>'+st.corners.map(c=>`<th>${esc(c)}</th>`).join('')+'<th>Distance from center</th><th>Reading</th></tr>'+st.names.map((n,i)=>`<tr><td>${i+1}&nbsp; ${esc(n)}</td>`+[0,1,2].map(j=>`<td><input type="number" min="0" step="1" value="${st.sh[i][j]}" data-i="${i}" data-j="${j}" style="width:64px" aria-label="share"></td>`).join('')+`<td id="d${i}"></td><td id="r${i}"></td></tr>`).join('')+'</table>'}
+function zoneCalc(){const s=st.sh.map(r=>{const t=sum(r.map(v=>Math.max(0,+v||0)));return t?r.map(v=>Math.max(0,+v||0)/t):[1/3,1/3,1/3]}),w=st.names.map((_,i)=>st.pos[i]==='new'?0:VW[st.val[i]]),W=sum(w);
+ const c=[0,1,2].map(j=>W?sum(s.map((r,i)=>w[i]*r[j]))/W:1/3),d=s.map(r=>Math.sqrt(sum(r.map((v,j)=>(v-c[j])**2)))),sig=W?Math.sqrt(sum(d.map((x,i)=>w[i]*x*x))/W):0;return{s,c,d,sig}}
+function drawTri(){const{s,c,d,sig}=zoneCalc(),W=520,H=470,P=380,x0=70,y0=400,X=p=>x0+(p[1]+p[2]/2)*P,Y=p=>y0-(Math.sqrt(3)/2)*p[2]*P;
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Space map"><polygon points="${x0},${y0} ${x0+P},${y0} ${x0+P/2},${y0-Math.sqrt(3)/2*P}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+ if(sig>=1e-9)g+=`<circle cx="${X(c)}" cy="${Y(c)}" r="${Math.max(3,sig/Math.SQRT2*P)}" fill="var(--soft)" stroke="var(--mut)" stroke-dasharray="5 4"/>`;
+ g+=`<text x="6" y="${y0+24}">${esc(st.corners[0])}</text><text x="${W-6}" y="${y0+24}" text-anchor="end">${esc(st.corners[1])}</text><text x="${x0+P/2}" y="${y0-Math.sqrt(3)/2*P-10}" text-anchor="middle">${esc(st.corners[2])}</text>`;
+ const same=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b))<6,lab=(p,i)=>s.findIndex(q=>same(p,q))===i?s.map((q,k)=>same(p,q)?k+1:0).filter(Boolean).join(', '):'';
+ if(sig<1e-9)g+=`<text x="${X(c)}" y="${Y(c)+30}" text-anchor="middle">Enter shares to place the elements</text>`;
+ s.forEach((p,i)=>{if(sig<1e-9)return;const r=4+2*PW[st.pos[i]],nw=st.pos[i]==='new';g+=`<circle cx="${X(p)}" cy="${Y(p)}" r="${r}" fill="${nw?'none':'var(--acc)'}" stroke="var(--acc)" stroke-width="2"><title>${esc(st.names[i])}</title></circle><text x="${X(p)+r+3}" y="${Y(p)-r}">${lab(p,i)}</text>`});
+ $('tri').innerHTML=g+'</svg>';
+ d.forEach((x,i)=>{const e=$('d'+i),f=$('r'+i);if(!e)return;e.textContent=x.toFixed(2);f.textContent=sig<1e-9?'enter shares':x<=sig?'inside the zone: enhance':x<=2*sig?'at the edge: extend':'outside: new opportunity, usually with a partner'});
+ $('zone').textContent=`Spread σ = ${sig.toFixed(2)} in units of share (0 at the center, 1.41 between two corners). Larger circles mark a stronger position; open circles are new. The edge is taken here as up to twice σ, a convention of this page.`}
+function record(){const{S,U}=totals(st.A),ti=totalInf(st.A),z=zoneCalc(),L=[];L.push('Scoring the couplings: record of '+new Date().toISOString().slice(0,10));L.push('Decision: '+st.meta.dq+' | For: '+st.meta.dw+' | By: '+st.meta.dy);L.push('');L.push('Interaction matrix (column drives row)');L.push(['',...st.names.map((_,j)=>j+1),'U'].join('\t'));st.A.forEach((r,i)=>L.push([(i+1)+' '+st.names[i],...r,U[i]].join('\t')));L.push(['Source S',...S,sum(S)].join('\t'));L.push('');L.push(['Element','Position','Value','S','U','Total S','Total U','Distance from center'].join('\t'));st.names.forEach((n,i)=>L.push([n,st.pos[i],st.val[i],S[i],U[i],ti?ti.TS[i].toFixed(2):'',ti?ti.TU[i].toFixed(2):'',z.d[i].toFixed(2)].join('\t')));L.push('Space map corners: '+st.corners.join(' | ')+' ; spread '+z.sig.toFixed(2));L.push('');L.push('Trend coupling matrix');L.push(['',...st.tt].join('\t'));st.T.forEach((r,i)=>L.push([st.tn[i],...r].join('\t')));return L.join('\n')}
+function drawT(){const T=st.T,p=st.tt.length,f=v=>v<0?'−'+(-v):(v>0?'+'+v:'0');const tri=a=>{const s_=sum(a.map(Math.abs)),n_=sum(a);return[s_,n_,s_-Math.abs(n_)]};
+ let h='<table><tr><th>Element</th>'+st.tt.map((t,j)=>`<th class="tr" data-j="${j}" title="${esc(t)}" style="cursor:pointer">${esc(t.length>18?t.slice(0,17)+'…':t)}</th>`).join('')+'<th>Strength</th><th>Net</th><th>Tension</th></tr>';
+ T.forEach((r,i)=>{const[a,b,c]=tri(r);h+=`<tr><td>${esc(st.tn[i])}</td>`+r.map((v,j)=>`<td class="c t" data-i="${i}" data-j="${j}">${f(v)}</td>`).join('')+`<td>${a}</td><td>${f(b)}</td><td><b>${c}</b></td></tr>`});
+ const cols=st.tt.map((_,j)=>tri(T.map(r=>r[j])));['Trend strength','Trend net','Trend tension'].forEach((lab,k)=>{h+=`<tr><th>${lab}</th>`+cols.map(c=>`<th>${k==1?f(c[k]):c[k]}</th>`).join('')+'<th></th><th></th><th></th></tr>'});
+ $('tc').innerHTML=h+'</table>'}
+function stab(){const A=st.A,n=A.length,p=+$('pp').value,M=5000,{S,U}=totals(A);if(!sum(S)){$('stab').textContent='Enter some scores first.';return}
+ const top=S.indexOf(Math.max(...S)),use=U.indexOf(Math.max(...U));let a=0,b=0;
+ for(let t=0;t<M;t++){const Sb=new Array(n).fill(0),Ub=new Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++){let v=A[i][j];if(Math.random()<p){const k=LV.indexOf(v)+(Math.random()<.5?-1:1);if(k>=0&&k<=2)v=LV[k]}Sb[j]+=v;Ub[i]+=v}
+  const ms=Math.max(...Sb),mu=Math.max(...Ub);if(Sb[top]===ms&&Sb.filter(v=>v===ms).length===1)a++;if(Ub[use]===mu&&Ub.filter(v=>v===mu).length===1)b++}
+ $('stab').innerHTML=`In ${M.toLocaleString()} trials, <b>${esc(st.names[top])}</b> stayed the single leading source in <b>${Math.round(100*a/M)}%</b>, and <b>${esc(st.names[use])}</b> stayed the single heaviest user in <b>${Math.round(100*b/M)}%</b>. A result that survives in fewer than about four trials in five should be reported as a group of leaders, not a ranking. The figures change slightly from run to run.`}
+function gain(){const g=+$('g').value;$('gv').textContent=g.toFixed(3);$('amp').innerHTML=`Final loss ÷ first loss = 1 ÷ (1 − g) = <b>${(1/(1-g)).toFixed(2)}</b>. The reserve has to be ${Math.round(100*(1/(1-g)-1))}% larger than the first loss alone would suggest.`}
+function snap(){try{self.claude?.hot?.snapshot(()=>JSON.parse(JSON.stringify(st)))}catch(e){}try{localStorage.setItem('cw24',JSON.stringify(st))}catch(e){}}
+function saved(){try{return JSON.parse(localStorage.getItem('cw24')||'{}')}catch(e){return{}}}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function day(){return new Date().toISOString().slice(0,10)}
+$('mx').addEventListener('click',e=>{const c=e.target.closest('td');if(!c)return;if(c.classList.contains('c')){const i=+c.dataset.i,j=+c.dataset.j;st.A[i][j]=LV[(LV.indexOf(st.A[i][j])+1)%3];$('stab').textContent='Scores changed. Run the trials again.';draw()}else if(c.classList.contains('nm')){const i=+c.dataset.i,inp=document.createElement('input');inp.value=st.names[i];inp.setAttribute('aria-label','Element name');c.textContent='';c.appendChild(inp);inp.focus();const done=()=>{st.names[i]=inp.value.trim()||st.names[i];draw()};inp.addEventListener('blur',done);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')inp.blur()})}});
+$('tc').addEventListener('click',e=>{const c=e.target.closest('td.t');if(!c)return;const i=+c.dataset.i,j=+c.dataset.j;st.T[i][j]=st.T[i][j]>=2?-2:st.T[i][j]+1;drawT();snap()});
+$('ds').innerHTML=Object.keys(D).map(k=>`<option value="${k}">${esc(D[k].title)}</option>`).join('');
+$('ds').addEventListener('change',e=>{load(e.target.value);$('stab').textContent='';draw()});
+$('reset').addEventListener('click',()=>{load(st.key);loadT();draw()});
+$('addEl').addEventListener('click',()=>{if(st.A.length>=20)return;st.A.forEach(r=>r.push(0));st.A.push(new Array(st.A.length+1).fill(0));st.names.push('Element '+st.A.length);fill();draw()});
+$('delEl').addEventListener('click',()=>{if(st.A.length<=2)return;st.A.pop();st.A.forEach(r=>r.pop());st.names.pop();fill();draw()});
+$('lst').addEventListener('change',e=>{const s=e.target;if(s.dataset.k){st[s.dataset.k][+s.dataset.i]=s.value;draw()}});
+$('shr').addEventListener('change',e=>{const s=e.target;if(s.dataset.j!==undefined){st.sh[+s.dataset.i][+s.dataset.j]=Math.max(0,+s.value||0);drawTri();snap()}});
+[0,1,2].forEach(j=>$('c'+j).addEventListener('change',e=>{st.corners[j]=e.target.value.trim()||st.corners[j];draw()}));
+['dq','dw','dy'].forEach(k=>$(k).addEventListener('input',e=>{st.meta[k]=e.target.value;snap()}));
+$('addTr').addEventListener('click',()=>{if(st.tt.length>=10)return;st.tt.push('Trend '+(st.tt.length+1));st.T.forEach(r=>r.push(0));drawT();snap()});
+$('delTr').addEventListener('click',()=>{if(st.tt.length<=1)return;st.tt.pop();st.T.forEach(r=>r.pop());drawT();snap()});
+$('tcOwn').addEventListener('click',()=>{st.tn=[...st.names];st.T=st.names.map(()=>st.tt.map(()=>0));drawT();snap()});
+$('tc').addEventListener('click',e=>{const h=e.target.closest('th.tr');if(!h)return;const j=+h.dataset.j,inp=document.createElement('input');inp.value=st.tt[j];inp.setAttribute('aria-label','Trend name');h.textContent='';h.appendChild(inp);inp.focus();const done=()=>{st.tt[j]=inp.value.trim()||st.tt[j];drawT();snap()};inp.addEventListener('blur',done);inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')inp.blur()})});
+$('copy').addEventListener('click',async()=>{const txt=record();try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copied. Paste it into a document or a spreadsheet.'}catch(e){const o=$('out');o.style.display='block';o.value=txt;o.select();$('cp').textContent='Select the text and copy it.'}});
+$('save').addEventListener('click',()=>{dl('couplings-study-'+day()+'.json',JSON.stringify({saved:day(),study:st},null,1),'application/json');$('cp').textContent='Saved. Keep the file with its date.'});
+$('open').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),s=d.study||d;if(!ok(s))throw 0;st=Object.assign(st,s);st.key=D[st.key]?st.key:'blank';start(st);$('cp').textContent='Opened the study'+(d.saved?' saved on '+d.saved:'')+'.'}catch(x){$('cp').textContent='That file is not a saved study from this page.'}};r.readAsText(f);e.target.value=''});
+$('dlr').addEventListener('click',()=>dl('couplings-record-'+day()+'.tsv',record(),'text/tab-separated-values'));
+$('prn').addEventListener('click',()=>print());
+$('pmGo').addEventListener('click',()=>{const rows=$('pm').value.split(/\r?\n/).map(r=>r.split(/\t|,/).map(c=>c.trim())).filter(r=>r.some(c=>c!==''));const n=rows.length,m=$('pmMsg');if(n<2||n>20){m.textContent='Paste 2 to 20 rows.';return}const A=[],names=[];for(const r of rows){if(r.length<n+1){m.textContent='Each row needs a name and '+n+' scores.';return}const v=r.slice(1,n+1).map(Number);if(v.some(x=>!LV.includes(x))){m.textContent='Scores must be 0, 3 or 10. Check the row "'+r[0]+'".';return}names.push(r[0]||('Element '+(names.length+1)));A.push(v)}st.key='blank';st.names=names;st.A=A;st.pos=[];st.val=[];st.sh=[];fill();$('ds').value='blank';$('stab').textContent='';draw();m.textContent='Loaded '+n+' elements.'});
+function ok(s){return s&&Array.isArray(s.A)&&s.A.length>=2&&s.A.length<=20&&Array.isArray(s.names)&&s.names.length===s.A.length&&s.A.every(r=>Array.isArray(r)&&r.length===s.A.length&&r.every(v=>LV.includes(v)))}
+if(self.claude){['save','dlr','open'].forEach(k=>$(k).style.display='none')}
+$('run').addEventListener('click',stab);$('g').addEventListener('input',gain);
+function start(d){if(ok(d)){st=Object.assign(st,d)}else{load('galvin10');loadT()}fill();$('ds').value=st.key;[0,1,2].forEach(j=>$('c'+j).value=st.corners[j]);['dq','dw','dy'].forEach(k=>$(k).value=st.meta[k]||'');draw();gain()}
+self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??saved());
+</script></body></html>

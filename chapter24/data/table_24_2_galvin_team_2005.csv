@@ -1,0 +1,11 @@
+Row is driven by column,Advanced materials,Nanotechnology,Meso- and micro-scale devices,Advanced information science,Bio-science,Enviromatics,Advanced sensors,Computing systems,Economics,Policy
+Advanced materials,0,3,3,10,3,0,0,3,3,0
+Nanotechnology,10,10,3,10,3,0,0,3,3,3
+Meso- and micro-scale devices,10,10,3,3,3,0,0,3,3,0
+Advanced information science,0,0,0,3,0,0,0,3,0,0
+Bio-science,3,10,10,10,0,3,3,3,0,3
+Enviromatics,0,3,3,10,10,0,10,3,3,10
+Advanced sensors,3,10,10,3,3,0,0,0,0,0
+Computing systems,3,3,0,3,0,0,0,0,0,0
+Economics,3,3,0,3,3,3,0,3,3,3
+Policy,0,0,0,3,3,10,0,0,10,0

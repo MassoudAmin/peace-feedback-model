@@ -1,0 +1,18 @@
+Row is driven by column,Safety products,Environmentally friendly devices,Hardened appliances,Microgrids,Power quality technologies,Efficient appliances,Electrotechnologies,Increased power flow,Storage,Distributed generation,Power electronics,Grid interface,Control hierarchy,DC systems,Sensors,Computational ability,Communications
+Safety products,3,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0
+Environmentally friendly devices,0,10,0,0,0,3,0,0,0,0,3,0,0,0,3,0,0
+Hardened appliances,0,0,10,0,10,3,10,0,10,3,10,0,0,10,0,0,0
+Microgrids,0,0,0,3,3,0,3,3,3,10,10,10,10,0,10,10,10
+Power quality technologies,0,0,10,10,10,0,3,0,3,10,10,3,3,10,3,0,3
+Efficient appliances,0,3,0,0,3,10,10,0,0,0,3,0,0,0,0,0,0
+Electrotechnologies,0,0,0,0,0,10,3,0,3,3,10,0,0,3,0,0,0
+Increased power flow,0,0,0,3,0,0,0,10,3,3,10,10,3,3,10,10,10
+Storage,0,0,3,10,3,0,0,3,10,10,10,3,3,10,3,3,10
+Distributed generation,0,0,0,0,0,0,0,3,10,10,10,10,10,10,10,10,10
+Power electronics,0,0,0,10,3,3,3,10,0,3,10,10,10,10,3,10,3
+Grid interface,0,0,0,3,0,0,0,0,0,3,3,10,3,0,3,10,10
+Control hierarchy,0,0,0,0,0,0,0,3,0,3,3,10,10,0,3,10,10
+DC systems,0,0,3,3,3,10,10,0,3,10,3,3,3,10,0,0,3
+Sensors,3,0,0,0,0,0,0,3,0,0,0,10,10,3,10,3,10
+Computational ability,0,0,0,3,0,0,0,3,0,0,0,10,10,0,3,10,10
+Communications,0,0,0,0,0,3,0,3,0,0,0,10,10,0,10,10,10

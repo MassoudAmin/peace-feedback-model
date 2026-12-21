@@ -1,0 +1,21 @@
+17 elements, 10 with a public national measure
+
+Computational ability   Foundation     95.0%  2021  Households with a computer, smartphones included in the later year
+Communications          Foundation     90.0%  2021  Households with a broadband subscription
+Sensors                 Foundation     87.0%  2025  Advanced meters
+Power electronics       Feeder         17.0%  2025  Wind and utility-scale solar, most of which connect through power converters
+Control hierarchy       Feeder         15.0%  2024  Distribution management systems that advise operators on locating and isolating faults
+Grid interface          Feeder          3.5%  2025  Customers on net metering
+Storage                 Feeder          2.0%  2024  Utility-scale batteries
+Distributed generation  Feeder          2.0%  2025  Small-scale solar, under 1 MW
+Efficient appliances    Synergy        63.0%  2024  LED bulbs for most or all indoor lighting
+Microgrids              Application     0.3%  2023  Microgrids
+
+All ten measured elements
+  elements 10; pairs from different regions that agree 27, against 5
+  random assignments that agree at least as well: 73 of 5040 (0.014)
+  pairs against: Power electronics / Efficient appliances; Control hierarchy / Efficient appliances; Grid interface / Efficient appliances; Storage / Efficient appliances; Distributed generation / Efficient appliances
+Without the two indirect measures (computers, home broadband)
+  elements 8; pairs from different regions that agree 13, against 5
+  random assignments that agree at least as well: 48 of 336 (0.143)
+  pairs against: Power electronics / Efficient appliances; Control hierarchy / Efficient appliances; Grid interface / Efficient appliances; Storage / Efficient appliances; Distributed generation / Efficient appliances

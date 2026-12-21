@@ -1,0 +1,11 @@
+Row is driven by column,BioMEMS,Photolithography,Biopsy technique,Genetic analysis,SNP analysis,Electrochemical sensors,Microactuators,Battery,Cytometry,Big data analysis
+BioMEMS,10,0,0,3,3,10,10,10,3,3
+Photolithography,10,0,0,0,0,10,3,0,0,3
+Biopsy technique,3,0,0,3,3,10,0,3,0,0
+Genetic analysis,10,10,10,3,10,3,10,0,10,10
+SNP analysis,10,10,3,10,0,3,3,0,10,3
+Electrochemical sensors,3,3,3,3,0,10,10,10,3,0
+Microactuators,3,0,0,0,3,3,0,3,10,0
+Battery,0,0,0,3,0,0,3,10,0,0
+Cytometry,3,3,3,10,10,10,10,3,0,3
+Big data analysis,10,0,0,10,10,0,0,0,0,10

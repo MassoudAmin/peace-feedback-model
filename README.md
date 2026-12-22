@@ -203,4 +203,4 @@ The folder `debt_interest_loop` belongs to Chapter 12. It has a calculator that 
 
 ## License
 
-The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24` and `debt_interest_loop` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms (`data/README.md` lists them). The derived panels are shared so that the reported results can be checked.
+The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24` and `debt_interest_loop` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms, and the MIT License does not cover the data in `panels/` (`data/README.md` lists the sources and the terms). The derived panels are shared so that the reported results can be checked.

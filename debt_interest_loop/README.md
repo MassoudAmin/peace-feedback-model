@@ -24,7 +24,7 @@ b(t) = [(1 + r) / (1 + g)] b(t-1) - p(t)               (12.4)  debt accounting
 ρ* = (r - g) + b ∂r/∂b                                 (12.6)  the required response
 ```
 
-If the fiscal response ρ is above ρ*, a departure of the debt ratio dies out. If it is below, the departure grows each year by the shortfall ρ* - ρ.
+A departure dies out when the multiplier 1 + ρ* - ρ lies between -1 and 1, that is, when ρ* < ρ < ρ* + 2. Every multiplier measured here is positive (0.22 to 1.75 in the eighteen-country cases), so the test has one side: with ρ above ρ* a departure shrinks without changing sign, and with ρ below ρ* it grows each year by the fraction ρ* - ρ, the shortfall.
 
 | Term | In economics | In dynamical systems |
 |---|---|---|
@@ -32,9 +32,9 @@ If the fiscal response ρ is above ρ*, a departure of the debt ratio dies out. 
 | r - g | interest-growth differential | growth rate of a departure with no feedback |
 | ∂r/∂b | effect of debt on the borrowing rate | reinforcing feedback |
 | ρ | coefficient of the fiscal reaction function (Bohn 1998) | gain of the correcting feedback |
-| ρ* | smallest response that stabilizes the ratio. Without the ∂r/∂b term, ρ > ρ* is the condition for a passive fiscal policy (Leeper 1991). ρ* < 0 is the condition r < g - φ of Mian, Straub, and Sufi (2025), with φ = b ∂r/∂b | stability threshold |
+| ρ* | smallest response that stabilizes the ratio. Without the ∂r/∂b term, ρ* < ρ < ρ* + 2 is the condition that defines a passive fiscal policy (Leeper 1991). ρ* < 0 is the condition r < g - φ of Mian, Straub, and Sufi (2025), with φ = b ∂r/∂b | lower stability threshold |
 | 1 + ρ* - ρ | persistence of a debt shock | eigenvalue of the closed loop, per year |
-| pass-through of market rates to the rate paid | partial adjustment | first-order lag; it sets the speed, and its long-run gain enters the threshold |
+| pass-through of market rates to the rate paid | partial adjustment | first-order lag. While the coefficients are fixed and no entry of the two-state system is negative (ρ at most 1 + r - g), it sets the speed, and only its long-run gain enters ρ*. The upper limit lies outside that range, and the lag moves it |
 
 ## What the data show
 
@@ -75,7 +75,7 @@ Use 25 years or more. With fewer, the standard error understates the doubt.
 
 ## Limits
 
-- The equations are a linear approximation near the path, with constant coefficients. Figure 12.3 shows how far from constant the U.S. response has been.
+- The equations are a linear approximation near the path, with constant coefficients. Table 12.1 and the calculator leave out the lag. With it, the U.S. departure at fiscal 2025 values doubles in about 14 years instead of 12. Figure 12.3 shows how far from constant the U.S. response has been.
 - The result describes the regime in force. It gives no forecast, no date, and no probability of default, and it is not investment advice.
 - ρ is an estimated regression coefficient. It describes what budgets did when debt rose and does not prove why.
 - For the eighteen countries the budget balance is central government and the debt is total public debt. Interest payments are not in that record, so the primary balance there is estimated from the long-term rate. The two series agree well in most countries and poorly in Norway.

@@ -31,6 +31,19 @@ Download each file into this directory under the name shown. Nothing here is red
 | `rtfp/WLD_RTFP_country_2026-11-02.csv` | World Bank Real Time Food Prices, monthly food price inflation by country, microdata.worldbank.org/catalog/4509 | monthly_panel |
 | `adjacency.csv` | Land-border pairs, two columns `country_a`, `country_b`, in UCDP country names | loops4 |
 
+## Terms of the data in `panels/`
+
+The MIT license of this repository covers the code. The yearly panels were assembled from the sources above, and each column keeps the terms of its provider. Terms read on December 21, 2026, except UCDP's, read on December 18:
+
+| Columns | Provider | Terms |
+|---|---|---|
+| names that begin with `v2x_` | V-Dem | CC BY-SA 4.0: credit, and the same license on anything shared that is built on them |
+| deaths, onsets, pairs | UCDP | CC BY 4.0: cite the publications listed with each dataset |
+| `mil`, `mil3` | SIPRI | non-commercial scholarship and teaching with credit; reproducing 10 percent or more of a data set, or commercial use, needs SIPRI's permission (sipri.org/about/terms-and-conditions) |
+| `wvs7_*.csv` (averages by country and region) | World Values Survey | the survey files are for non-profit use and are not redistributed here; cite the survey |
+
+For the other columns see the provider named in the table above.
+
 Two notes.
 
 `adjacency.csv` is not a download. It is a list of land-border pairs written in UCDP country names. Any land-contiguity source will serve once its country names are matched to UCDP's. The list used for the book is not shipped, so the contagion result of `loops4.py` is the one result here that a second party must rebuild an input for.

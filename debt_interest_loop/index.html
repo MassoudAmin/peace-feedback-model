@@ -35,11 +35,11 @@ textarea{width:100%;font:13px/1.4 monospace;color:inherit;background:var(--bg);b
 <h2>2. Required and measured response</h2>
 <p id="ans" class="big" aria-live="polite"></p>
 <div class="scroll" id="tab"></div>
-<p class="mut">The required response is &rho;* = (<i>r</i> &minus; <i>g</i>) + <i>b</i> &middot; d<i>r</i>/d<i>b</i>. Each year a departure of the debt ratio from its path is multiplied by 1 + &rho;* &minus; &rho;, equation (12.5). Below one it dies out. Above one it grows.</p>
+<p class="mut">The required response is &rho;* = (<i>r</i> &minus; <i>g</i>) + <i>b</i> &middot; d<i>r</i>/d<i>b</i>. Each year a departure of the debt ratio from its path is multiplied by 1 + &rho;* &minus; &rho;, equation (12.5). Between 0 and 1 it dies out without changing sign, and above 1 it grows. A response more than one above &rho;* makes the multiplier negative: the correction overshoots, and above &rho;* + 2 the departure grows.</p>
 
 <h2>3. A ten-point departure over thirty years</h2>
 <div id="plot"></div>
-<p class="mut">The line uses &rho; as given. The shaded band uses the ends of its 95 percent interval. All terms are kept constant, which is the weakest assumption here: Figure 12.3 of the book shows how much the U.S. response moved.</p>
+<p class="mut">The line uses &rho; as given. The shaded band uses the ends of its 95 percent interval. All terms are kept constant, which is the weakest assumption here: Figure 12.3 of the book shows how much the U.S. response moved. The lag of step 4 is left out. With it, the U.S. departure at fiscal 2025 values doubles in about 14 years instead of 12.</p>
 
 <h2>4. One added percentage point on market rates</h2>
 <div class="in"><label for="lam">Share of the gap to market rates closed each year</label><input id="lam" type="number" step="any" value="0.3173"><label for="kap">Long-run pass-through to the rate paid</label><input id="kap" type="number" step="any" value="0.8943"></div>
@@ -72,24 +72,24 @@ const $=i=>document.getElementById(i),F=["b","r","g","l","rho","se","y"],num=i=>
 const sg=(v,d)=>(v<0?"\u2212":"+")+Math.abs(v).toFixed(d);
 function required(b,rg,l){return (rg+l/100*b)/100}
 function years(s){return s>0?Math.log(2)/Math.log(1+s):Math.log(.5)/Math.log(1+s)}
-function say(s){if(Math.abs(s)<5e-4)return "stays about the same size";if(1+s<=0)return "is corrected within a year";const t=years(s),k=t>=200?"more than 200":t>=10?t.toFixed(0):t.toFixed(1);return (s>0?"doubles in ":"halves in ")+k+" years"}
+function say(s){if(Math.abs(s)<5e-4)return "stays about the same size";if(1+s<=-1)return "changes sign every year and grows";if(1+s<0)return "changes sign every year and dies out";if(1+s===0)return "is corrected in one year";const t=years(s),k=t>=200?"more than 200":t>=10?t.toFixed(0):t.toFixed(1);return (s>0?"doubles in ":"halves in ")+k+" years"}
 function calc(){const [b,r,g,l,rho]=["b","r","g","l","rho"].map(num),se=num("se")||0,Y=num("y");
  if([b,r,g,l,rho].some(Number.isNaN)){$("ans").textContent="Enter debt, the two rates, the lenders\u2019 response, and the fiscal response.";$("tab").innerHTML=$("plot").innerHTML=$("cost").innerHTML="";return}
  const need=required(b,r-g,l),s=need-rho,lo=s-1.96*se,hi=s+1.96*se;
- $("ans").innerHTML=s>0?`<span class="bad">Shortfall of ${s.toFixed(3)} a year.</span> A departure of the debt ratio from its path ${say(s)}.`:`<span class="ok">No shortfall.</span> The response exceeds the required one by ${(-s).toFixed(3)}, and a departure ${say(s)}.`;
+ $("ans").innerHTML=s>0?`<span class="bad">Shortfall of ${s.toFixed(3)} a year.</span> A departure of the debt ratio from its path ${say(s)}.`:s<=-2?`<span class="bad">The response is too strong.</span> It is above &rho;* + 2 = ${(need+2).toFixed(3)}, so each correction overshoots, and a departure ${say(s)}.`:`<span class="ok">No shortfall.</span> The response exceeds the required one by ${(-s).toFixed(3)}, and a departure ${say(s)}.`;
  let h=`<table><tr><td>Required response &rho;*</td><td class="n">${sg(need,3)}</td></tr><tr><td>&nbsp;&nbsp;from the rate minus growth</td><td class="n">${sg((r-g)/100,3)}</td></tr><tr><td>&nbsp;&nbsp;from the lenders\u2019 response</td><td class="n">${sg(l*b/1e4,3)}</td></tr><tr><td>Fiscal response &rho;</td><td class="n">${sg(rho,3)}</td></tr><tr><td>Shortfall &rho;* &minus; &rho;</td><td class="n">${sg(s,3)}</td></tr>`;
  if(se>0)h+=`<tr><td>95 percent band</td><td class="n">${sg(lo,3)} to ${sg(hi,3)}</td></tr>`+(lo<0&&hi>0?`<tr><td colspan="2">The band includes zero: this record does not settle the sign.</td></tr>`:"");
  h+=need>0?`<tr><td>Tightening the loop requires for each added ten points of debt</td><td class="n">${(10*need).toFixed(2)} percent${Y>0?`<br>${(need*.1*Y).toPrecision(3)} billion a year`:""}</td></tr>`:`<tr><td colspan="2">With growth this far above the rate paid, the loop returns to its path without any tightening.</td></tr>`;
  $("tab").innerHTML=h+"</table>";plot(s,lo,hi,se>0);
  const lam=num("lam"),kap=num("kap");
  if(lam>0&&lam<=1&&kap>0){const at=n=>kap*(1-Math.pow(1-lam,n))*b/100,m=v=>v.toFixed(2)+" percent"+(Y>0?` (${(v/100*Y).toPrecision(3)} billion a year)`:"");$("cost").innerHTML=`At this debt it costs ${m(at(1))} in the first year, ${m(at(3))} by the third, and ${m(kap*b/100)} in the end.`}else $("cost").textContent="Enter a share between 0 and 1 and a pass-through above 0."}
-function plot(s,lo,hi,band){const N=30,W=640,H=340,L=52,B=44,T=14,R=14,p=x=>Array.from({length:N+1},(_,t)=>10*Math.pow(Math.max(0,1+x),t));
- const a=p(s),u=p(hi),d=p(lo),top=Math.min(100,Math.max(12,...a,...(band?u:[]))*1.05),X=t=>L+t/N*(W-L-R),Y=v=>H-B-Math.min(v,top*1.2)/top*(H-B-T),path=q=>q.map((v,t)=>(t?"L":"M")+X(t).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+function plot(s,lo,hi,band){const N=30,W=640,H=340,L=52,B=44,T=14,R=14,p=x=>Array.from({length:N+1},(_,t)=>10*Math.pow(Math.abs(1+x),t));
+ const a=p(s),e1=p(hi),e2=p(lo),u=e1.map((v,i)=>Math.max(v,e2[i])),d=(1+lo<0&&1+hi>0)?p(-1):e1.map((v,i)=>Math.min(v,e2[i])),top=Math.min(100,Math.max(12,...a,...(band?u:[]))*1.05),X=t=>L+t/N*(W-L-R),Y=v=>H-B-Math.min(v,top*1.2)/top*(H-B-T),path=q=>q.map((v,t)=>(t?"L":"M")+X(t).toFixed(1)+" "+Y(v).toFixed(1)).join("");
  const st=top>60?20:top>25?10:top>13?5:2;let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Size of a ten-point departure over thirty years"><defs><clipPath id="c"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-B-T}"/></clipPath></defs>`;
  for(let v=0;v<=top;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
  g+=`<g clip-path="url(#c)">`;if(band)g+=`<path d="${path(u)}${[...d].reverse().map((v,i)=>"L"+X(N-i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}Z" fill="var(--acc)" opacity=".14"/>`;
  g+=`<path d="${path(a)}" fill="none" stroke="var(--acc)" stroke-width="2.6"/></g>`;for(let t=0;t<=N;t+=5)g+=`<text x="${X(t)}" y="${H-B+20}" text-anchor="middle">${t}</text>`;
- $("plot").innerHTML=g+`<text x="${L}" y="${T+2}" dx="6" dy="10">departure, points</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">years</text></svg>`}
+ $("plot").innerHTML=g+`<text x="${L}" y="${T+2}" dx="6" dy="10">${1+s<0?"size of the departure, points":"departure, points"}</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">years</text></svg>`}
 function parse(t){const L=t.trim().split(/\r?\n/).filter(x=>x.trim());if(L.length<3)throw "Paste a heading row and at least a few years.";const sep=L[0].includes("\t")?"\t":L[0].includes(";")?";":",",cut=x=>x.split(sep).map(v=>v.trim().replace(/^"|"$/g,"")),H=cut(L[0]).map(x=>x.toLowerCase());
  for(const k of ["year","debt","balance"])if(!H.includes(k))throw `The heading row needs a column called ${k}.`;
  return L.slice(1).map(x=>{const c=cut(x),o={};H.forEach((h,i)=>{const v=parseFloat((c[i]||"").replace(/[\u2212\u2013]/g,"-").replace(/[%\s]/g,""));o[h]=Number.isFinite(v)?v:null});return o}).filter(o=>o.year!==null)}

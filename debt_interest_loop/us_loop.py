@@ -15,6 +15,8 @@ Notation, as in the book:
     rho  fiscal response: change in p for one more point of b (Bohn 1998)
     rho* required response, equation (12.6): (r - g) + b * dr/db
 A departure of b from its path is multiplied each year by 1 + rho* - rho, equation (12.5).
+It dies out when rho* < rho < rho* + 2. Every multiplier measured here is positive, so the
+test comes down to rho > rho*.
 """
 from pathlib import Path
 import numpy as np, pandas as pd, statsmodels.api as sm
@@ -29,6 +31,27 @@ LENDERS = 3.0      # dr/db: basis points on the rate for one more point of debt 
 def required_response(b, r_minus_g, lenders=LENDERS):
     """Equation (12.6). Inputs in percent and basis points; the answer is per year."""
     return (r_minus_g + lenders / 100 * b) / 100
+
+
+def multiplier_with_lag(b, r_minus_g, rho, speed, share, lenders=LENDERS):
+    """Yearly multiplier when the rate paid closes the share `speed` of its gap each year and `share` of a
+    change in market rates gets through in the end. The state is (departure of debt, departure of the rate)."""
+    b, rg, m = b / 100, r_minus_g / 100, lenders / 100
+    F = np.array([[1 + rg - rho + b * speed * share * m, b * (1 - speed)], [speed * share * m, 1 - speed]])
+    return np.abs(np.linalg.eigvals(F)).max()
+
+
+def stable_range(b, r_minus_g, speed, share):
+    """The two limits on rho between which a departure dies out, by bisection."""
+    stable = lambda x: multiplier_with_lag(b, r_minus_g, x, speed, share) < 1
+    ends = []
+    for out in (-1.0, 4.0):
+        inside = 1.0
+        for _ in range(60):
+            mid = (inside + out) / 2
+            inside, out = (mid, out) if stable(mid) else (inside, mid)
+        ends.append(inside)
+    return ends
 
 
 def fiscal_year(monthly):
@@ -151,6 +174,13 @@ def main():
     s = required_response(last.b, last.r - last.g) - late[0]
     dbl = lambda x: np.log(2) / np.log(1 + x)
     print(f"   years for a departure to double at fiscal 2025 values: {dbl(s):.1f}; at the ends of the band {dbl(s - 1.96 * late[1]):.0f} and {dbl(s + 1.96 * late[1]):.1f}")
+
+    print(f"   with the lag of part 2 and its long-run pass-through: {dbl(multiplier_with_lag(last.b, last.r - last.g, late[0], lam, k / lam) - 1):.1f}")
+    print("   limits on rho between which a departure dies out, fiscal 2025 values, by the share of the gap closed each year:")
+    for speed in (0.05, lam, 0.95):
+        low, high = stable_range(last.b, last.r - last.g, speed, k / lam)
+        print(f"      {speed:.2f}: {low:.4f} to {high:.3f}")
+    print("   the lag leaves the lower limit where it is and moves the upper one")
 
     print("\n5. Debt and yield side by side (fiscal-year averages)")
     print(f"   1981: debt {f.b[1981]:.1f} percent of GDP, ten-year yield {f.y10[1981]:.1f} percent.  2020: {f.b[2020]:.1f} and {f.y10[2020]:.1f}")

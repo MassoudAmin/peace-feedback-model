@@ -30,6 +30,12 @@
    The same, with the 1948-2000 rho              +0.5   99  +0.035  +0.086     -0.051   -0.084 to -0.018
    tightening required for each added ten points of debt, repriced case: 0.35 percent of GDP, $106 billion a year
    years for a departure to double at fiscal 2025 values: 12.4; at the ends of the band 97 and 6.8
+   with the lag of part 2 and its long-run pass-through: 13.7
+   limits on rho between which a departure dies out, fiscal 2025 values, by the share of the gap closed each year:
+      0.05: 0.0105 to 1.985
+      0.32: 0.0105 to 1.989
+      0.95: 0.0105 to 2.008
+   the lag leaves the lower limit where it is and moves the upper one
 
 5. Debt and yield side by side (fiscal-year averages)
    1981: debt 24.6 percent of GDP, ten-year yield 13.5 percent.  2020: 98.5 and 1.1

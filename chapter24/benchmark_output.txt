@@ -8,7 +8,7 @@ Control hierarchy       Feeder         15.0%  2024  Distribution management syst
 Grid interface          Feeder          3.5%  2025  Customers on net metering
 Storage                 Feeder          2.0%  2024  Utility-scale batteries
 Distributed generation  Feeder          2.0%  2025  Small-scale solar, under 1 MW
-Efficient appliances    Synergy        63.0%  2024  LED bulbs for most or all indoor lighting
+Efficient appliances    Synergy        63.0%  2024  Mostly LED bulbs for indoor lighting
 Microgrids              Application     0.3%  2023  Microgrids
 
 All ten measured elements

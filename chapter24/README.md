@@ -60,7 +60,7 @@ Ten of the seventeen have a public national measure. Seven do not, or none was f
 | Feeder | Grid interface | Customers on net metering | 3.5% (2025) |
 | Feeder | Storage | Utility-scale batteries, share of capacity | 2% (2024) |
 | Feeder | Distributed generation | Small-scale solar, share of generation | 2% (2025) |
-| Synergy | Efficient appliances | LED for most or all home lighting | 63% (2024) |
+| Synergy | Efficient appliances | Mostly LED bulbs for indoor lighting | 63% (2024) |
 | Application | Microgrids | Share of electricity supplied | under 0.3% (2023) |
 
 **What agrees.** The three foundations are widespread, the five feeders are at 2 to 17 percent, and microgrids, an application, are the smallest.

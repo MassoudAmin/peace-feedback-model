@@ -56,8 +56,8 @@ If you know a better measure for any element, open an issue with its source.
 
 - Galvin Electricity Initiative, *Technology Scanning, Mapping, and Foresight*, principal investigators M. Amin and L. Carlson, EPRI, Palo Alto, CA, and The Galvin Project, Inc., Chicago, IL, 2006. https://massoud-amin.umn.edu/sites/massoud-amin.umn.edu/files/2020-03/galvin_initiative_task3.pdf
 - Federal Energy Regulatory Commission, *2008 Assessment of Demand Response and Advanced Metering*, December 2008.
-- U.S. Energy Information Administration, *Electric Power Annual*, Tables 4.10 and 10.5; *Today in Energy*, May 15, 2012; September 5, 2024; March 12, 2025; March 20 and March 23, 2026; and the 2026 article on small-scale solar generation, https://www.eia.gov/todayinenergy/detail.php?id=68324
+- U.S. Energy Information Administration, *Electric Power Annual*, Tables 4.10 and 10.5; *Today in Energy*, May 15, 2012; September 5, 2024 (https://www.eia.gov/todayinenergy/detail.php?id=63025); March 12, 2025 (https://www.eia.gov/todayinenergy/detail.php?id=64705); March 20 and March 23, 2026; and the 2026 article on small-scale solar generation, https://www.eia.gov/todayinenergy/detail.php?id=68324
 - U.S. Census Bureau, *Computer and Internet Use in the United States: 2003* (P23-208) and *2021* (ACS-56).
-- Pew Research Center, "Home broadband use by community type."
-- U.S. Department of Energy, *Pathways to Commercial Liftoff: Innovative Grid Deployment*, April 2024.
+- Pew Research Center, "Home broadband use by community type," October 19, 2026, https://www.pewresearch.org/chart/home-broadband-use-by-community-type/
+- U.S. Department of Energy, *Pathways to Commercial Liftoff: Innovative Grid Deployment*, April 2024, Table 5, https://www.energy.gov/sites/default/files/2025-07/LIFTOFF_DOE_Innovative-Grid-Deployment.pdf
 - Center for Climate and Energy Solutions, "Microgrids."

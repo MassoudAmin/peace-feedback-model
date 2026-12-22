@@ -1,10 +1,25 @@
+# The Coupled World: code and data
+
+This repository goes with S. Massoud Amin, *The Coupled World: How Failures Travel, and What Keeps Systems Working* (manuscript, 2026). Find your chapter here. The two calculators run in a browser, with nothing to install.
+
+| Chapters | What is here | Where | Start with |
+|---|---|---|---|
+| 12, Markets in the Loop | The loop between public debt and interest: calculator, U.S. record 1948 to 2025, test on eighteen countries | [`debt_interest_loop`](debt_interest_loop) | [the calculator](https://massoudamin.github.io/peace-feedback-model/debt_interest_loop/), or `python debt_interest_loop/us_loop.py` |
+| 24, Scoring the Couplings | Calculator and scored matrices for deciding what to work on first | [`chapter24`](chapter24) | [the calculator](https://massoudamin.github.io/peace-feedback-model/chapter24/) |
+| 17 to 20, the peace model | Forecast test, simulation, laboratory game, and derived panels | `code`, `panels`, `outputs` | `python code/table_11_2_from_panels.py`, then `python code/peace_simulation.py` and `python code/peace_game.py` |
+| 7, 8, 13, 15, 19, 22, 23, 25 | The checks behind the theorems and worked numbers | [`book_checks`](book_checks) | `python book_checks/code/loop_gain_interval.py` |
+
+To run the scripts: Python 3, then `pip install -r requirements.txt`. Run them from the top folder of this repository.
+
+The rest of this file is the guide to the peace model.
+
 # Peace as a Coupled Feedback System: replication package
 
-Version 3.0, November 12, 2026; additions and one correction of December 18, 2026; one script and a license added December 21, 2026 (last two sections). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
+Version 3.0, November 12, 2026; additions and one correction of December 18, 2026; one script, a license, and the folders `chapter24` and `debt_interest_loop` added December 21, 2026 (last two sections). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
 
 Additions of December 18, 2026 (two Version 3.0 files, `panels/borders.csv` and `code/two_more_equations.py`, were corrected the same day; see the last section): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
 
-Everything here is public. The derived panels are shipped, so the yearly results can be checked without downloading any source data. The remaining results need the public source files listed in `data/README.md`.
+Everything in the peace-model package is public. The derived panels are shipped, so the yearly results can be checked without downloading any source data. The remaining results need the public source files listed in `data/README.md`.
 
 ## Layout
 
@@ -18,6 +33,8 @@ book_checks/   added December 18, 2026: scripts, recorded outputs, and two deriv
                for the numbers added to the book (see book_checks/README.md)
 chapter24/     added December 21, 2026: the calculator, data, and scripts for Chapter 24,
                Scoring the Couplings (see chapter24/README.md)
+debt_interest_loop/   added December 21, 2026: the calculator, data, and scripts for the section
+               of Chapter 12 on public debt and interest (see debt_interest_loop/README.md)
 ```
 
 Three files describe the package: this file (the Version 3.0 scripts), `README_additions.md` (the eighteen real-time scripts added to `code/`, with six panels in `panels/` and their recorded outputs in `outputs/`), and `book_checks/README.md` (thirty-five scripts, with a table that leads from each number in the book to its script and output; `book_checks/TESTED.md` records the test of each).
@@ -182,6 +199,8 @@ In the manuscript of December 21, 2026, the peace model is still in Chapters 17 
 
 The folder `chapter24` belongs to that added chapter, Scoring the Couplings. It has a calculator that runs in a web browser (`chapter24/index.html`, online at https://massoudamin.github.io/peace-feedback-model/chapter24/), the scored matrices, the script that reproduces the chapter's numbers, and the check of the 2005 scores against the record (`chapter24/BENCHMARK.md`). It has its own `README.md`, `LICENSE`, and `CREDITS.md`.
 
+The folder `debt_interest_loop` belongs to Chapter 12. It has a calculator that runs in a web browser (`debt_interest_loop/index.html`, online at https://massoudamin.github.io/peace-feedback-model/debt_interest_loop/), the U.S. record, and two scripts that print the numbers of the section "The loop between public debt and interest." The eighteen-country test needs one free download with its own license (`debt_interest_loop/CREDITS.md`).
+
 ## License
 
-The code in this repository is released under the MIT License (`LICENSE`). The source datasets belong to their providers and are used under their terms (`data/README.md` lists them). The derived panels are shared so that the reported results can be checked.
+The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24` and `debt_interest_loop` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms (`data/README.md` lists them). The derived panels are shared so that the reported results can be checked.

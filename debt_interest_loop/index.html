@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The debt and interest loop: a calculator</title>
+<!-- SPDX-License-Identifier: MIT. Copyright (c) 2026 S. Massoud Amin. -->
+<style>
+:root{--ink:#111;--mut:#555;--line:#c9c9c9;--bg:#fff;--soft:#f3f3f3;--acc:#7A0019}
+@media (prefers-color-scheme:dark){:root{--ink:#eee;--mut:#aaa;--line:#444;--bg:#151515;--soft:#222;--acc:#e08a9a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.8em 0 .4em;border-top:1px solid var(--line);padding-top:.8em}
+p{margin:.5em 0}.mut{color:var(--mut);font-size:.92rem}button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}button.p{border-color:var(--acc);color:var(--acc)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:.5em 0}select{max-width:100%}
+.in{display:grid;grid-template-columns:1fr 130px;gap:8px 12px;align-items:center;max-width:620px}.in input{width:100%;text-align:right}
+table{border-collapse:collapse;font-size:.95rem;margin:.6em 0}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}td.n{text-align:right;white-space:nowrap}
+.big{font-size:1.1rem}.bad{color:#b42318}.ok{color:#1a7f37}@media (prefers-color-scheme:dark){.bad{color:#ff8a80}.ok{color:#7ee08a}}
+textarea{width:100%;font:13px/1.4 monospace;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px}svg{max-width:100%;height:auto;display:block}svg text{fill:var(--ink);font:13px Georgia,serif}
+@media (max-width:600px){svg text{font-size:22px}}.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>The debt and interest loop</h1>
+<p>A calculator for the section &ldquo;The loop between public debt and interest&rdquo; in Chapter 12 of <i>The Coupled World</i> by Massoud Amin. Debt sets the interest bill, the bill adds to the debt, and a borrower that rolls its debt over is inside that feedback. The page gives the fiscal response the loop requires, equation (12.6), sets it beside the response you measured or assume, and estimates the response from your own record.</p>
+<p class="mut">It works for a country, a state, a city, a public utility, or a company. Nothing you enter leaves your device, and the page works offline once it is open.</p>
+
+<h2>1. The terms</h2>
+<div class="row"><label for="pre">Start from</label><select id="pre"></select></div>
+<div class="in">
+<label for="b">Debt <i>b</i>, percent of GDP (or of yearly revenue)</label><input id="b" type="number" step="any" inputmode="decimal">
+<label for="r">Average interest rate paid on the debt <i>r</i>, percent</label><input id="r" type="number" step="any">
+<label for="g">Growth of GDP or revenue in current prices <i>g</i>, percent</label><input id="g" type="number" step="any">
+<label for="l">Lenders&rsquo; response, basis points on the rate for one more point of debt</label><input id="l" type="number" step="any">
+<label for="rho">Fiscal response &rho;: change in the primary balance for one more point of debt</label><input id="rho" type="number" step="any">
+<label for="se">Standard error of &rho; (0 if you assume it)</label><input id="se" type="number" step="any">
+<label for="y">GDP or revenue, billions (for amounts in money)</label><input id="y" type="number" step="any">
+</div>
+<p class="mut">Published studies for the United States put the lenders&rsquo; response at 2 to 4 basis points. The primary balance is revenue minus all spending except interest. A &rho; of 0.05 means the balance improves by half a percent of GDP for each added ten points of debt.</p>
+
+<h2>2. Required and measured response</h2>
+<p id="ans" class="big" aria-live="polite"></p>
+<div class="scroll" id="tab"></div>
+<p class="mut">The required response is &rho;* = (<i>r</i> &minus; <i>g</i>) + <i>b</i> &middot; d<i>r</i>/d<i>b</i>. Each year a departure of the debt ratio from its path is multiplied by 1 + &rho;* &minus; &rho;, equation (12.5). Below one it dies out. Above one it grows.</p>
+
+<h2>3. A ten-point departure over thirty years</h2>
+<div id="plot"></div>
+<p class="mut">The line uses &rho; as given. The shaded band uses the ends of its 95 percent interval. All terms are kept constant, which is the weakest assumption here: Figure 12.3 of the book shows how much the U.S. response moved.</p>
+
+<h2>4. One added percentage point on market rates</h2>
+<div class="in"><label for="lam">Share of the gap to market rates closed each year</label><input id="lam" type="number" step="any" value="0.3173"><label for="kap">Long-run pass-through to the rate paid</label><input id="kap" type="number" step="any" value="0.8943"></div>
+<p id="cost"></p>
+<p class="mut">The two values are the U.S. estimates for fiscal 1962 to 2025. A borrower with shorter debt closes the gap faster.</p>
+
+<h2>5. Estimate the response from a record</h2>
+<p class="mut">The U.S. record for 1947 to 2025 is loaded. To use your own, copy the columns from a spreadsheet and paste them over it. The first row has the headings. <b>year</b>, <b>debt</b>, and <b>balance</b> are required, all in percent of GDP or revenue. <b>rate</b> and <b>growth</b> are needed for steps 1 and 2. <b>cycle</b> is an output gap or another measure of the business cycle; without it the page uses growth. <b>event</b> is 1 in years to be set apart, such as a war, and 0 otherwise. Use at least 25 years if you have them.</p>
+<textarea id="csv" rows="8" aria-label="Record" spellcheck="false"></textarea>
+<div class="row"><label for="y0">From</label><input id="y0" type="number" style="width:100px"><label for="y1">to</label><input id="y1" type="number" style="width:100px"><button class="p" id="est">Estimate</button><button id="use" disabled>Use in step 1</button><button id="us">Reload the U.S. record</button></div>
+<p id="fit" aria-live="polite"></p>
+<p class="mut">The regression is Bohn&rsquo;s (1998): the primary balance on last year&rsquo;s debt and the cycle, by least squares, with Newey-West standard errors (two lags).</p>
+
+<h2>6. What it does not give</h2>
+<p>No forecast, no date, and no probability of default. In eighteen countries and 216 cases the sign of the shortfall gave little or no warning of what debt did over the next ten years (Table 12.2). The calculation describes the regime in force. It is not investment advice.</p>
+
+<h2>7. Terms</h2>
+<p class="mut">The code is free to use, change, and share under the MIT license. Copyright 2026 S. Massoud Amin. U.S. data: Federal Reserve Bank of St. Louis (FRED) and Congressional Budget Office. Scripts, data, and sources: <a href="https://github.com/MassoudAmin/peace-feedback-model/tree/main/debt_interest_loop" style="color:var(--acc)">github.com/MassoudAmin/peace-feedback-model</a>, folder debt_interest_loop.</p>
+<p class="mut">For workshops and in-house work with an organization&rsquo;s own accounts: Energy Policy &amp; Security Associates (EPS Associates), <a href="https://eps-associates.com" style="color:var(--acc)">eps-associates.com</a>.</p>
+<p class="mut">To cite: M. Amin, <i>The Coupled World</i>, Chapter 12, &ldquo;The loop between public debt and interest.&rdquo;</p>
+</main>
+<script>
+const US="year,debt,balance,rate,growth,cycle,event\n1947,89.8580,3.3694,1.734,4.781,-6.6942,0\n1948,78.8070,5.9553,2.022,9.627,-5.9216,0\n1949,78.6494,1.8487,2.191,5.575,-9.6090,0\n1950,73.0421,0.6865,2.213,0.787,-4.3915,0\n1951,61.7732,3.1853,2.292,17.359,0.2083,1\n1952,58.4743,0.9029,2.327,9.188,1.0650,1\n1953,56.1125,-0.3187,2.469,6.987,2.5029,1\n1954,57.4832,0.9472,2.244,1.335,-1.2164,0\n1955,53.2578,0.4902,2.179,4.953,2.5124,0\n1956,49.4489,2.0373,2.347,7.857,1.4242,0\n1957,46.2620,1.8752,2.471,5.733,0.2368,0\n1958,47.0254,0.6082,2.614,2.180,-3.9041,0\n1959,44.9915,-1.3212,2.588,6.574,-0.7784,0\n1960,43.6593,1.3556,3.060,5.891,-2.0081,0\n1961,42.4042,0.6355,2.879,2.293,-3.4497,0\n1962,41.0649,-0.0070,2.972,7.154,-1.6660,0\n1963,39.8463,0.5059,3.218,5.553,-1.7103,0\n1964,37.5186,0.3749,3.328,7.037,-0.4972,0\n1965,35.1346,1.0211,3.460,7.197,1.4093,0\n1966,32.4189,0.7480,3.766,10.031,3.4925,0\n1967,31.0015,0.2224,4.058,7.182,2.0518,0\n1968,30.7766,-1.4393,4.276,7.298,2.8967,0\n1969,27.3286,1.6140,4.597,9.214,2.2286,0\n1970,26.3858,1.1091,5.368,6.774,-1.1328,0\n1971,26.0119,-0.6482,5.374,6.676,-1.2773,0\n1972,25.2050,-0.5547,5.329,8.929,0.5985,0\n1973,23.9165,0.2366,5.659,11.221,2.9710,0\n1974,22.2425,1.0495,6.630,9.619,-0.5810,0\n1975,23.4257,-1.7135,7.047,8.367,-3.7339,0\n1976,25.4829,-2.4393,7.100,11.150,-1.4113,0\n1977,26.3759,-1.1004,6.569,13.338,0.2020,0\n1978,25.8165,-0.9571,6.641,12.307,2.7110,0\n1979,24.3707,0.1116,7.264,12.849,2.9865,0\n1980,24.9151,-0.7023,8.402,8.822,-0.0935,0\n1981,24.6146,-0.2676,9.886,12.226,-0.4406,0\n1982,27.6513,-1.2610,11.025,5.749,-5.1909,0\n1983,31.2958,-3.1784,9.802,6.720,-3.7609,0\n1984,33.0949,-1.7777,10.040,11.685,0.0617,0\n1985,35.3392,-1.8573,9.907,8.000,0.9168,0\n1986,38.4562,-1.8256,9.024,6.122,1.0708,0\n1987,39.6370,-0.1766,7.963,5.333,1.2333,0\n1988,39.9260,-0.0092,8.033,7.780,2.1338,0\n1989,39.4391,0.3365,8.236,8.098,2.6043,0\n1990,40.8825,-0.5815,8.415,6.194,1.3846,0\n1991,44.1313,-1.1808,8.063,3.296,-1.7979,0\n1992,46.7522,-1.3457,7.413,5.302,-1.4440,0\n1993,47.9445,-0.7858,6.624,5.596,-1.9008,0\n1994,47.8353,0.0393,6.247,5.926,-1.2012,0\n1995,47.6743,0.9243,6.762,5.345,-1.8777,0\n1996,46.9616,1.7009,6.688,5.170,-1.5593,0\n1997,44.6377,2.6319,6.534,6.284,-0.6181,0\n1998,41.6659,3.4642,6.392,5.677,0.3827,0\n1999,38.3176,3.7279,6.174,6.145,1.7566,0\n2000,33.7035,4.5083,6.138,6.724,2.5836,0\n2001,31.5381,3.1705,6.046,4.039,0.5337,0\n2002,32.6943,0.1352,5.150,2.880,-0.6034,0\n2003,34.6975,-1.9386,4.324,4.154,-0.4880,0\n2004,35.7116,-2.0460,4.095,6.647,0.8369,0\n2005,35.7650,-1.0085,4.283,6.747,2.0161,0\n2006,35.4115,-0.1347,4.935,6.206,2.7295,0\n2007,35.1975,0.5472,4.910,4.903,2.8786,0\n2008,39.2189,-1.3964,5.020,3.434,1.3139,0\n2009,52.1501,-8.4655,3.221,-2.225,-2.8877,0\n2010,60.5928,-7.2830,2.600,2.883,-1.8159,0\n2011,65.4846,-6.8441,2.550,3.911,-1.9019,0\n2012,70.0281,-5.2553,2.176,4.157,-1.3636,0\n2013,71.8053,-2.7033,1.958,3.590,-1.0966,0\n2014,73.3293,-1.4395,1.911,4.436,-0.5402,0\n2015,72.2116,-1.1703,1.746,4.224,0.3271,0\n2016,76.0012,-1.8361,1.830,2.626,0.0076,0\n2017,75.6919,-2.0393,1.853,3.937,0.2358,0\n2018,77.0665,-2.1810,2.216,5.477,0.8919,0\n2019,78.9278,-2.8076,2.382,4.158,1.1152,0\n2020,98.4997,-13.0329,2.056,0.238,-3.3780,0\n2021,96.6273,-10.1466,1.676,8.085,0.2370,0\n2022,94.8438,-3.4169,2.136,10.884,0.1187,0\n2023,95.7387,-3.6898,2.714,7.161,0.4412,0\n2024,97.1769,-3.2056,3.354,5.880,0.7778,0\n2025,98.9971,-2.5699,3.440,5.044,0.5173,0";
+const PRE={
+ "United States, fiscal 2025":{b:99.0,r:3.44,g:5.04,l:3,rho:-0.0437,se:0.0256,y:30478},
+ "United States, debt repriced at 5 percent, growth 4.5":{b:99.0,r:5,g:4.5,l:3,rho:-0.0437,se:0.0256,y:30478},
+ "The same, with the response of 1948 to 2000":{b:99.0,r:5,g:4.5,l:3,rho:0.0857,se:0.0167,y:30478},
+ "My own numbers":null};
+const $=i=>document.getElementById(i),F=["b","r","g","l","rho","se","y"],num=i=>{const v=parseFloat($(i).value);return Number.isFinite(v)?v:NaN};
+const sg=(v,d)=>(v<0?"\u2212":"+")+Math.abs(v).toFixed(d);
+function required(b,rg,l){return (rg+l/100*b)/100}
+function years(s){return s>0?Math.log(2)/Math.log(1+s):Math.log(.5)/Math.log(1+s)}
+function say(s){if(Math.abs(s)<5e-4)return "stays about the same size";if(1+s<=0)return "is corrected within a year";const t=years(s),k=t>=200?"more than 200":t>=10?t.toFixed(0):t.toFixed(1);return (s>0?"doubles in ":"halves in ")+k+" years"}
+function calc(){const [b,r,g,l,rho]=["b","r","g","l","rho"].map(num),se=num("se")||0,Y=num("y");
+ if([b,r,g,l,rho].some(Number.isNaN)){$("ans").textContent="Enter debt, the two rates, the lenders\u2019 response, and the fiscal response.";$("tab").innerHTML=$("plot").innerHTML=$("cost").innerHTML="";return}
+ const need=required(b,r-g,l),s=need-rho,lo=s-1.96*se,hi=s+1.96*se;
+ $("ans").innerHTML=s>0?`<span class="bad">Shortfall of ${s.toFixed(3)} a year.</span> A departure of the debt ratio from its path ${say(s)}.`:`<span class="ok">No shortfall.</span> The response exceeds the required one by ${(-s).toFixed(3)}, and a departure ${say(s)}.`;
+ let h=`<table><tr><td>Required response &rho;*</td><td class="n">${sg(need,3)}</td></tr><tr><td>&nbsp;&nbsp;from the rate minus growth</td><td class="n">${sg((r-g)/100,3)}</td></tr><tr><td>&nbsp;&nbsp;from the lenders\u2019 response</td><td class="n">${sg(l*b/1e4,3)}</td></tr><tr><td>Fiscal response &rho;</td><td class="n">${sg(rho,3)}</td></tr><tr><td>Shortfall &rho;* &minus; &rho;</td><td class="n">${sg(s,3)}</td></tr>`;
+ if(se>0)h+=`<tr><td>95 percent band</td><td class="n">${sg(lo,3)} to ${sg(hi,3)}</td></tr>`+(lo<0&&hi>0?`<tr><td colspan="2">The band includes zero: this record does not settle the sign.</td></tr>`:"");
+ h+=need>0?`<tr><td>Tightening the loop requires for each added ten points of debt</td><td class="n">${(10*need).toFixed(2)} percent${Y>0?`<br>${(need*.1*Y).toPrecision(3)} billion a year`:""}</td></tr>`:`<tr><td colspan="2">With growth this far above the rate paid, the loop returns to its path without any tightening.</td></tr>`;
+ $("tab").innerHTML=h+"</table>";plot(s,lo,hi,se>0);
+ const lam=num("lam"),kap=num("kap");
+ if(lam>0&&lam<=1&&kap>0){const at=n=>kap*(1-Math.pow(1-lam,n))*b/100,m=v=>v.toFixed(2)+" percent"+(Y>0?` (${(v/100*Y).toPrecision(3)} billion a year)`:"");$("cost").innerHTML=`At this debt it costs ${m(at(1))} in the first year, ${m(at(3))} by the third, and ${m(kap*b/100)} in the end.`}else $("cost").textContent="Enter a share between 0 and 1 and a pass-through above 0."}
+function plot(s,lo,hi,band){const N=30,W=640,H=340,L=52,B=44,T=14,R=14,p=x=>Array.from({length:N+1},(_,t)=>10*Math.pow(Math.max(0,1+x),t));
+ const a=p(s),u=p(hi),d=p(lo),top=Math.min(100,Math.max(12,...a,...(band?u:[]))*1.05),X=t=>L+t/N*(W-L-R),Y=v=>H-B-Math.min(v,top*1.2)/top*(H-B-T),path=q=>q.map((v,t)=>(t?"L":"M")+X(t).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+ const st=top>60?20:top>25?10:top>13?5:2;let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Size of a ten-point departure over thirty years"><defs><clipPath id="c"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-B-T}"/></clipPath></defs>`;
+ for(let v=0;v<=top;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+ g+=`<g clip-path="url(#c)">`;if(band)g+=`<path d="${path(u)}${[...d].reverse().map((v,i)=>"L"+X(N-i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}Z" fill="var(--acc)" opacity=".14"/>`;
+ g+=`<path d="${path(a)}" fill="none" stroke="var(--acc)" stroke-width="2.6"/></g>`;for(let t=0;t<=N;t+=5)g+=`<text x="${X(t)}" y="${H-B+20}" text-anchor="middle">${t}</text>`;
+ $("plot").innerHTML=g+`<text x="${L}" y="${T+2}" dx="6" dy="10">departure, points</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">years</text></svg>`}
+function parse(t){const L=t.trim().split(/\r?\n/).filter(x=>x.trim());if(L.length<3)throw "Paste a heading row and at least a few years.";const sep=L[0].includes("\t")?"\t":L[0].includes(";")?";":",",cut=x=>x.split(sep).map(v=>v.trim().replace(/^"|"$/g,"")),H=cut(L[0]).map(x=>x.toLowerCase());
+ for(const k of ["year","debt","balance"])if(!H.includes(k))throw `The heading row needs a column called ${k}.`;
+ return L.slice(1).map(x=>{const c=cut(x),o={};H.forEach((h,i)=>{const v=parseFloat((c[i]||"").replace(/[\u2212\u2013]/g,"-").replace(/[%\s]/g,""));o[h]=Number.isFinite(v)?v:null});return o}).filter(o=>o.year!==null)}
+function inv(M){const n=M.length,a=M.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[p][c]))p=r;if(Math.abs(a[p][c])<1e-12)return null;[a[c],a[p]]=[a[p],a[c]];const q=a[c][c];a[c]=a[c].map(v=>v/q);for(let r=0;r<n;r++)if(r!==c){const f=a[r][c];a[r]=a[r].map((v,k)=>v-f*a[c][k])}}return a.map(r=>r.slice(n))}
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+function ols(X,y,lags){const n=X.length,k=X[0].length,Xt=X[0].map((_,j)=>X.map(r=>r[j])),V=inv(mul(Xt,X));if(!V)return null;const beta=mul(V,mul(Xt,y.map(v=>[v]))).map(r=>r[0]),e=y.map((v,i)=>v-X[i].reduce((s,x,j)=>s+x*beta[j],0));
+ const S=Array.from({length:k},()=>Array(k).fill(0));for(let l=0;l<=lags;l++){const w=1-l/(lags+1);for(let t=l;t<n;t++)for(let i=0;i<k;i++)for(let j=0;j<k;j++){const q=w*e[t]*e[t-l]*X[t][i]*X[t-l][j];S[i][j]+=q;if(l)S[j][i]+=q}}
+ const C=mul(mul(V,S),V);return{beta,se:C.map((r,i)=>Math.sqrt(Math.max(0,r[i])))}}
+function estimate(rows,a,z){const at=new Map(rows.map(o=>[o.year,o])),ok=v=>v!==null&&v!==undefined,has=c=>rows.some(o=>ok(o[c]));const ctl=has("cycle")?"cycle":has("growth")?"growth":null;
+ const use=rows.filter(o=>o.year>=a&&o.year<=z&&ok(o.balance)&&at.get(o.year-1)&&ok(at.get(o.year-1).debt)&&(!ctl||ok(o[ctl]))).sort((p,q)=>p.year-q.year);
+ const ev=use.some(o=>o.event)&&use.some(o=>!o.event);if(use.length<8)throw "At least eight usable years are needed, each with the year before it.";
+ const X=use.map(o=>[1,at.get(o.year-1).debt,...(ctl?[o[ctl]]:[]),...(ev?[o.event||0]:[])]),m=ols(X,use.map(o=>o.balance),2);if(!m)throw "The columns do not vary enough to estimate a response.";
+ return{rho:m.beta[1],se:m.se[1],n:use.length,ctl,ev,last:use[use.length-1],first:use[0].year}}
+let got=null;
+function doEst(){try{const e=estimate(parse($("csv").value),num("y0")||-1e9,num("y1")||1e9);got=e;$("fit").innerHTML=`<b>&rho; = ${sg(e.rho,3)}</b>, standard error ${e.se.toFixed(3)}, ${e.n} years from ${e.first} to ${e.last.year}, with ${e.ctl?"<i>"+e.ctl+"</i> as the control":"no control for the cycle"}${e.ev?" and the event years set apart":""}. For each added ten points of debt the primary balance ${e.rho>=0?"improved":"worsened"} by ${Math.abs(10*e.rho).toFixed(2)} percent of GDP or revenue.${e.n<25?" The record is short, so the standard error understates the doubt.":""}`;$("use").disabled=e.last.rate==null||e.last.growth==null}catch(x){got=null;$("use").disabled=true;$("fit").innerHTML=`<span class="bad">${typeof x==="string"?x:"The record could not be read."}</span>`}}
+function set(o){F.forEach(k=>$(k).value=o[k]===undefined?"":o[k]);calc()}
+Object.keys(PRE).forEach(k=>$("pre").add(new Option(k,k)));
+$("pre").onchange=e=>{const o=PRE[e.target.value];o?set(o):set({l:3,se:0})};
+[...F,"lam","kap"].forEach(k=>$(k).addEventListener("input",()=>{if(F.includes(k))$("pre").value="My own numbers";calc()}));
+$("est").onclick=doEst;$("us").onclick=()=>{$("csv").value=US;$("y0").value=2001;$("y1").value=2025;doEst()};
+$("use").onclick=()=>{const l=got.last;$("b").value=+l.debt.toFixed(2);$("r").value=+l.rate.toFixed(2);$("g").value=+l.growth.toFixed(2);$("rho").value=+got.rho.toFixed(4);$("se").value=+got.se.toFixed(4);if($("csv").value!==US)$("y").value="";$("pre").value="My own numbers";calc();$("ans").scrollIntoView({behavior:"smooth",block:"center"})};
+$("us").onclick();set(PRE["United States, fiscal 2025"]);
+</script></body></html>

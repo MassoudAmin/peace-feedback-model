@@ -1,0 +1,36 @@
+1. Equation (12.4) against the record, 1949 to 2025
+   share of the variance of yearly changes in b that the identity gives: 0.84
+   the rest is other means of financing and small differences between sources
+
+2. The lag from market rates to the rate paid, 1962 to 2025: partial adjustment
+   one-year and ten-year yields   share of the gap closed each year 0.32 (s.e. 0.035); long-run pass-through 0.89
+   one-year yield only            share of the gap closed each year 0.28 (s.e. 0.025); long-run pass-through 0.89
+   ten-year yield only            share of the gap closed each year 0.41 (s.e. 0.034); long-run pass-through 0.89
+   one added percentage point on market rates at 2025 debt:
+      first year  0.28 percent of GDP, $86 billion a year
+      third year  0.60 percent of GDP, $184 billion a year
+      in the end  0.89 percent of GDP, $270 billion a year
+
+3. The fiscal response rho (Bohn 1998)
+   1948-2000, output gap                +0.086 (s.e. 0.017)
+   1948-2000, real growth               +0.065 (s.e. 0.013)
+   2001-2025, output gap                -0.044 (s.e. 0.026)
+   2001-2025, real growth               -0.048 (s.e. 0.013)
+   2001-2025 without 2009-12, 2020-21   -0.044 (s.e. 0.013)
+   one break at an unknown date: sup-F 41.9, at 2009, bootstrap p below 0.01
+   rolling 25-year windows: highest +0.28 (2009), then -0.06 by 2012
+
+4. Table 12.1 (lenders add 3 basis points for each point of debt)
+                                                  r-g    b    rho*     rho  shortfall   95% band
+   1948-1980, averages                           -3.7   41  -0.025  +0.086     -0.111   -0.143 to -0.078
+   1981-2000, averages                           +1.3   39  +0.025  +0.086     -0.061   -0.094 to -0.028
+   2001-2025, averages                           -1.4   65  +0.006  -0.044     +0.049   -0.001 to +0.100
+   Fiscal 2025, rate paid                        -1.6   99  +0.014  -0.044     +0.057   +0.007 to +0.108
+   Fiscal 2025, repriced at 5%, growth 4.5%      +0.5   99  +0.035  -0.044     +0.078   +0.028 to +0.129
+   The same, with the 1948-2000 rho              +0.5   99  +0.035  +0.086     -0.051   -0.084 to -0.018
+   tightening required for each added ten points of debt, repriced case: 0.35 percent of GDP, $106 billion a year
+   years for a departure to double at fiscal 2025 values: 12.4; at the ends of the band 97 and 6.8
+
+5. Debt and yield side by side (fiscal-year averages)
+   1981: debt 24.6 percent of GDP, ten-year yield 13.5 percent.  2020: 98.5 and 1.1
+   2000 to 2025: debt from 34 to 99 percent of GDP; primary balance averaged -3.2

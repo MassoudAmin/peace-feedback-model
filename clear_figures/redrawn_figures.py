@@ -39,14 +39,14 @@ def fig_19_2():
     for l in open(src, encoding='utf8'):
         m = re.match(r'^(\d+)\s+(.+?)\s+(0\.\d{3})\s+(0\.\d{3})\s+(0\.\d{3})\s+(0\.\d{3})\s+(0\.\d{3})\s+\d+ of 58', l)
         if m: rows.append((int(m.group(1)), names.get(m.group(2).strip(), m.group(2).strip()), float(m.group(3)), [float(m.group(k)) for k in (4, 5, 6, 7)]))
-    assert len(rows) == 20; f, a = plt.subplots(figsize=(6.5, 4.9))
+    assert len(rows) == 20; f, a = plt.subplots(figsize=(6.5, 4.15))
     for rk, name, mean, w in rows:
         y = 21 - rk; simple = name.startswith('Logistic regression'); c = MA if simple else 'k'
         a.plot([min(w), max(w)], [y, y], color=c, lw=1.2, solid_capstyle='butt'); a.plot(mean, y, 'o', ms=6.3, mfc=c if simple else 'w', mec=c, mew=1.2, zorder=3)
         a.text(.642, y, name, ha='right', va='center', fontsize=9.3, color=c); a.text(.958, y, f'{mean:.2f}', va='center', ha='right', fontsize=9.3, color=c)
     best = rows[0][2]; simp = max(r[2] for r in rows if r[1].startswith('Logistic regression'))
     a.set_xlim(.65, .96); a.set_ylim(.3, 20.7); a.set_yticks([]); a.spines['left'].set_visible(False); a.xaxis.grid(True, color='#e6e6e6', lw=.6); a.set_axisbelow(True); a.set_xticks([.65, .70, .75, .80, .85, .90])
-    a.set_xlabel('Ranking score: 0.5 is a coin toss, 1 is perfect'); f.subplots_adjust(left=.43, right=.985, top=.985, bottom=.1)
+    a.set_xlabel('Ranking score: 0.5 is a coin toss, 1 is perfect'); f.subplots_adjust(left=.43, right=.985, top=.985, bottom=.115)
     header(f, f'Twenty methods on one test: a simple model comes within {best - simp:.2f} of the best.', 'Circle: the average score over four test periods. Line: from its worst period to its best. Farther right is better.\nMaroon: the three simple models. Black: sixteen state estimators and their ensemble.')
     save(f, 'fig_19_2.png'); print('19.2: best', best, 'best simple', simp)
 

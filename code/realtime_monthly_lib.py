@@ -58,11 +58,11 @@ class Known:
         full = roll(self.series(kinds), k)
         if self.rule == 'recorded': return full
         q = self.q[self.q.kind.isin([KIND[z] for z in kinds])]
-        return full - hidden(q.country.map(self.ci).values, q.ym.map(self.mi).values, q.e.values, q.best.values, len(self.countries), self.T, k)
+        return full - hidden(q.country.map(self.ci).values.astype(int), q.ym.map(self.mi).values.astype(int), q.e.values, q.best.values, len(self.countries), self.T, k)
     def record_at(self, kinds, t):
         """The whole monthly series of the given kinds as on record in month t: array [country, month], months 0..t."""
         out = self.series(kinds)[:, :t + 1].copy()
         if self.rule != 'recorded':
             q = self.q[self.q.kind.isin([KIND[z] for z in kinds])]; q = q[(q.ym.map(self.mi) <= t) & (q.e > t)]
-            np.subtract.at(out, (q.country.map(self.ci).values, q.ym.map(self.mi).values), q.best.values)
+            np.subtract.at(out, (q.country.map(self.ci).values.astype(int), q.ym.map(self.mi).values.astype(int)), q.best.values)   # astype: an empty selection maps to an object array in pandas 3.1
         return out

@@ -26,7 +26,7 @@ python get_data.py
 python run_all.py all
 ```
 
-`get_data.py` downloads about 80 MB from the original sources, at the versions used for the book, and checks each file. One file unpacks to 133 MB. The full run takes about half an hour on two processor cores and writes about 300 MB of working files, which you can delete.
+`get_data.py` downloads about 80 MB from the original sources, at the versions used for the book, and checks each file. One file unpacks to 133 MB. The full run takes about 35 minutes on two processor cores. The data and the working files take about 300 MB together, and you can delete them afterward.
 
 ## Which script gives which result
 
@@ -63,7 +63,14 @@ Each script has its recorded output beside it, in `<name>_output.txt`.
 
 ## Tested
 
-@@TESTED@@
+December 22, 2026. This repository was cloned into an empty folder and a new environment was made with `pip install -r requirements.txt`: Python 3.13.18, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, scikit-learn 1.10.0, statsmodels 0.15.0, matplotlib 3.11.2, pyreadr 0.5.9. Then `python get_data.py` and `python run_all.py all` were run.
+
+- All 19 scripts printed the same numbers as the output recorded for the book, 5,308 numbers in all, and `figures.py` drew the eight figures.
+- The recorded output was made with pandas 3.0.5, numpy 2.5.3, and scikit-learn 1.9.1, so the results are the same under both sets of versions.
+- With pandas 3.1, one line of `code/realtime_monthly_lib.py` stopped when a selection was empty. It was corrected the same day, and no result changed.
+- The household file came from the second address in `get_data.py`. The first address, the UCI archive, could not be reached from the test machine and was not tested. The file matched its checksum.
+
+`run_all.py` compares numbers to within one unit in the last printed digit. If a script reports a difference on your machine, the two outputs are in `run/` and beside the script.
 
 ## Workshops and consulting
 

@@ -1,0 +1,29 @@
+1. Table 21.1 of the book, from equation (21.19). Chance the margin is gone at the computed time, percent,
+   and the share of the computed time by which 1 case in 20 is over.
+   Pe =   1:   67 percent (book 67), 1 in 20 at 0.18 (book 0.18)
+   Pe =   2:   63 percent (book 63), 1 in 20 at 0.29 (book 0.29)
+   Pe =   4:   59 percent (book 59), 1 in 20 at 0.41 (book 0.41)
+   Pe =  10:   56 percent (book 56), 1 in 20 at 0.57 (book 0.57)
+   Pe =  25:   54 percent (book 54), 1 in 20 at 0.71 (book 0.71)
+   Pe = 100:   52 percent (book 52), 1 in 20 at 0.84 (book 0.84)
+2. Lake Mead, July 2022 (Chapter 21): margin 90.9 feet, loss 7.7 feet a year, noise 12.65 feet.
+   1 chance in 20 that the margin is gone within 5.1 years (book 5.1).
+   Chance it is gone within the computed time of 11.8 years: 59 percent (book 59).
+3. The formula against simulation, 20,000 paths each, step 1/2000 of the response time.
+   distance  1.0, approach  0.5: formula  49.0 percent, simulation  48.5 percent
+   distance  2.0, approach  1.5: formula  40.2 percent, simulation  40.1 percent
+   distance  1.5, approach -0.5: formula   5.8 percent, simulation   5.4 percent
+   distance  0.8, approach -1.0: formula  15.3 percent, simulation  14.8 percent
+   distance  2.5, approach  2.5: formula  57.7 percent, simulation  57.6 percent
+4. A region with many walls: the time to leave it at steady speed is the smallest of the times to its walls.
+   200 random regions in 2 to 12 dimensions: largest difference between the two times, as a share of the time: below 1e-12
+5. The five levels at their limits.
+   chance 0.005: level 1
+   chance 0.010: level 2
+   chance 0.050: level 2
+   chance 0.100: level 3
+   chance 0.300: level 3
+   chance 0.500: level 4
+   chance 0.700: level 4
+   chance 0.900: level 5
+   chance 0.950: level 5

@@ -8,6 +8,7 @@ This repository goes with S. Massoud Amin, *The Coupled World: How Failures Trav
 | 24, Scoring the Couplings | Calculator and scored matrices for deciding what to work on first | [`chapter24`](chapter24) | [the calculator](https://massoudamin.github.io/peace-feedback-model/chapter24/) |
 | 17 to 20, the peace model | Forecast test, simulation, laboratory game, and derived panels | `code`, `panels`, `outputs` | `python code/table_11_2_from_panels.py`, then `python code/peace_simulation.py` and `python code/peace_game.py` |
 | 19, 21, 22, 26 | What a record cannot show: what is missed between readings, wars between distant states, the chance of being too late, and a reserve spread along a pipe | [`what_a_record_cannot_show`](what_a_record_cannot_show) | `python what_a_record_cannot_show/run_all.py` |
+| 20, 21, 25, Appendix D | The margin map: every limit of a system as one point, five levels, and a page that draws it | [`margin_map`](margin_map) | [the map](https://massoudamin.github.io/peace-feedback-model/margin_map/), or `python margin_map/run_all.py` |
 | 7, 8, 17, Appendix D | Romeo and Juliet, three worked examples: a letter with no acknowledgment, two people and a delay, a third person, and two houses | [`romeo_and_juliet_examples`](romeo_and_juliet_examples) | `python romeo_and_juliet_examples/run_all.py` |
 | 7, 8, 13, 15, 19, 22, 23, 25 | The checks behind the theorems and worked numbers | [`book_checks`](book_checks) | `python book_checks/code/loop_gain_interval.py` |
 
@@ -17,7 +18,7 @@ The rest of this file is the guide to the peace model.
 
 # Peace as a Coupled Feedback System: replication package
 
-Version 3.0, November 12, 2026; additions and one correction of December 18, 2026; one script, a license, and the folders `chapter24` and `debt_interest_loop` added December 21, 2026; the folder `what_a_record_cannot_show` added December 22, 2026, and the folder `romeo_and_juliet_examples` added December 23, 2026 (last four sections). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
+Version 3.0, November 12, 2026; additions and one correction of December 18, 2026; one script, a license, and the folders `chapter24` and `debt_interest_loop` added December 21, 2026; the folder `what_a_record_cannot_show` added December 22, 2026, and the folders `romeo_and_juliet_examples` and `margin_map` added December 23, 2026 (last four sections). Companion to Chapter 11 and Appendix D of S. Massoud Amin, *The Coupled World* (manuscript, 2026), and to the paper "The Feedback Dynamics of Peace: Loops, Thresholds, and Conflict Onset" (manuscript, November 2026).
 
 Additions of December 18, 2026 (two Version 3.0 files, `panels/borders.csv` and `code/two_more_equations.py`, were corrected the same day; see the last section): the tests rerun with the death record as it stood in each year (`README_additions.md`) and the scripts behind the numbers added to the book in December (`book_checks/README.md`). Both go with the manuscript of December 18, 2026, in which the peace model is Chapters 17 to 20 and Appendix C. The table and figure numbers in the rest of this file are those of the November manuscript; the section "Table and figure numbers" below gives the December numbers.
 
@@ -41,6 +42,8 @@ what_a_record_cannot_show/   added December 22, 2026: scripts and recorded outpu
                Chapters 19, 21, 22, and 26 (see what_a_record_cannot_show/README.md)
 romeo_and_juliet_examples/   added December 23, 2026: scripts, figures, and recorded output for the worked
                examples of Chapters 7, 8, and 17 and project D.16 (see romeo_and_juliet_examples/README.md)
+margin_map/   added December 23, 2026: the margin map of Chapter 21 as a page, its equations, checks,
+               and Figure 21.8 (see margin_map/README.md)
 ```
 
 Three files describe the package: this file (the Version 3.0 scripts), `README_additions.md` (the eighteen real-time scripts added to `code/`, with six panels in `panels/` and their recorded outputs in `outputs/`), and `book_checks/README.md` (thirty-five scripts, with a table that leads from each number in the book to its script and output; `book_checks/TESTED.md` records the test of each).
@@ -219,6 +222,8 @@ The folder `romeo_and_juliet_examples` belongs to the worked examples of Chapter
 
 The Chapter 17 example reads its coefficients from `code/peace_simulation.py`.
 
+The folder `margin_map` belongs to the section "A map of the margins" in Chapter 21, to Chapters 20 and 25, and to project D.17. Every limit of a system is drawn as one point: across is how far the limit is, and up is how far the system will move toward it before a remedy takes effect. Five levels give the chance of being too late, and each has a response. `margin_map/index.html` draws the map for any list of limits in a web browser (online at https://massoudamin.github.io/peace-feedback-model/margin_map/). `python margin_map/run_all.py` runs the checks against the book and against simulation and draws Figure 21.8 from the Lake Mead record. It has its own `README.md`, `LICENSE`, and `requirements.txt`.
+
 ## License
 
-The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24`, `debt_interest_loop`, `what_a_record_cannot_show`, and `romeo_and_juliet_examples` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms, and the MIT License does not cover the data in `panels/` (`data/README.md` lists the sources and the terms). The derived panels are shared so that the reported results can be checked.
+The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24`, `debt_interest_loop`, `what_a_record_cannot_show`, `romeo_and_juliet_examples`, and `margin_map` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms, and the MIT License does not cover the data in `panels/` (`data/README.md` lists the sources and the terms). The derived panels are shared so that the reported results can be checked.

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The margin map</title>
+<style>
+:root{--ink:#1a1a1a;--soft:#555;--line:#d0d0d0;--bg:#fff;--panel:#f6f6f6}
+*{box-sizing:border-box}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:28px 0 8px}
+p{margin:8px 0}.soft{color:var(--soft)}
+.badge{display:inline-block;min-width:92px;text-align:center;padding:3px 8px;border-radius:4px;color:#fff;font-weight:bold;font-family:Arial,Helvetica,sans-serif;font-size:14px}
+.now{border:1px solid var(--line);border-left-width:10px;border-radius:6px;padding:12px 14px;margin:12px 0;background:var(--panel)}
+.now b.big{font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+th{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:var(--soft);font-weight:normal}
+select{max-width:100%}#map{max-width:640px}input,select,button{font:inherit;padding:5px 6px;border:1px solid #999;border-radius:4px;background:#fff;color:var(--ink)}
+input[type=number]{width:92px}input.name{width:100%;min-width:140px}
+button{cursor:pointer;background:#7A0019;color:#fff;border-color:#7A0019}button.plain{background:#fff;color:var(--ink);border-color:#999}
+.scroll{overflow-x:auto}svg{width:100%;height:auto;display:block}
+.legend td{padding:5px 6px}.err{color:#b00020;font-size:14px;min-height:1.2em}
+footer{margin-top:34px;font-size:14px;color:var(--soft)}a{color:#7A0019}
+</style>
+</head>
+<body>
+<main>
+<h1>The margin map</h1>
+<p class="soft">From <i>The Coupled World</i>, Chapter 21. One chart for every limit of a system: where we are, where we are headed, and whether a remedy started now would come too late.</p>
+
+<div class="now" id="now" aria-live="polite"></div>
+
+<h2>1. The map</h2>
+<p>Every limit of the system is a wall, and every wall is one point. <b>Across</b> is how far the wall is. <b>Up</b> is how far the system will move toward it before a remedy started now takes effect. On the dashed line the two are equal. Round points are your own walls. Square points belong to a neighbor: you can neither watch them nor move them. A hollow point shows where a wall would be after the worst single loss. A faded point with a broken outline has numbers that are estimates.</p>
+<div id="map"></div>
+
+<h2>2. The five levels</h2>
+<div class="scroll"><table class="legend" id="legend"></table></div>
+<p class="soft">The level of a wall is the chance that it is reached before the remedy takes effect, from equation (21.24) of the book. The system is at least at the level of its worst wall.</p>
+
+<h2>3. Your walls</h2>
+<p>One row for each limit. Use one unit of time in every row (minutes, days, or years) and each wall's own unit for its margin.</p>
+<p><label for="preset">Start from an example: </label><select id="preset"></select></p>
+<p><label for="unit">Unit of time: </label><input id="unit" value="years" style="width:110px"> <button class="plain" id="add">Add a wall</button></p>
+<div class="scroll"><table id="rows"><thead><tr>
+<th>Wall (the limit)</th><th>Whose</th><th>Margin now</th><th>Loss per unit of time</th><th>Random movement per unit of time</th><th>Time to see and to act</th><th>Margin after worst loss (optional)</th><th>The numbers are</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="err" id="err" aria-live="polite"></div>
+
+<h2>4. What each wall says</h2>
+<div class="scroll"><table id="out"><thead><tr><th>Wall</th><th>Level</th><th>Chance of being too late</th><th>Time left at the present rate</th><th>Time needed</th><th>Time left to start the remedy</th></tr></thead><tbody></tbody></table></div>
+
+<h2>How to fill in a row</h2>
+<p><b>Margin now.</b> The distance from the present state to the limit, in the limit's own unit: feet of water above the outlet, megawatts of spare capacity, days of cash.</p>
+<p><b>Loss per unit of time.</b> How fast the margin is shrinking on average. Enter a negative number if it is growing.</p>
+<p><b>Random movement per unit of time.</b> How much the margin moves up or down by chance in one unit of time: the standard deviation of its change. If you do not know it, enter 0. The map then shows only whether the time left is longer than the time needed.</p>
+<p><b>Time to see and to act.</b> From the moment the trouble starts to the moment the remedy takes effect: the time to notice, to decide, to get authority, and to carry it out.</p>
+<p><b>Margin after worst loss.</b> What the margin would be if the single most damaging component failed now. Leave it empty if you do not know.</p>
+<p><b>The numbers are.</b> Choose <i>estimated</i> when the margin, the loss, or the time comes from judgment and no record supports it. The level gives the chance. This mark says how far to trust the numbers behind it. The two are kept apart, as intelligence analysts keep likelihood and confidence apart.</p>
+<p><b>Time left to start the remedy.</b> The time left at the present rate less the time the remedy needs. Military planners call this moment the decision point. When it has passed, the table says how long ago.</p>
+
+<h2>What the map does not say</h2>
+<p>It treats the loss as steady and the random movement as small steps with no jumps. A wall that moves in a jump, as when a line trips, is shown before and after, and the jump itself is outside the formula. Where a long record exists, count how often the margin fell this far in the past and compare; in the book's test on reservoirs the count did better than the formula. The limits between the five levels are round numbers. Change them in the code if your tolerance differs.</p>
+
+<footer>Code and checks: <a href="https://github.com/MassoudAmin/peace-feedback-model/tree/main/margin_map">github.com/MassoudAmin/peace-feedback-model, folder margin_map</a>. MIT license. Massoud Amin, <i>The Coupled World</i> (submitted for publication, 2026). This page runs in your browser and sends nothing anywhere.</footer>
+</main>
+<script>
+"use strict";
+var LEVELS=[[1,"Clear","#2e7d32",0.01,"Below 1 in 100","Keep watching."],[2,"Watch","#1565c0",0.10,"1 in 100 to 1 in 10","Check the reading, and check that the remedy is ready."],[3,"Act","#f9a825",0.50,"1 in 10 to 1 in 2","Start the correction now."],[4,"Late","#ef6c00",0.90,"1 in 2 to 9 in 10","Start it, and prepare a faster remedy."],[5,"Too late","#c62828",1.0,"Above 9 in 10","This remedy will not take effect in time. Use a faster one, or limit the damage."]];
+var PRESETS={
+"Lake Mead, end of November 2026 (years, feet)":["years",[["Third shortage level, 1,025 ft","own",16.35,4.7,14.7,2,""],["Limit for power, 950 ft","neighbor",91.35,4.7,14.7,2,""]]],
+"Lake Mead, end of 2021 (years, feet)":["years",[["Third shortage level, 1,025 ft","own",41.39,2.9,8.4,2,""],["Limit for power, 950 ft","neighbor",116.39,2.9,8.4,2,""]]],
+"A person on insulin, the example of Chapter 9 (minutes)":["minutes",[["Glucose at 70 mg/dL (now 100, falling 2 a minute; 10 minutes to see, 15 to treat)","own",30,2,0,25,""]]],
+"Empty":["days",[["","own","","","","",""]]]};
+function erfc(x){var z=Math.abs(x),t=1/(1+0.5*z);var r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?r:2-r;}
+function Phi(z){return 0.5*erfc(-z/Math.SQRT2);}
+function logPhi(z){if(z>-8){return Math.log(Phi(z));}return -0.5*z*z-Math.log(-z)-0.5*Math.log(2*Math.PI)-1/(z*z);}
+function chanceXY(x,y){if(x<=0){return 1;}return Math.min(1,Phi(y-x)+Math.exp(Math.min(0,2*x*y+logPhi(-x-y))));}
+function levelOf(p){for(var i=0;i<LEVELS.length;i++){if(p<LEVELS[i][3]){return LEVELS[i];}}return LEVELS[4];}
+function fmt(v){if(!isFinite(v)){return "no limit in sight";}var a=Math.abs(v);return a>=100?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(2);}
+function pct(p){if(p<0.001){return "under 0.1%";}if(p>0.999){return "over 99.9%";}return (100*p).toFixed(p<0.1?1:0)+"%";}
+function tint(h,a){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);function m(c){return Math.round(255*(1-a)+c*a);}return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
+function el(tag,attrs,text){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(text!==undefined){e.textContent=text;}return e;}
+var tbody=document.querySelector("#rows tbody");
+function addRow(v){var tr=document.createElement("tr");var cells=[["text","name"],["sel"],["number"],["number"],["number"],["number"],["number"]];
+ cells.forEach(function(c,i){var td=document.createElement("td"),inp;if(c[0]==="sel"){inp=document.createElement("select");["own","neighbor"].forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o==="own"?"ours":"a neighbor's";inp.appendChild(op);});inp.value=v[i]||"own";}else{inp=document.createElement("input");inp.type=c[0];if(c[1]){inp.className=c[1];}if(c[0]==="number"){inp.step="any";}inp.value=v[i];}
+ inp.setAttribute("aria-label",["Wall","Whose","Margin now","Loss per unit of time","Random movement per unit of time","Time to see and to act","Margin after worst loss"][i]);inp.addEventListener("input",draw);td.appendChild(inp);tr.appendChild(td);});
+ var tk=document.createElement("td"),sk=document.createElement("select");["measured","estimated"].forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;sk.appendChild(op);});sk.value=v[7]||"measured";sk.setAttribute("aria-label","The numbers are");sk.addEventListener("input",draw);tk.appendChild(sk);tr.appendChild(tk);
+ var td=document.createElement("td"),b=document.createElement("button");b.className="plain";b.textContent="Remove";b.setAttribute("aria-label","Remove this wall");b.addEventListener("click",function(){tr.remove();draw();});td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr);}
+function read(){var rows=[],bad=0;Array.prototype.forEach.call(tbody.children,function(tr){var q=tr.querySelectorAll("input,select");var name=q[0].value.trim(),own=q[1].value,m=parseFloat(q[2].value),f=parseFloat(q[3].value),s=parseFloat(q[4].value),tau=parseFloat(q[5].value),mw=parseFloat(q[6].value),est=q[7].value==="estimated";
+ if(q[2].value===""&&q[3].value===""&&q[5].value===""){return;}
+ if(!isFinite(m)||!isFinite(f)||!isFinite(tau)||tau<=0||(isFinite(s)&&s<0)){bad++;return;}
+ if(!isFinite(s)){s=0;}rows.push({name:name||"Wall "+(rows.length+1),own:own,m:m,f:f,s:s,tau:tau,mw:mw,est:est});});
+ document.getElementById("err").textContent=bad?bad+" row"+(bad>1?"s are":" is")+" incomplete. Each wall needs a margin, a loss, and a time greater than zero.":"";return rows;}
+function place(r,m){var o={};o.left=r.f>0?m/r.f:Infinity;o.M=o.left-r.tau;
+ if(r.s>0){var u=r.s*Math.sqrt(r.tau);o.x=m/u;o.y=r.f*r.tau/u;o.p=m<=0?1:chanceXY(o.x,o.y);o.noise=true;}
+ else{o.noise=false;o.p=(m<=0||r.f*r.tau>=m)?1:0;var d=m>0?m:0.0001,a=r.f*r.tau;var k=3/Math.max(d,Math.abs(a),1e-9);o.x=d*k;o.y=a*k;}
+ o.L=levelOf(o.p);return o;}
+function draw(){var rows=read(),U=" "+(document.getElementById("unit").value.trim()||"units of time"),W=560,H=440,L=66,R=12,T=12,B=58,xmax=7,ymin=-1,ymax=3;
+ function X(x){return L+(W-L-R)*Math.min(Math.max(x,0),xmax)/xmax;}function Y(y){return T+(H-T-B)*(ymax-Math.min(Math.max(y,ymin),ymax))/(ymax-ymin);}
+ var svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img"});var title=el("title",{},"Margin map");svg.appendChild(title);
+ var nx=140,ny=94,cw=(W-L-R)/nx,ch=(H-T-B)/ny;
+ for(var i=0;i<nx;i++){for(var j=0;j<ny;j++){var x=(i+0.5)*xmax/nx,y=ymax-(j+0.5)*(ymax-ymin)/ny;svg.appendChild(el("rect",{x:(L+i*cw).toFixed(2),y:(T+j*ch).toFixed(2),width:(cw+0.6).toFixed(2),height:(ch+0.6).toFixed(2),fill:tint(levelOf(chanceXY(x,y))[2],0.42)}));}}
+ svg.appendChild(el("line",{x1:X(0),y1:Y(0),x2:X(3),y2:Y(3),stroke:"#000","stroke-width":1.4,"stroke-dasharray":"7 5"}));
+ svg.appendChild(el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:"#000"}));svg.appendChild(el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:"#000"}));
+ for(var t=0;t<=xmax;t++){svg.appendChild(el("text",{x:X(t),y:H-B+18,"text-anchor":"middle","font-size":17},String(t)));}
+ for(t=ymin;t<=ymax;t++){svg.appendChild(el("text",{x:L-8,y:Y(t)+6,"text-anchor":"end","font-size":17},String(t)));}
+ svg.appendChild(el("text",{x:(L+W-R)/2,y:H-12,"text-anchor":"middle","font-size":18},"Distance to the wall"));
+ svg.appendChild(el("text",{x:18,y:(T+H-B)/2,"text-anchor":"middle","font-size":18,transform:"rotate(-90 18 "+(T+H-B)/2+")"},"Approach before the remedy acts"));
+ [[0.62,"5","Too late"],[1.98,"4","Late"],[3.15,"3","Act"],[4.25,"2","Watch"],[6.0,"1","Clear"]].forEach(function(a){svg.appendChild(el("text",{x:X(a[0]),y:Y(2.78),"text-anchor":"middle","font-size":17,"font-weight":"bold"},a[1]));svg.appendChild(el("text",{x:X(a[0]),y:Y(2.78)+19,"text-anchor":"middle","font-size":16},a[2]));});
+ var out=document.querySelector("#out tbody");out.textContent="";var worst=null,desc=[];
+ rows.forEach(function(r,k){var o=place(r,r.m);if(!worst||o.p>worst.o.p||(o.p===worst.o.p&&o.M<worst.o.M)){worst={r:r,o:o};}
+  var cx=X(o.x),cy=Y(o.y);
+  if(isFinite(r.mw)&&r.mw!==r.m){var o2=place(r,r.mw);svg.appendChild(el("line",{x1:cx,y1:cy,x2:X(o2.x),y2:Y(o2.y),stroke:"#000","stroke-width":1,"stroke-dasharray":"2 3"}));svg.appendChild(r.own==="own"?el("circle",{cx:X(o2.x),cy:Y(o2.y),r:7,fill:"#fff",stroke:"#000","stroke-width":1.6}):el("rect",{x:X(o2.x)-7,y:Y(o2.y)-7,width:14,height:14,fill:"#fff",stroke:"#000","stroke-width":1.6}));}
+  var mk=r.est?{fill:"#7A0019","fill-opacity":0.35,stroke:"#000","stroke-width":1.6,"stroke-dasharray":"4 3"}:{fill:"#7A0019",stroke:"#000","stroke-width":1.2};var shape=r.own==="own"?el("circle",{cx:cx,cy:cy,r:8}):el("rect",{x:cx-8,y:cy-8,width:16,height:16});for(var a in mk){shape.setAttribute(a,mk[a]);}svg.appendChild(shape);
+  svg.appendChild(el("text",{x:cx+13,y:cy+6,"font-size":18,"font-weight":"bold"},String(k+1)));
+  var tr=document.createElement("tr");[String(k+1)+". "+r.name+(r.own==="own"?"":" (a neighbor's)")+(r.est?" (estimated)":""),"",o.noise?pct(o.p):(o.p?"Too late at the present rate":"In time at the present rate"),isFinite(o.left)?fmt(o.left)+U:fmt(o.left),fmt(r.tau)+U,isFinite(o.M)?(o.M>=0?fmt(o.M)+U:"passed "+fmt(-o.M)+U+" ago"):"no limit in sight"].forEach(function(c,i){var td=document.createElement("td");if(i===1){var b=document.createElement("span");b.className="badge";b.style.background=o.L[2];if(o.L[0]===3){b.style.color="#1a1a1a";}b.textContent=o.L[0]+" "+o.L[1];td.appendChild(b);}else{td.textContent=c;}tr.appendChild(td);});out.appendChild(tr);
+  desc.push(r.name+": level "+o.L[0]+" "+o.L[1]+(r.est?", estimated":""));});
+ svg.setAttribute("aria-label","Margin map. "+(desc.length?desc.join("; "):"No walls entered."));
+ var m=document.getElementById("map");m.textContent="";m.appendChild(svg);
+ var now=document.getElementById("now");now.textContent="";
+ if(!worst){now.style.borderLeftColor="#999";now.textContent="Enter at least one wall below, or choose an example.";return;}
+ var o=worst.o,r=worst.r;now.style.borderLeftColor=o.L[2];
+ var b=document.createElement("b");b.className="big";b.textContent="Level "+o.L[0]+": "+o.L[1]+". ";now.appendChild(b);
+ var s=document.createElement("span");var head=o.noise?"The chance of being too late at the nearest wall is "+pct(o.p)+". ":"";
+ var where="Nearest wall: "+r.name+(r.own==="own"?"":", which belongs to a neighbor")+". ";
+ var clock=isFinite(o.left)?"At the present rate it is reached in "+fmt(o.left)+U+"; the remedy needs "+fmt(r.tau)+U+(o.M>=0?", which leaves "+fmt(o.M)+U+". ":", which is "+fmt(-o.M)+U+" more than there is. "):"The margin is not shrinking. ";
+ s.textContent=head+where+clock+o.L[5]+(r.est?" The numbers for this wall are estimates. Measure them before relying on the level.":"");now.appendChild(s);}
+var lg=document.getElementById("legend");LEVELS.forEach(function(Lv){var tr=document.createElement("tr");var td=document.createElement("td");var b=document.createElement("span");b.className="badge";b.style.background=Lv[2];if(Lv[0]===3){b.style.color="#1a1a1a";}b.textContent=Lv[0]+" "+Lv[1];td.appendChild(b);tr.appendChild(td);[Lv[4],Lv[5]].forEach(function(c){var d=document.createElement("td");d.textContent=c;tr.appendChild(d);});lg.appendChild(tr);});
+var ps=document.getElementById("preset");Object.keys(PRESETS).forEach(function(k){var o=document.createElement("option");o.textContent=k;ps.appendChild(o);});
+function load(k){tbody.textContent="";document.getElementById("unit").value=PRESETS[k][0];PRESETS[k][1].forEach(function(v){addRow(v.concat(["measured"]));});draw();}
+document.getElementById("unit").addEventListener("input",draw);
+ps.addEventListener("change",function(){load(ps.value);});document.getElementById("add").addEventListener("click",function(){addRow(["","own","","","","","","measured"]);});
+load(Object.keys(PRESETS)[0]);
+</script>
+</body>
+</html>

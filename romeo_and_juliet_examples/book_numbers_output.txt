@@ -1,0 +1,51 @@
+Chapter 7. The letter that did not reach Mantua (equation 15.2: margin = time to the boundary - time to learn - time to act)
+  time to the boundary: 42 hours; the sender learns at hour 39, with 93 percent of the time gone
+  as written, a rider to Mantua and the ride back at 3 hours each way: margin 42 - 39 - 6 = -3 hours
+  with an answer required and messengers on foot at 8 hours each way: no answer by hour 16, margin 42 - 16 - 16 = +10 hours
+
+Chapter 8. Two people and a delay
+  Case A, both echo. Equal rates 1 and gains 0.6 (product 0.36, below 1): growth rate at delay 0, 3, 10: -0.400, -0.126, -0.053
+    unequal rates 1 and 2, gains 0.9 and 2.0 (product 1.8, below 2): growth rate at delay 0, 1, 4: -0.068, -0.030, -0.013
+    unequal rates 1 and 2, gains 1.1 and 2.0 (product 2.2, above 2): growth rate at delay 0, 1, 4: +0.065, +0.027, +0.008
+    above the threshold with the ends of the scale, gains 1.5 and 1.5 (product 2.25): R and J at time 60
+      start R = +0.2: +1.000, +1.000;  start R = -0.2: -1.000, -1.000;  start +0.2 with delay 2: +1.000, +1.000
+      both pull away, gains -1.5 and -1.5: +1.000, -1.000;  with delay 2: +1.000, -1.000
+    Figure 8.3B, delay 3: R = 0.054 and J = 0.102 at time 12; the late echo in J peaks at 0.457
+  Case B, one echoes and one pulls away
+    with no delay the pair settles; it settles in a spiral when 4 beta squared is above the squared difference of the two rates
+      rates 1 and 1, beta 2: 4 beta squared 16, squared difference 0: roots -1.000 +/- 2.000i, a spiral
+      rates 1 and 6, beta 2: 4 beta squared 16, squared difference 25: roots -5.000 and -2.000, no swing
+    equal rates 1, beta 2: limit 0.3023 by the general formula, 0.3023 by the arcsin form; swing rate at the limit 1.7321
+    if a feeling left alone fades to 37 percent in a week, the limit is 2.12 days
+    unequal rates 1.0 and 2.0, beta 3.0: limit 0.2003; real part of the root at 0.95, 1.00, 1.05 of the limit: -0.0366, +0.0000, +0.0335
+    unequal rates 0.5 and 1.5, beta 1.2: limit 1.2286; real part of the root at 0.95, 1.00, 1.05 of the limit: -0.0076, +0.0000, +0.0066
+    beta squared below the product of the rates (rates 1 and 2, beta 1.3): growth rate at delay 0, 1, 4: -1.510, -0.194, -0.029
+    Figure 8.3C, delay 0.15: largest size of R after time 28: 0.000; of J: 0.000
+    Figure 8.3D, delay 0.60: largest size of R after time 28: 1.000; of J: 1.000
+      the swing of Figure 8.3D: period 4.79; Juliet behind Romeo by 1.20, 25 percent of a period
+
+Chapter 8. A third person
+  Juliet and Romeo alone: roots -0.500 +/- 6.910i
+  Juliet and Julio alone: roots -6.755 and +5.255
+  the three without the ends of the scale: largest real part +0.166
+    largest feeling by time 200 without the ends of the scale: 6.1e+14
+  largest Lyapunov exponent with the ends of the scale, over 8,000 units of time
+    step 0.005: 0.60
+    step 0.002: 0.60
+    step 0.001: 0.59
+    step 0.002 from a second beginning (-0.3, 0.6, 0.4, -0.1): 0.60
+    with a fading rate of 0.2 for Romeo (d = -0.2), over 2,000 units: -0.17
+  time until two runs are 0.1 apart, by the size of the first difference in Romeo's feeling (Figure 8.4B)
+    0.0100000: 13.6
+    0.0010000: 19.1
+    0.0001000: 21.8
+    0.0000100: 26.5
+    0.0000010: 29.9
+    0.0000001: 33.9
+    gain for each tenfold better first reading: 4.1 units of time; ln 10 divided by 0.6: 3.8
+
+Chapter 17. The two houses of Verona, condition (17.10)
+  coefficients read from code/peace_simulation.py: b2 0.25, b3 0.60, b4 0.05, ceiling on enforcement 3.0
+  enforcement that keeps violence from growing at a trust of 0.6: 0.61
+  at a trust of 0.1: 4.1, above the ceiling
+  trust below which no enforcement within the ceiling is enough: 0.135

@@ -1,0 +1,27 @@
+323 2000-01 2026-11
+July-to-July changes 2000-2022: 22 mean -7.23 sd 12.65 lag-1 correlation 0.29
+sd of yearly changes: loss 7.70 ft a year, s 12.7 ft per root year, margin 90.9 ft, Pe 4.37; computed time 11.8 years; chance gone by then 0.59; 5, 25, 50 percent times 5.1 7.8 10.6 years; chance within 3.4 years 0.004, 5 years 0.047
+
+Retrospective test: levels every 10 ft from 1,180 to 1,040, parameters from the preceding ten years of month-end levels
+record  5 years, horizon 12 months: 1202 pairs, 251 months; reached 0.195, at or below at the end 0.162; first passage mean 0.241 AUC 0.883 Brier 0.1022; end only 0.157 Brier 0.1063; single computed time says yes 0.107, Brier 0.1456, misses 0.60 of the arrivals, false 0.27; base rate 0.1568
+record  5 years, horizon 24 months: 1173 pairs, 239 months; reached 0.328, at or below at the end 0.261; first passage mean 0.363 AUC 0.775 Brier 0.1798; end only 0.257 Brier 0.1933; single computed time says yes 0.206, Brier 0.2651, misses 0.59 of the arrivals, false 0.35; base rate 0.2205
+               n   said  happened
+p                                
+(0.0, 0.05]  345  0.012     0.157
+(0.05, 0.2]  189  0.116     0.058
+(0.2, 0.4]   166  0.293     0.253
+(0.4, 0.6]   136  0.505     0.338
+(0.6, 0.8]   127  0.703     0.614
+(0.8, 1.0]   210  0.917     0.733
+record  5 years, horizon 36 months: 1133 pairs, 227 months; reached 0.426, at or below at the end 0.305; first passage mean 0.463 AUC 0.688 Brier 0.2468; end only 0.349 Brier 0.2613; single computed time says yes 0.291, Brier 0.3398, misses 0.56 of the arrivals, false 0.35; base rate 0.2446
+record 10 years, horizon 12 months: 842 pairs, 191 months; reached 0.202, at or below at the end 0.164; first passage mean 0.281 AUC 0.887 Brier 0.1176; end only 0.171 Brier 0.1166; single computed time says yes 0.093, Brier 0.1876, misses 0.74 of the arrivals, false 0.42; base rate 0.1611
+record 10 years, horizon 24 months: 813 pairs, 179 months; reached 0.330, at or below at the end 0.255; first passage mean 0.415 AUC 0.778 Brier 0.1949; end only 0.271 Brier 0.2020; single computed time says yes 0.185, Brier 0.3050, misses 0.68 of the arrivals, false 0.43; base rate 0.2210
+               n   said  happened
+p                                
+(0.0, 0.05]  107  0.023     0.028
+(0.05, 0.2]  180  0.117     0.111
+(0.2, 0.4]   151  0.293     0.325
+(0.4, 0.6]   124  0.505     0.427
+(0.6, 0.8]   101  0.706     0.436
+(0.8, 1.0]   150  0.904     0.660
+record 10 years, horizon 36 months: 773 pairs, 167 months; reached 0.422, at or below at the end 0.300; first passage mean 0.516 AUC 0.689 Brier 0.2480; end only 0.355 Brier 0.2614; single computed time says yes 0.281, Brier 0.4023, misses 0.64 of the arrivals, false 0.47; base rate 0.2439

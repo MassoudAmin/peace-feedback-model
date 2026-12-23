@@ -1,0 +1,19 @@
+K fitted on 362 readings before midnight, January 21: 0.00021181679450874092 | ratio to K by period: before [0.91 1.   1.09]  event 3:45 am to noon [0.95 1.01 1.09]  after noon [0.98 1.04 1.09]
+before mean error 0.1 typical size 1.9 largest 6.2 psi
+Jan 21, midnight to noon mean error 4.6 typical size 13.7 largest 37.7 psi
+Jan 21, noon on mean error 8.8 typical size 16.4 largest 46.6 psi
+CST hour 3.75 upstream 568.0 flow 20940.0 gate read 481.0 computed 482.0
+CST hour 6.350000000000001 upstream 472.0 flow 23375.0 gate read 336.0 computed 334.0
+CST hour 8 upstream 375.0 flow 22663.0 gate read 183.0 computed 192.0
+CST hour 9 upstream 297.0 flow 19966.0 gate read 100.0 computed 98.0
+CST hour 10 upstream 243.0 flow 16369.0 gate read 61.0 computed 84.0
+CST hour 11.299999999999997 upstream 219.0 flow 15027.0 gate read 36.0 computed 69.0
+CST hour 14 upstream 284.0 flow 19299.0 gate read 49.0 computed 88.0
+CST hour 16 upstream 354.0 flow 24042.0 gate read 81.0 computed 102.0
+gate below 100 psig: read 9.1 computed 9.0 CST
+lowest gate 35.0 at 11.5 upstream then 220.0
+friction factor implied 0.0135  sound speed term c 351.0
+gas in the 4-mile pipe [3625.74 1535.78] kg flow kg/s [4.71 4.48] minutes of flow in it [12.8  5.7]
+flow 12000 dekatherms a day: upstream pressure needed 194 psi
+flow 23000 dekatherms a day: upstream pressure needed 339 psi
+head of the branch line, psi, Eastern Time: {'4:45': 730, '7:21': 673, '8:26': 568, '10:00': 459} lowest 458

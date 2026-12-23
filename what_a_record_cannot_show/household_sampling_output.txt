@@ -1,0 +1,21 @@
+2075259 minutes, 2006-12-16 17:24:00 to 2010-11-26 21:02:00, missing 25979; largest reading 11.122 kW
+December 27, 2006: one-minute maximum 5.560 kW at 07:09; at quarter-hour marks 2.988 at 19:30; quarter-hour averages 3.002 (block from 07:45)
+complete days 1358
+Daily peak kept, as a share of the one-minute peak (median; tenth percentile; days with less than 60 percent kept)
+  every  2 min: reading at the mark 1.00; 0.92; 0.000   average over the interval 0.97; 0.89; 0.000
+  every  5 min: reading at the mark 0.96; 0.80; 0.009   average over the interval 0.89; 0.74; 0.008
+  every 15 min: reading at the mark 0.86; 0.65; 0.056   average over the interval 0.73; 0.56; 0.141
+  every 30 min: reading at the mark 0.76; 0.55; 0.168   average over the interval 0.63; 0.47; 0.404
+  every 60 min: reading at the mark 0.66; 0.44; 0.366   average over the interval 0.53; 0.40; 0.744
+  December 27, 2006: 0.54 kept; days with a smaller share 0.030
+quarter-hour intervals 136547, first year 34781
+diffusion coefficient from one-minute steps 0.308, from quarter-hour steps 0.215 kW per root minute
+level 3 kW: intervals with both readings below 92948, crossed between 3523 (0.0379); formula 0.0627 (minute steps) 0.0305 (quarter-hour steps); first-year table 0.0462 | both readings more than 2 kW below: 52140 intervals, crossed 0.0043, formula 0.000000 (quarter-hour steps) 0.0001 (minute steps) | share of intervals that reach the level and show it at neither mark 0.285
+level 4 kW: intervals with both readings below 98195, crossed between 2209 (0.0225); formula 0.0215 (minute steps) 0.0108 (quarter-hour steps); first-year table 0.0287 | both readings more than 2 kW below: 82130 intervals, crossed 0.0043, formula 0.000000 (quarter-hour steps) 0.0001 (minute steps) | share of intervals that reach the level and show it at neither mark 0.382
+level 5 kW: intervals with both readings below 100412, crossed between 1057 (0.0105); formula 0.0061 (minute steps) 0.0028 (quarter-hour steps); first-year table 0.0142 | both readings more than 2 kW below: 92948 intervals, crossed 0.0026, formula 0.000000 (quarter-hour steps) 0.0000 (minute steps) | share of intervals that reach the level and show it at neither mark 0.438
+level 6 kW: intervals with both readings below 101287, crossed between 400 (0.0039); formula 0.0021 (minute steps) 0.0010 (quarter-hour steps); first-year table 0.0058 | both readings more than 2 kW below: 98195 intervals, crossed 0.0011, formula 0.000000 (quarter-hour steps) 0.0000 (minute steps) | share of intervals that reach the level and show it at neither mark 0.455
+above 4 kW: days 1132, episodes 8797, half last 2 minutes or less
+  every 5 min: days with no reading above 9 percent; episodes shown 57 percent; shown with 2 minutes left to act 33, with 5 minutes 21
+  every 15 min: days with no reading above 25 percent; episodes shown 29 percent; shown with 2 minutes left to act 18, with 5 minutes 11
+  every 30 min: days with no reading above 41 percent; episodes shown 16 percent; shown with 2 minutes left to act 10, with 5 minutes 7
+  every 60 min: days with no reading above 58 percent; episodes shown 8 percent; shown with 2 minutes left to act 5, with 5 minutes 3

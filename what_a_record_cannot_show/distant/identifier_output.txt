@@ -1,0 +1,73 @@
+filter fitted on the years to 1978: phi 0.95 q 0.05 ; half-life of tension 13.5 years
+principal components of 30 inputs: share of variance [0.18 0.11 0.08 0.07 0.06 0.06]
+
+all pairs 558968 onsets 935
+   filter alone (rate from ties, state from readings)             AUC 0.949  log score x1000 8.228  top 1% holds 0.54  forecast/observed 1.39
+   equations: ties + own past disputes                            AUC 0.952  log score x1000 7.892  top 1% holds 0.60  forecast/observed 1.29
+   hybrid: ties + own past disputes                               AUC 0.952  log score x1000 7.923  top 1% holds 0.59  forecast/observed 1.35
+   equations: ties + filter                                       AUC 0.950  log score x1000 7.791  top 1% holds 0.57  forecast/observed 1.25
+   hybrid: ties + filter                                          AUC 0.950  log score x1000 7.827  top 1% holds 0.57  forecast/observed 1.27
+   equations: ties + past disputes + filter                       AUC 0.952  log score x1000 7.695  top 1% holds 0.60  forecast/observed 1.26
+   hybrid: ties + past disputes + filter                          AUC 0.951  log score x1000 7.740  top 1% holds 0.58  forecast/observed 1.27
+   equations: ties + past disputes + wavelets                     AUC 0.952  log score x1000 7.952  top 1% holds 0.59  forecast/observed 1.29
+   hybrid: ties + past disputes + wavelets                        AUC 0.955  log score x1000 7.979  top 1% holds 0.58  forecast/observed 1.35
+   equations: ties + past disputes + filter + wavelets            AUC 0.952  log score x1000 7.771  top 1% holds 0.58  forecast/observed 1.23
+   hybrid: ties + past disputes + filter + wavelets               AUC 0.954  log score x1000 7.802  top 1% holds 0.58  forecast/observed 1.26
+   equations: six principal components of everything              AUC 0.941  log score x1000 8.412  top 1% holds 0.57  forecast/observed 1.38
+   hybrid: six principal components of everything                 AUC 0.952  log score x1000 7.845  top 1% holds 0.60  forecast/observed 1.39
+
+distant pairs 541273 onsets 351
+   filter alone (rate from ties, state from readings)             AUC 0.896  log score x1000 4.551  top 1% holds 0.41  forecast/observed 1.86
+   equations: ties + own past disputes                            AUC 0.900  log score x1000 4.286  top 1% holds 0.45  forecast/observed 1.44
+   hybrid: ties + own past disputes                               AUC 0.900  log score x1000 4.240  top 1% holds 0.43  forecast/observed 1.35
+   equations: ties + filter                                       AUC 0.898  log score x1000 4.167  top 1% holds 0.43  forecast/observed 1.31
+   hybrid: ties + filter                                          AUC 0.895  log score x1000 4.175  top 1% holds 0.43  forecast/observed 1.25
+   equations: ties + past disputes + filter                       AUC 0.901  log score x1000 4.146  top 1% holds 0.45  forecast/observed 1.36
+   hybrid: ties + past disputes + filter                          AUC 0.899  log score x1000 4.144  top 1% holds 0.44  forecast/observed 1.26
+   equations: ties + past disputes + wavelets                     AUC 0.903  log score x1000 4.278  top 1% holds 0.44  forecast/observed 1.42
+   hybrid: ties + past disputes + wavelets                        AUC 0.909  log score x1000 4.223  top 1% holds 0.42  forecast/observed 1.33
+   equations: ties + past disputes + filter + wavelets            AUC 0.904  log score x1000 4.154  top 1% holds 0.45  forecast/observed 1.31
+   hybrid: ties + past disputes + filter + wavelets               AUC 0.907  log score x1000 4.113  top 1% holds 0.43  forecast/observed 1.23
+   equations: six principal components of everything              AUC 0.871  log score x1000 4.724  top 1% holds 0.42  forecast/observed 1.83
+   hybrid: six principal components of everything                 AUC 0.900  log score x1000 4.155  top 1% holds 0.42  forecast/observed 1.29
+
+distant pairs with no dispute in 20 years 535412 onsets 206
+   filter alone (rate from ties, state from readings)             AUC 0.838  log score x1000 3.419  top 1% holds 0.19  forecast/observed 2.83
+   equations: ties + own past disputes                            AUC 0.839  log score x1000 3.239  top 1% holds 0.16  forecast/observed 1.85
+   hybrid: ties + own past disputes                               AUC 0.839  log score x1000 3.155  top 1% holds 0.13  forecast/observed 1.60
+   equations: ties + filter                                       AUC 0.839  log score x1000 3.092  top 1% holds 0.18  forecast/observed 1.50
+   hybrid: ties + filter                                          AUC 0.835  log score x1000 3.079  top 1% holds 0.17  forecast/observed 1.38
+   equations: ties + past disputes + filter                       AUC 0.841  log score x1000 3.113  top 1% holds 0.19  forecast/observed 1.52
+   hybrid: ties + past disputes + filter                          AUC 0.838  log score x1000 3.083  top 1% holds 0.17  forecast/observed 1.37
+   equations: ties + past disputes + wavelets                     AUC 0.843  log score x1000 3.235  top 1% holds 0.14  forecast/observed 1.87
+   hybrid: ties + past disputes + wavelets                        AUC 0.854  log score x1000 3.177  top 1% holds 0.11  forecast/observed 1.69
+   equations: ties + past disputes + filter + wavelets            AUC 0.846  log score x1000 3.116  top 1% holds 0.17  forecast/observed 1.53
+   hybrid: ties + past disputes + filter + wavelets               AUC 0.851  log score x1000 3.078  top 1% holds 0.14  forecast/observed 1.38
+   equations: six principal components of everything              AUC 0.789  log score x1000 3.614  top 1% holds 0.11  forecast/observed 2.85
+   hybrid: six principal components of everything                 AUC 0.840  log score x1000 3.121  top 1% holds 0.12  forecast/observed 1.50
+
+against equations: ties + own past disputes
+   all     filter alone (rate from ties, state from readings)             AUC -0.003 (-0.013 to +0.010); log score better by -4.3% (-8.1 to -1.4)
+   all     hybrid: ties + own past disputes                               AUC +0.000 (-0.008 to +0.010); log score better by -0.4% (-2.3 to +1.1)
+   all     equations: ties + filter                                       AUC -0.001 (-0.007 to +0.006); log score better by +1.3% (-0.5 to +2.5)
+   all     hybrid: ties + filter                                          AUC -0.002 (-0.010 to +0.008); log score better by +0.8% (-0.7 to +3.2)
+   all     equations: ties + past disputes + filter                       AUC -0.000 (-0.004 to +0.007); log score better by +2.5% (+1.1 to +4.2)
+   all     hybrid: ties + past disputes + filter                          AUC -0.000 (-0.008 to +0.007); log score better by +1.9% (+0.4 to +4.4)
+   all     equations: ties + past disputes + wavelets                     AUC +0.000 (-0.008 to +0.014); log score better by -0.8% (-2.0 to +0.6)
+   all     hybrid: ties + past disputes + wavelets                        AUC +0.003 (-0.010 to +0.019); log score better by -1.1% (-3.2 to +0.9)
+   all     equations: ties + past disputes + filter + wavelets            AUC +0.001 (-0.009 to +0.014); log score better by +1.5% (-0.1 to +3.1)
+   all     hybrid: ties + past disputes + filter + wavelets               AUC +0.002 (-0.007 to +0.019); log score better by +1.1% (-0.6 to +3.5)
+   all     equations: six principal components of everything              AUC -0.011 (-0.028 to +0.005); log score better by -6.6% (-9.6 to -4.4)
+   all     hybrid: six principal components of everything                 AUC +0.000 (-0.006 to +0.010); log score better by +0.6% (-1.3 to +2.6)
+   distant filter alone (rate from ties, state from readings)             AUC -0.004 (-0.035 to +0.030); log score better by -6.2% (-13.7 to -2.2)
+   distant hybrid: ties + own past disputes                               AUC +0.000 (-0.024 to +0.034); log score better by +1.1% (-0.9 to +4.3)
+   distant equations: ties + filter                                       AUC -0.002 (-0.028 to +0.020); log score better by +2.8% (+0.4 to +6.9)
+   distant hybrid: ties + filter                                          AUC -0.005 (-0.034 to +0.024); log score better by +2.6% (+0.1 to +6.8)
+   distant equations: ties + past disputes + filter                       AUC +0.001 (-0.016 to +0.015); log score better by +3.3% (+1.6 to +6.8)
+   distant hybrid: ties + past disputes + filter                          AUC -0.002 (-0.027 to +0.022); log score better by +3.3% (+0.4 to +7.4)
+   distant equations: ties + past disputes + wavelets                     AUC +0.003 (-0.037 to +0.029); log score better by +0.2% (-1.7 to +2.1)
+   distant hybrid: ties + past disputes + wavelets                        AUC +0.009 (-0.017 to +0.077); log score better by +1.5% (-0.2 to +4.1)
+   distant equations: ties + past disputes + filter + wavelets            AUC +0.004 (-0.021 to +0.039); log score better by +3.1% (+1.2 to +6.3)
+   distant hybrid: ties + past disputes + filter + wavelets               AUC +0.007 (-0.016 to +0.032); log score better by +4.0% (+1.2 to +7.4)
+   distant equations: six principal components of everything              AUC -0.029 (-0.095 to +0.007); log score better by -10.2% (-18.3 to -6.8)
+   distant hybrid: six principal components of everything                 AUC +0.000 (-0.018 to +0.031); log score better by +3.1% (+1.3 to +7.0)

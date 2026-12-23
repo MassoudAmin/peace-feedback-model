@@ -1,0 +1,30 @@
+A. Yearly record: logistic against continuous-time hazard, same inputs
+  conflict history: test country-years 3142, countries 187; Brier pooled over the four periods 0.01763 logistic, 0.01766 hazard; hazard minus logistic, mean of the periods +0.000024 (95 percent -0.000004 to +0.000059, countries resampled)
+  conflict history                           onsets 58  AUC logistic 0.8105 hazard 0.8104 (diff -0.0001; by window -0.0003 +0.0007 -0.0003 -0.0004)  Brier 0.01743 0.01745  log score 0.07936 0.07944  largest gap in one probability 0.012, median 0.00013
+  history, institutions, recorded deaths: test country-years 2605, countries 159; Brier pooled over the four periods 0.01984 logistic, 0.01975 hazard; hazard minus logistic, mean of the periods -0.000095 (95 percent -0.000323 to +0.000158, countries resampled)
+  history, institutions, recorded deaths     onsets 57  AUC logistic 0.8859 hazard 0.8848 (diff -0.0012; by window -0.0004 +0.0015 -0.0025 -0.0031)  Brier 0.01956 0.01946  log score 0.08172 0.08202  largest gap in one probability 0.063, median 0.00089
+  fullest model of Table 18.2: test country-years 2172, countries 145; Brier pooled over the four periods 0.02163 logistic, 0.02165 hazard; hazard minus logistic, mean of the periods +0.000006 (95 percent -0.000072 to +0.000085, countries resampled)
+  fullest model of Table 18.2                onsets 51  AUC logistic 0.8405 hazard 0.8375 (diff -0.0030; by window -0.0009 -0.0027 -0.0044 -0.0039)  Brier 0.02160 0.02160  log score 0.09168 0.09194  largest gap in one probability 0.037, median 0.00024
+
+B. Monthly record, onset within twelve months
+  window 2006-2010: half-lives 2 and 32 months; diffusion D = 0.3 (memory 16 months) | with working model D = 0.3 (16 months)
+  window 2011-2015: half-lives 2 and 16 months; diffusion D = 0.1 (memory 16 months) | with working model D = 0.1 (16 months)
+  window 2016-2020: half-lives 1 and 2 months; diffusion D = 0.1 (memory 16 months) | with working model D = 0.1 (16 months)
+  window 2021-2025: half-lives 1 and 2 months; diffusion D = 0.1 (memory 16 months) | with working model D = 0.1 (16 months)
+  working regression                 AUC 0.887 (windows 0.910 0.864 0.909 0.866)  silent 0.858  Brier 0.01790  log score 0.07599
+  + neighbours across a border       AUC 0.910 (windows 0.927 0.897 0.938 0.879)  silent 0.885  Brier 0.01798  log score 0.07385
+  continuous-time memory             AUC 0.884 (windows 0.906 0.860 0.905 0.866)  silent 0.857  Brier 0.01795  log score 0.07623
+  + diffusion on the border graph    AUC 0.910 (windows 0.931 0.898 0.947 0.865)  silent 0.887  Brier 0.01791  log score 0.07335
+  working + diffusion                AUC 0.910 (windows 0.933 0.898 0.946 0.864)  silent 0.887  Brier 0.01790  log score 0.07328
+  + neighbours across a border minus working regression: +0.023 (+0.005 to +0.044); silent +0.028 (+0.003 to +0.056)
+  continuous-time memory minus working regression: -0.003 (-0.008 to +0.002); silent -0.001 (-0.008 to +0.006)
+  + diffusion on the border graph minus continuous-time memory: +0.026 (+0.006 to +0.049); silent +0.030 (-0.005 to +0.064)
+  working + diffusion minus working regression: +0.023 (+0.003 to +0.044); silent +0.030 (-0.004 to +0.063)
+  working + diffusion minus + neighbours across a border: -0.000 (-0.008 to +0.010); silent +0.002 (-0.019 to +0.030)
+
+C. First passage from the filtered state (Tobit Kalman filter, one state per country)
+  window 2006-2010: phi 0.9921 per month (relaxation time 126 months), step sd 0.79, reading sd 1.72 | any month: AUC 0.866 mean probability 0.0166 against observed 0.0224 | twelfth month only: AUC 0.866 mean 0.0158, observed in that month 0.0209
+  window 2011-2015: phi 0.9919 per month (relaxation time 123 months), step sd 0.74, reading sd 1.65 | any month: AUC 0.863 mean probability 0.0199 against observed 0.0238 | twelfth month only: AUC 0.863 mean 0.0186, observed in that month 0.0217
+  window 2016-2020: phi 0.9935 per month (relaxation time 154 months), step sd 0.70, reading sd 1.57 | any month: AUC 0.928 mean probability 0.0185 against observed 0.0197 | twelfth month only: AUC 0.927 mean 0.0170, observed in that month 0.0157
+  window 2021-2025: phi 0.9940 per month (relaxation time 165 months), step sd 0.64, reading sd 1.51 | any month: AUC 0.865 mean probability 0.0178 against observed 0.0180 | twelfth month only: AUC 0.865 mean 0.0164, observed in that month 0.0174
+  mean of windows: AUC any 0.881, twelfth 0.880; probability any 0.0182, twelfth 0.0169; observed any 0.0210, twelfth 0.0189; share of onsets no longer at or above 25 in the twelfth month 0.10; Brier 0.01678 0.01689; log score 0.07304 0.07328 | regression on the same filtered state: AUC 0.917 Brier 0.01775 log score 0.07077

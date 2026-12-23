@@ -1,0 +1,28 @@
+all pairs, 1884-2002 pair-years 56601 war within five years 0.0116
+   ties: chance up at least 1.5 times in four years: 3264 pair-years (0.058), war followed in 0.051; otherwise 0.009; share of pre-war pair-years with the signal 0.25
+   ties: chance up at least 2 times in four years: 1600 pair-years (0.028), war followed in 0.072; otherwise 0.010; share of pre-war pair-years with the signal 0.17
+   ties: chance up at least 3 times in four years: 836 pair-years (0.015), war followed in 0.063; otherwise 0.011; share of pre-war pair-years with the signal 0.08
+   ties: highest tenth: war followed in 0.044, holds 0.38 of the pre-war pair-years
+   ties + arms: chance up at least 1.5 times in four years: 9859 pair-years (0.174), war followed in 0.021; otherwise 0.010; share of pre-war pair-years with the signal 0.31
+   ties + arms: chance up at least 2 times in four years: 5819 pair-years (0.103), war followed in 0.022; otherwise 0.010; share of pre-war pair-years with the signal 0.19
+   ties + arms: chance up at least 3 times in four years: 2843 pair-years (0.050), war followed in 0.024; otherwise 0.011; share of pre-war pair-years with the signal 0.10
+   ties + arms: highest tenth: war followed in 0.047, holds 0.40 of the pre-war pair-years
+two major powers pair-years 1673 war within five years 0.0801
+   ties: chance up at least 1.5 times in four years: 298 pair-years (0.178), war followed in 0.174; otherwise 0.060; share of pre-war pair-years with the signal 0.39
+   ties: chance up at least 2 times in four years: 183 pair-years (0.109), war followed in 0.208; otherwise 0.064; share of pre-war pair-years with the signal 0.28
+   ties: chance up at least 3 times in four years: 88 pair-years (0.053), war followed in 0.193; otherwise 0.074; share of pre-war pair-years with the signal 0.13
+   ties: highest tenth: war followed in 0.065, holds 0.08 of the pre-war pair-years
+   ties + arms: chance up at least 1.5 times in four years: 359 pair-years (0.215), war followed in 0.148; otherwise 0.062; share of pre-war pair-years with the signal 0.40
+   ties + arms: chance up at least 2 times in four years: 235 pair-years (0.140), war followed in 0.123; otherwise 0.073; share of pre-war pair-years with the signal 0.22
+   ties + arms: chance up at least 3 times in four years: 114 pair-years (0.068), war followed in 0.132; otherwise 0.076; share of pre-war pair-years with the signal 0.11
+   ties + arms: highest tenth: war followed in 0.119, holds 0.15 of the pre-war pair-years
+1880 1913 major-power pairs: n 734 pre-war 57 {'ties': 0.424, 'ties + arms': 0.406, 'arms alone': 0.144, 'past disputes alone': 0.321}
+1923 1939 major-power pairs: n 341 pre-war 62 {'ties': 0.639, 'ties + arms': 0.669, 'arms alone': 0.491, 'past disputes alone': 0.534}
+1880 1939 major-power pairs: n 1075 pre-war 119 {'ties': 0.584, 'ties + arms': 0.588, 'arms alone': 0.353, 'past disputes alone': 0.476}
+1880-2002 without 1914-1922: ties 0.719 ties + arms 0.748 gain [-0.01   0.029  0.066]
+Austria-Hungary and Serbia {1904: 2.3, 1905: 2.5, 1906: 2.2, 1907: 2.1, 1908: 4.5, 1909: 4.5, 1910: 4.6, 1911: 4.9, 1912: 6.7, 1913: 9.1}
+same, ties alone {1904: 2.7, 1905: 2.8, 1906: 2.6, 1907: 2.4, 1908: 5.1, 1909: 5.1, 1910: 5.2, 1911: 5.2, 1912: 7.4, 1913: 9.6}
+1909 1913 pre-war pair-years 130 share with no dispute in 20 years 0.62 share with no land border 0.67 share where an ally of one had fought the other 0.27
+1934 1938 pre-war pair-years 207 share with no dispute in 20 years 0.57 share with no land border 0.83 share where an ally of one had fought the other 0.28
+1913 pairs 296 at war within five years 36 AUC 0.595 of these, with no dispute in 20 years and no land border 18
+1938 pairs 494 at war within five years 60 AUC 0.749 of these, with no dispute in 20 years and no land border 35

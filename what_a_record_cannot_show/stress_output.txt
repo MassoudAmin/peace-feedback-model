@@ -1,0 +1,7 @@
+Proposition 19.2: cases 11232 failures 0
+Theorem 19.1: random schedules 20000, outside the band 0
+Theorem 21.1, tau 4 bound 0.0027 exponential form 0.0111 {'steady': 0.0019, 'bang': 0.0, 'save': 0.0, 'near': 0.0002, 'loss first': 0.0027}
+Theorem 21.1, tau 5 bound 0.0253 exponential form 0.0821 {'steady': 0.0174, 'bang': 0.0, 'save': 0.0012, 'near': 0.0034, 'loss first': 0.0259}
+Theorem 21.1, tau 6 bound 0.1025 exponential form 0.2636 {'steady': 0.0672, 'bang': 0.0089, 'save': 0.0157, 'near': 0.0283, 'loss first': 0.1017}
+Proposition 21.2: exact cases 3000, failures 0
+z 2.326 largest allowance 4.868 h = 4 h 52 min; reserve for five hours 10.2 ; for four hours, end of interval only 0.00135

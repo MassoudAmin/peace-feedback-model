@@ -1,0 +1,25 @@
+Table 21.1. Pe | gone at the computed time, percent | share of the computed time by which 1 in 100, 1 in 20, 1 in 10, 1 in 2 are over
+     1 | 67 | 0.12 0.18 0.24 0.68
+     2 | 63 | 0.20 0.29 0.36 0.80
+     4 | 59 | 0.31 0.41 0.49 0.89
+    10 | 56 | 0.47 0.57 0.64 0.95
+    25 | 54 | 0.62 0.71 0.76 0.98
+   100 | 52 | 0.79 0.84 0.88 1.00
+
+Corollary 21.1: margin 10, loss 1 an hour, variance 1 an hour, 1 percent for a bad start, 2 percent for a slow response, 5 percent acceptable
+  z = 2.33; longest response time 4 h 52 min; reserve for a response of five hours 10.2 units
+
+Band (19.7): yearly chance 2 percent, cap 3 percent a year, end of June
+  between 0.52 and 1.49 percent
+
+Theorem A.11: R0 = 1, a = b = 0.6, D = 1, corridor of length pi, no noise, one unit of time
+  exact least reserve 0.0207, exact average 0.4000
+  8 cells, 10 steps: least 0.0387, average 0.4000
+  64 cells, 640 steps: least 0.0210, average 0.4000
+
+Six months with no recorded event: with 95 percent confidence the rate is below 0.50 recorded events a month, one every 2.0 months
+
+Table 26.4: share of the whole time that passed before anyone saw
+  Ohio, August 14, 2003: 91 of 112 minutes, 81 percent
+  Aquidneck Island, January 21, 2019: 221 of 315 minutes, 70 percent
+  A person on insulin, worked example: 10 of 15 minutes, 67 percent

@@ -1,0 +1,47 @@
+
+all pairs: pair-years 558968, onsets of force 935, of these with a death 326, distinct pairs 409
+   map                                           AUC 0.885   share of onsets in the top 1 percent of pairs 0.51
+   map + arms growth                             AUC 0.882   share of onsets in the top 1 percent of pairs 0.30
+   map + reach                                   AUC 0.936   share of onsets in the top 1 percent of pairs 0.37
+   map + commitments                             AUC 0.928   share of onsets in the top 1 percent of pairs 0.50
+   map + past disputes                           AUC 0.935   share of onsets in the top 1 percent of pairs 0.59
+   map + reach + commitments + past disputes     AUC 0.953   share of onsets in the top 1 percent of pairs 0.59
+   all of these + arms growth                    AUC 0.953   share of onsets in the top 1 percent of pairs 0.59
+   ties without the map                          AUC 0.924   share of onsets in the top 1 percent of pairs 0.59
+
+pairs with no land border and more than 400 miles of water: pair-years 541273, onsets of force 351, of these with a death 131, distinct pairs 229
+   map                                           AUC 0.733   share of onsets in the top 1 percent of pairs 0.05
+   map + arms growth                             AUC 0.723   share of onsets in the top 1 percent of pairs 0.04
+   map + reach                                   AUC 0.873   share of onsets in the top 1 percent of pairs 0.14
+   map + commitments                             AUC 0.844   share of onsets in the top 1 percent of pairs 0.29
+   map + past disputes                           AUC 0.855   share of onsets in the top 1 percent of pairs 0.40
+   map + reach + commitments + past disputes     AUC 0.906   share of onsets in the top 1 percent of pairs 0.44
+   all of these + arms growth                    AUC 0.907   share of onsets in the top 1 percent of pairs 0.44
+   ties without the map                          AUC 0.878   share of onsets in the top 1 percent of pairs 0.41
+
+share of onsets of force, in the test years, between such distant pairs 0.375 ; with a death 0.402 ; distant onsets with at least one major power 0.38 ; share of distant pairs with one 0.068
+
+distant  map + arms growth minus the map alone: -0.010 (95 percent -0.036 to +0.015)
+distant  map + reach minus the map alone: +0.139 (95 percent -0.007 to +0.243)
+distant  map + commitments minus the map alone: +0.110 (95 percent -0.005 to +0.220)
+distant  map + past disputes minus the map alone: +0.121 (95 percent +0.019 to +0.220)
+distant  map + reach + commitments + past disputes minus the map alone: +0.172 (95 percent +0.011 to +0.278)
+distant  all of these + arms growth minus the map alone: +0.173 (95 percent +0.020 to +0.276)
+distant  ties without the map minus the map alone: +0.144 (95 percent -0.044 to +0.268)
+all      map + arms growth minus the map alone: -0.004 (95 percent -0.014 to +0.005)
+all      map + reach minus the map alone: +0.051 (95 percent -0.001 to +0.104)
+all      map + commitments minus the map alone: +0.043 (95 percent +0.001 to +0.097)
+all      map + past disputes minus the map alone: +0.050 (95 percent +0.010 to +0.103)
+all      map + reach + commitments + past disputes minus the map alone: +0.068 (95 percent +0.010 to +0.133)
+all      all of these + arms growth minus the map alone: +0.068 (95 percent +0.010 to +0.130)
+all      ties without the map minus the map alone: +0.038 (95 percent -0.034 to +0.109)
+
+distant pairs without a major power: pair-years 504666, onsets of force 219, of these with a death 88, distinct pairs 169
+   map                                           AUC 0.788   share of onsets in the top 1 percent of pairs 0.06
+   map + arms growth                             AUC 0.789   share of onsets in the top 1 percent of pairs 0.06
+   map + reach                                   AUC 0.844   share of onsets in the top 1 percent of pairs 0.12
+   map + commitments                             AUC 0.846   share of onsets in the top 1 percent of pairs 0.26
+   map + past disputes                           AUC 0.832   share of onsets in the top 1 percent of pairs 0.27
+   map + reach + commitments + past disputes     AUC 0.882   share of onsets in the top 1 percent of pairs 0.36
+   all of these + arms growth                    AUC 0.886   share of onsets in the top 1 percent of pairs 0.35
+   ties without the map                          AUC 0.837   share of onsets in the top 1 percent of pairs 0.31

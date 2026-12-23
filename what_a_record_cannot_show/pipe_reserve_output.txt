@@ -1,0 +1,8 @@
+L 160 km D 0.6 m, inlet 60 bar, gate 37.4 bar, floor 35 bar, flow 70 kg/s, supply after loss 42 kg/s; gas in pipe 1831 t
+   one-tank time (22.3) with the pipe at the floor pressure throughout 5.34 h; bounds 0.66 to 3.44 h; partial differential equation 1.62 h; gas left in the pipe 1667 t against 1293 t at the floor; gate pressure has fallen 1 percent after 47 min
+L 160 km D 0.6 m, inlet 60 bar, gate 37.4 bar, floor 35 bar, flow 70 kg/s, supply after loss 21 kg/s; gas in pipe 1831 t
+   one-tank time (22.3) with the pipe at the floor pressure throughout 3.05 h; bounds 0.38 to 2.76 h; partial differential equation 1.23 h; gas left in the pipe 1614 t against 1293 t at the floor; gate pressure has fallen 1 percent after 39 min
+L 160 km D 0.6 m, inlet 60 bar, gate 37.4 bar, floor 35 bar, flow 70 kg/s, supply after loss 0 kg/s; gas in pipe 1831 t
+   one-tank time (22.3) with the pipe at the floor pressure throughout 2.13 h; bounds 0.26 to 2.13 h; partial differential equation 1.03 h; gas left in the pipe 1571 t against 1293 t at the floor; gate pressure has fallen 1 percent after 35 min
+   grid 100 1.6225   grid 200 1.6226   grid 400 1.6226   grid 800 1.6226
+300 random pipes: outside the bounds 0; one-tank time over true time, median 1.27, tenth to ninetieth percentile 1.08 to 1.84, largest 3.2; upper bound over true time, median 1.17; lower bound over true, median 0.89

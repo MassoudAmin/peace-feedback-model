@@ -1,0 +1,2 @@
+2 and 630, of 18361 distant pairs: by distance 10262, by ties 11
+630 and 666, of 18361 distant pairs: by distance 727, by ties 51

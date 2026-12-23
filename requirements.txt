@@ -7,3 +7,4 @@ matplotlib
 pycountry
 openpyxl
 pillow
+pyreadr

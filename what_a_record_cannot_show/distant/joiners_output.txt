@@ -1,0 +1,64 @@
+['stateabb', 'ccode', 'statenme', 'styear', 'stmonth', 'stday', 'endyear', 'endmonth', 'endday', 'version']
+
+force used: disputes 1629, with a joiner 177, candidates 197706, joined 532
+   pact and land border               candidates    3827 joined  116  3.03%   share of all joiners 0.22
+   pact, no land border               candidates   16610 joined  135  0.81%   share of all joiners 0.25
+      of these, not a major power     candidates   15167 joined   72  0.47%   share of all joiners 0.14
+      of these, a major power         candidates    1443 joined   63  4.37%   share of all joiners 0.12
+   land border, no pact               candidates    7259 joined   84  1.16%   share of all joiners 0.16
+   neither                            candidates  170010 joined  197  0.12%   share of all joiners 0.37
+      neither, a major power          candidates    6325 joined   96  1.52%   share of all joiners 0.18
+      neither, not a major power      candidates  163685 joined  101  0.06%   share of all joiners 0.19
+
+war: disputes 94, with a joiner 44, candidates 6913, joined 209
+   pact and land border               candidates     171 joined   59  34.50%   share of all joiners 0.28
+   pact, no land border               candidates     416 joined   33  7.93%   share of all joiners 0.16
+      of these, not a major power     candidates     371 joined   29  7.82%   share of all joiners 0.14
+      of these, a major power         candidates      45 joined    4  8.89%   share of all joiners 0.02
+   land border, no pact               candidates     451 joined   32  7.10%   share of all joiners 0.15
+   neither                            candidates    5875 joined   85  1.45%   share of all joiners 0.41
+      neither, a major power          candidates     349 joined   31  8.88%   share of all joiners 0.15
+      neither, not a major power      candidates    5526 joined   54  0.98%   share of all joiners 0.26
+
+war, without the disputes that became the two world wars: disputes 92, with a joiner 42, candidates 6807, joined 173
+   pact and land border               candidates     164 joined   52  31.71%   share of all joiners 0.30
+   pact, no land border               candidates     416 joined   33  7.93%   share of all joiners 0.19
+      of these, not a major power     candidates     371 joined   29  7.82%   share of all joiners 0.17
+      of these, a major power         candidates      45 joined    4  8.89%   share of all joiners 0.02
+   land border, no pact               candidates     436 joined   25  5.73%   share of all joiners 0.14
+   neither                            candidates    5791 joined   63  1.09%   share of all joiners 0.36
+      neither, a major power          candidates     342 joined   24  7.02%   share of all joiners 0.14
+      neither, not a major power      candidates    5449 joined   39  0.72%   share of all joiners 0.23
+
+force used, 1816-1913: disputes 194, with a joiner 33, candidates 7114, joined 83
+   pact and land border               candidates     124 joined   28  22.58%   share of all joiners 0.34
+   pact, no land border               candidates     112 joined    1  0.89%   share of all joiners 0.01
+      of these, not a major power     candidates      79 joined    1  1.27%   share of all joiners 0.01
+      of these, a major power         candidates      33 joined    0  0.00%   share of all joiners 0.00
+   land border, no pact               candidates     784 joined   25  3.19%   share of all joiners 0.30
+   neither                            candidates    6094 joined   29  0.48%   share of all joiners 0.35
+      neither, a major power          candidates     852 joined   20  2.35%   share of all joiners 0.24
+      neither, not a major power      candidates    5242 joined    9  0.17%   share of all joiners 0.11
+
+force used, 1914-1945: disputes 263, with a joiner 40, candidates 14585, joined 119
+   pact and land border               candidates     284 joined   18  6.34%   share of all joiners 0.15
+   pact, no land border               candidates     736 joined   29  3.94%   share of all joiners 0.24
+      of these, not a major power     candidates     512 joined    5  0.98%   share of all joiners 0.04
+      of these, a major power         candidates     224 joined   24  10.71%   share of all joiners 0.20
+   land border, no pact               candidates    1552 joined   23  1.48%   share of all joiners 0.19
+   neither                            candidates   12013 joined   49  0.41%   share of all joiners 0.41
+      neither, a major power          candidates     971 joined   28  2.88%   share of all joiners 0.24
+      neither, not a major power      candidates   11042 joined   21  0.19%   share of all joiners 0.18
+
+force used, 1946-2014: disputes 1172, with a joiner 104, candidates 176007, joined 330
+   pact and land border               candidates    3419 joined   70  2.05%   share of all joiners 0.21
+   pact, no land border               candidates   15762 joined  105  0.67%   share of all joiners 0.32
+      of these, not a major power     candidates   14576 joined   66  0.45%   share of all joiners 0.20
+      of these, a major power         candidates    1186 joined   39  3.29%   share of all joiners 0.12
+   land border, no pact               candidates    4923 joined   36  0.73%   share of all joiners 0.11
+   neither                            candidates  151903 joined  119  0.08%   share of all joiners 0.36
+      neither, a major power          candidates    4502 joined   48  1.07%   share of all joiners 0.15
+      neither, not a major power      candidates  147401 joined   71  0.05%   share of all joiners 0.22
+force used {'pact and border': [2.15, 4.08], 'pact, no border': [0.52, 1.2], 'border, no pact': [0.85, 1.51], 'neither': [0.08, 0.16]} ratio pact without border to neither [ 4.2  6.9 11.8]
+war {'pact and border': [22.93, 46.32], 'pact, no border': [2.89, 12.27], 'border, no pact': [4.13, 11.11], 'neither': [0.65, 2.42]} ratio pact without border to neither [ 2.   5.5 11.7]
+war without the world wars {'pact and border': [20.83, 43.03], 'pact, no border': [2.89, 11.91], 'border, no pact': [3.25, 8.62], 'neither': [0.44, 1.91]} ratio pact without border to neither [ 3.   7.2 15.9]

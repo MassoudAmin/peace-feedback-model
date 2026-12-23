@@ -1,0 +1,14 @@
+exact 0.5616 simulated 0.5605 (10, 1, 1, 10)
+exact 0.7291 simulated 0.7288 (10, 1, 5, 10)
+exact 0.3173 simulated 0.3189 (10, 0, 5, 4)
+exact 0.5907 simulated 0.5915 (90.9, 7.7, 12.65, 11.805194805194805)
+response 4 h: bound 0.0027 exact 0.002
+response 5 h: bound 0.0253 exact 0.0175
+response 6 h: bound 0.1025 exact 0.067
+dependence 0 98 percent response time 4.0 late 0.1982 bound 0.7079
+dependence 0.9 98 percent response time 4.0 late 0.2533 bound 0.7099
+margins kept [0.413 0.408 0.41 ] product 0.069 all kept 0.231 smallest 0.408
+all lost: product 0.205 simulated 0.403 smallest 0.587
+s 12.7 Pe 4.37 5 percent time 5.1 chance gone by the computed time 0.59 within 3.4 years 0.004 median 10.6
+s 17.1 Pe 2.41 5 percent time 3.8 chance gone by the computed time 0.62 within 3.4 years 0.032 median 9.8
+silence: six months, 95 percent limit per month 0.49928871225899846

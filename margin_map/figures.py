@@ -13,6 +13,14 @@ def tint(h, a=.42):
     """The level colors, lightened for print."""
     r, g, b = (int(h[k:k + 2], 16) for k in (1, 3, 5)); return '#%02x%02x%02x' % tuple(round(255 * (1 - a) + c * a) for c in (r, g, b))
 
+def header(f, title, how=None):
+    """Write the finding (bold) and how to read the chart (gray) above it. The canvas grows upward and the chart keeps its size."""
+    w, h = f.get_size_inches(); add = .12 + .2 + (.165 if how else 0) + .1; H = h + add
+    for ax in f.axes:
+        p = ax.get_position(); ax.set_position([p.x0, p.y0 * h / H, p.width, p.height * h / H])
+    f.set_size_inches(w, H); y = 1 - .09 / H; f.text(.012, y, title, fontsize=11, fontweight='bold', va='top', ha='left')
+    if how: f.text(.012, y - .23 / H, how, fontsize=9.2, color='#404040', va='top', ha='left')
+
 def lake_mead():
     """Monthly end-of-month elevations of Lake Mead, feet (U.S. Bureau of Reclamation)."""
     v, lab = [], []
@@ -29,8 +37,8 @@ def rate_and_noise(v, i, W=60):
 
 def main():
     os.makedirs('fig', exist_ok=True); out = []
-    f = plt.figure(figsize=(6.5, 4.9)); gs = f.add_gridspec(2, 2, width_ratios=[1, 1.55], height_ratios=[2.45, 1])
-    a = f.add_subplot(gs[0, 0]); b = f.add_subplot(gs[0, 1]); c = f.add_subplot(gs[1, :])
+    f = plt.figure(figsize=(6.5, 5.5)); gs = f.add_gridspec(3, 2, width_ratios=[1, 1.6], height_ratios=[2.55, .62, 1.0], left=.085, right=.985, top=.955, bottom=.055, hspace=.42, wspace=.2)
+    a = f.add_subplot(gs[0, 0]); b = f.add_subplot(gs[0, 1]); key = f.add_subplot(gs[1, :]); c = f.add_subplot(gs[2, :])
     # A: a region with walls, seen from above
     P = np.array([[.5, .6], [3.1, .2], [4.6, 1.5], [4.2, 3.5], [2.2, 4.2], [.3, 3.0]])
     a.add_patch(Polygon(P, closed=True, fc='#f4f4f4', ec='k', lw=1.1))
@@ -49,7 +57,7 @@ def main():
                       (-1.15, dict(color=MA, lw=1.1, ls=(0, (4, 3))), 'the same wall after a loss'),
                       (-1.75, dict(color='k', lw=1.3, ls=(0, (2, 2))), "a neighbor's wall (a seam)")]:
         a.plot([.35, 1.05], [yy, yy], **kw); a.text(1.25, yy, t, fontsize=9.5, va='center')
-    a.set_xlim(0, 5.3); a.set_ylim(-2.1, 4.5); a.set_aspect('equal'); a.axis('off'); a.set_anchor('N'); a.set_title('A. The region and its walls', fontsize=10.5, loc='left')
+    a.set_xlim(0, 5.3); a.set_ylim(-2.1, 4.5); a.set_aspect('equal'); a.axis('off'); a.set_anchor('N'); a.set_title('A. A system is safe inside its limits', fontsize=10.5, loc='left')
     # B: the map
     X, Y = np.meshgrid(np.linspace(.001, 7, 420), np.linspace(-1, 3, 300)); Z = np.vectorize(chance_xy)(X, Y)
     tops = [0] + [L[3] for L in LEVELS]; tops[-1] = 1.0001
@@ -71,17 +79,25 @@ def main():
         x, y = coordinates(m, fr, s, tau); p = chance_too_late(m, fr, s, tau); pts.append((x, y))
         out.append(f'Lake Mead, end of {ym[1]}/{ym[0]}: elevation {v[i]:.2f} ft, margin above 1,025 ft {m:.1f} ft, loss {fr:.1f} ft a year, noise {s:.1f} ft; '
                    f'distance {x:.2f}, approach {y:.2f}; chance of reaching 1,025 ft within 2 years {100*p:.0f} percent, level {level(p)}')
-    px, py = zip(*pts); b.plot(px, py, '-', color=MA, lw=1.3); b.plot(px[:-1], py[:-1], 'o', color=MA, ms=4.2); b.plot(px[-1], py[-1], 'o', color=MA, ms=8, mec='k', mew=.8)
+    px, py = zip(*pts)
+    for k in range(len(pts) - 1): b.annotate('', xy=pts[k + 1], xytext=pts[k], arrowprops=dict(arrowstyle='-|>', lw=1.2, color=MA, shrinkA=2.5, shrinkB=3.5, mutation_scale=9))
+    b.plot(px[:-1], py[:-1], 'o', color=MA, ms=4.2); b.plot(px[-1], py[-1], 'o', color=MA, ms=9, mec='k', mew=.9)
+    b.text(1.2, 1.66, 'no time to spare', fontsize=8.6, rotation=49, ha='center', va='center')
     for (x, y), t, dx, dy, ha in [(pts[0], '2021', .12, .1, 'left'), (pts[1], '2022', .1, .13, 'left'), (pts[2], '2023', .13, -.04, 'left'),
-                                  (pts[5], 'Nov. 2026', .08, -.37, 'center')]:
-        b.text(x + dx, y + dy, t, fontsize=9, color=MA, ha=ha, va='center')
-    b.annotate('2024, 2025', xy=(pts[4][0], pts[4][1] - .05), xytext=(2.0, -.3), fontsize=9, color=MA, ha='center', va='center', arrowprops=dict(arrowstyle='-', lw=.6, color=MA))
+                                  (pts[5], 'now:\nNov. 2026', .0, -.5, 'center')]:
+        b.text(x + dx, y + dy, t, fontsize=9, color=MA, ha=ha, va='center', fontweight='bold' if t.startswith('now') else 'normal', linespacing=.95)
+    b.annotate('2024, 2025', xy=(pts[4][0], pts[4][1] - .05), xytext=(2.25, -.42), fontsize=9, color=MA, ha='center', va='center', arrowprops=dict(arrowstyle='-', lw=.6, color=MA))
     i = len(v) - 1; fr, s = rate_and_noise(v, i); m = v[i] - 950; x, y = coordinates(m, fr, s, tau); p = chance_too_late(m, fr, s, tau)
-    b.plot(x, y, 's', color='k', ms=6, mfc='white'); b.text(x + .15, y + .02, 'limit for power,\nNov. 2026', fontsize=9, va='center')
+    b.plot(x, y, 's', color='k', ms=6, mfc='white'); b.text(x + .15, y + .02, 'the limit for power,\n950 feet: level 1', fontsize=9, va='center', linespacing=.95)
     out.append(f'Lake Mead, end of 11/2026, wall at 950 ft: margin {m:.1f} ft; distance {x:.2f}, approach {y:.2f}; chance within 2 years {100*p:.2f} percent, level {level(p)}')
     b.set_xlim(0, 7); b.set_ylim(-1, 3); b.set_xticks(range(0, 8)); b.set_yticks([-1, 0, 1, 2, 3])
-    b.set_xlabel('Distance to the wall'); b.set_ylabel('Approach before the remedy acts')
-    b.set_title('B. Every wall is one point', fontsize=10.5, loc='left')
+    b.set_xlabel('Distance to the limit (farther right is safer)'); b.set_ylabel('Approach before the remedy acts\n(higher is worse)', linespacing=.95)
+    b.set_title('B. Each limit is one point; the color is its level', fontsize=10.5, loc='left')
+    # the key: five levels and what to do at each
+    key.set_xlim(0, 100); key.set_ylim(0, 10); key.axis('off'); todo = {5: 'limit the damage', 4: 'start, and find\na faster remedy', 3: 'start the\ncorrection now', 2: 'check the reading\nand the remedy', 1: 'keep watching'}
+    for k, (n_, name, col_, top_, _) in enumerate(reversed(LEVELS)):
+        x0 = k * 20.2; key.add_patch(plt.Rectangle((x0, 0), 19, 10, fc=tint(col_), ec='none')); key.text(x0 + 9.5, 7.3, f'{n_}  {name}', ha='center', va='center', fontsize=10, fontweight='bold'); key.text(x0 + 9.5, 3.2, todo[n_], ha='center', va='center', fontsize=8.8, linespacing=.95)
+    key.set_title('The five levels, and what to do at each', fontsize=10.5, loc='left', pad=3)
     # C: the margin through time, as a band whose height is the margin and whose color is the level
     col = {L[0]: tint(L[2]) for L in LEVELS}; counts = {k: 0 for k in col}
     for i in range(60, len(v) - 1):
@@ -92,9 +108,11 @@ def main():
     c.axhline(0, color='k', lw=1.0); c.text(2005.1, 4, '1,025 feet, the third shortage level', fontsize=9, va='bottom')
     k = lab.index((2022, 7)); c.annotate(f'July 2022: {v[k]-1025:.0f} feet', xy=(2022.55, v[k] - 1025), xytext=(2019.2, 78), fontsize=9, arrowprops=dict(arrowstyle='-', lw=.6))
     c.set_xlim(2005, 2027); c.set_ylim(0, 125); c.set_yticks([0, 50, 100]); c.set_xticks(range(2005, 2027, 3)); c.set_ylabel('Margin, feet')
-    c.set_title('C. Lake Mead: the margin above the wall, colored by level', fontsize=10.5, loc='left')
+    c.set_title('C. Lake Mead since 2005: the height is the margin above 1,025 feet, the color is its level', fontsize=10.5, loc='left')
     out.append('Months at each level, January 2005 to October 2026, wall at 1,025 ft, remedy time 2 years: ' + ', '.join(f'level {k_}: {n_}' for k_, n_ in counts.items()))
-    f.tight_layout(pad=.4, w_pad=.8, h_pad=.9); f.savefig('fig/fig_21_8.png', dpi=300); plt.close(f)
+    i = len(v) - 1; fr, s = rate_and_noise(v, i); L = LEVELS[level(chance_too_late(v[i] - 1025, fr, s, tau)) - 1]
+    header(f, f'Lake Mead against its 1,025-foot limit: level {L[0]} of 5, {L[1]}, in November 2026.', 'Each point is one limit. Farther right: the limit is farther away. Higher: the lake is closing on it faster.')
+    f.savefig('fig/fig_21_8.png', dpi=300); plt.close(f)
     out.append('Where each level begins along the line of no approach (distance at which the chance falls to the limit):')
     for n_, name, col, top, todo in LEVELS[:-1]:
         lo, hi = 0.001, 10

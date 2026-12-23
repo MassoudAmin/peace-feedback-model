@@ -171,7 +171,7 @@ At the end of each month, the loss is the fall in elevation over the preceding 6
 December 23, 2026. This repository was cloned into an empty folder and a new environment was made with `pip install -r requirements.txt`: Python 3.13.18, numpy 2.5.5, and matplotlib 3.11.2, on Linux with two processor cores.
 
 - `checks.py` printed the same 109 numbers as the recorded output, in under a minute.
-- `figures.py` printed the same 122 numbers, and every point of the picture matched `fig/fig_21_8.png`, the file set in the manuscript. The lettering is in Liberation Serif when the machine has that typeface.
+- `figures.py` printed the same 122 numbers, and every point of the picture matched `fig/fig_21_8.png`, the file set in the manuscript (version 55: with the finding stated above the picture and a key of the five levels). The lettering is in Liberation Serif when the machine has that typeface.
 - `index.html` was opened in Chrome at the width of a phone. Each example gave the level and the chance printed above, the arithmetic of the page agreed with `margin.py` at nine test points, and the page reported no errors.
 
 ## Workshops and consulting

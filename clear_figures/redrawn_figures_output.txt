@@ -1,0 +1,4 @@
+18.1: n 62, Spearman -0.32, p 0.01; above 32 percent trust: 13 countries, highest peak 1
+19.2: best 0.878 best simple 0.856
+20.1 counts [3, 5, 1, 2]
+12.4: not drawn; it needs ../debt_interest_loop/out/cases.csv

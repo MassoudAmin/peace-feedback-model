@@ -1,0 +1,777 @@
+{
+"8.2": {
+"rows": [
+[
+"Event and region",
+"Generation lost (MW)",
+"Firm load shed (MW)"
+],
+[
+"February 2011, Southwest",
+"29,729 in ERCOT, over two days",
+"4,000 in ERCOT"
+],
+[
+"February 2021, Texas and the South Central states",
+"61,305",
+"23,418"
+],
+[
+"December 2022, part of the Eastern Interconnection",
+"90,500",
+"5,400"
+],
+[
+"January 2024, two storms",
+"Not reported",
+"None"
+],
+[
+"January 2025, most of the Eastern and Texas Interconnections",
+"71,022",
+"None"
+]
+]
+},
+"12.1": {
+"rows": [
+[
+"Period or case",
+"r − g, points",
+"Debt, % of GDP",
+"ρ* required",
+"ρ measured",
+"Shortfall",
+"95% band"
+],
+[
+"1948–1980, averages",
+"−3.7",
+"41",
+"−0.025",
+"+0.086",
+"−0.111",
+"−0.143 to −0.078"
+],
+[
+"1981–2000, averages",
+"+1.3",
+"39",
+"+0.025",
+"+0.086",
+"−0.061",
+"−0.094 to −0.028"
+],
+[
+"2001–2025, averages",
+"−1.4",
+"65",
+"+0.006",
+"−0.044",
+"+0.049",
+"−0.001 to +0.100"
+],
+[
+"Fiscal 2025, rate paid",
+"−1.6",
+"99",
+"+0.014",
+"−0.044",
+"+0.057",
+"+0.007 to +0.108"
+],
+[
+"Fiscal 2025, repriced at 5%, growth 4.5%",
+"+0.5",
+"99",
+"+0.035",
+"−0.044",
+"+0.078",
+"+0.028 to +0.129"
+],
+[
+"The same, with the 1948–2000 ρ",
+"+0.5",
+"99",
+"+0.035",
+"+0.086",
+"−0.051",
+"−0.084 to −0.018"
+]
+]
+},
+"18.1": {
+"rows": [
+[
+"Deaths this month",
+"P(≥25 next month), country",
+"Country-months",
+"P(≥25 next month), pair",
+"Pair-months"
+],
+[
+"0",
+"1.1%",
+"37,332",
+"2.1%",
+"30,315"
+],
+[
+"1–9",
+"12%",
+"3,362",
+"7.6%",
+"7,415"
+],
+[
+"10–49",
+"43%",
+"3,351",
+"32%",
+"5,380"
+],
+[
+"50–199",
+"80%",
+"2,631",
+"74%",
+"2,659"
+],
+[
+"200+",
+"91%",
+"1,611",
+"89%",
+"1,572"
+]
+]
+},
+"18.2": {
+"rows": [
+[
+"Model",
+"Train n / onsets",
+"Test n / onsets",
+"AUC train",
+"AUC test"
+],
+[
+"Conflict history from 1989",
+"4,914 / 103",
+"645 / 11",
+"0.72",
+"0.83"
+],
+[
+"Conflict history from 1946",
+"4,914 / 103",
+"645 / 11",
+"0.78",
+"0.83"
+],
+[
+"+ institutional level",
+"4,014 / 100",
+"533 / 11",
+"0.80",
+"0.84"
+],
+[
+"+ institutional 3-year change",
+"3,975 / 96",
+"533 / 11",
+"0.81",
+"0.84"
+],
+[
+"+ military share of gross domestic product (GDP)",
+"3,191 / 75",
+"450 / 11",
+"0.83",
+"0.85"
+]
+]
+},
+"18.5": {
+"rows": [
+[
+"Onset",
+"UCDP deaths, prior 6 months",
+"ACLED political-violence events",
+"ACLED reported fatalities",
+"ACLED demonstrations",
+"ACLED coverage from"
+],
+[
+"Cameroon, May 2014",
+"0",
+"29",
+"66",
+"3",
+"1997"
+],
+[
+"Eritrea, May 1998",
+"0",
+"1",
+"0",
+"0",
+"1997"
+],
+[
+"Libya, February 2011",
+"0",
+"1",
+"0",
+"1",
+"1997"
+],
+[
+"Rwanda, May 2001",
+"0",
+"1",
+"700",
+"0",
+"1997"
+],
+[
+"Somalia, October 2006",
+"0",
+"165",
+"573",
+"56",
+"1997"
+],
+[
+"Sudan, April 2023",
+"47",
+"455",
+"919",
+"835",
+"1997"
+]
+]
+},
+"19.1": {
+"rows": [
+[
+"Model",
+"Mean test AUC",
+"Onsets in the top tenth of risk, of 58"
+],
+[
+"Logistic regression on conflict history",
+"0.811",
+"26"
+],
+[
+"Adding recorded deaths below the 25-death threshold",
+"0.833",
+"31"
+],
+[
+"Adding rule of law and electoral democracy",
+"0.856",
+"33"
+],
+[
+"Tobit Kalman filter on the same inputs",
+"0.869",
+"32"
+],
+[
+"Ensemble of sixteen state estimators",
+"0.878",
+"33"
+]
+]
+},
+"19.2": {
+"rows": [
+[
+"Model",
+"Onset within 3 months",
+"Within 6 months",
+"Within 12 months",
+"Silent months, within 12"
+],
+[
+"Logistic regression: conflict history and institutions",
+"0.858",
+"0.851",
+"0.847",
+"0.846"
+],
+[
+"Adding UCDP monthly deaths",
+"0.905",
+"0.896",
+"0.887",
+"0.858"
+],
+[
+"Adding deaths in neighboring countries",
+"0.917",
+"0.911",
+"0.910",
+"0.885"
+],
+[
+"Tobit Kalman filter, state-based deaths",
+"0.897",
+"0.889",
+"0.884",
+"0.847"
+],
+[
+"Tobit Kalman filter, three death sensors",
+"0.913",
+"0.904",
+"0.898",
+"0.858"
+],
+[
+"Tobit Kalman filter, six sensors",
+"0.895",
+"0.886",
+"0.883",
+"0.857"
+],
+[
+"Logistic regression, every sensor",
+"0.920",
+"0.901",
+"0.892",
+"0.820"
+],
+[
+"Gradient boosting, every sensor",
+"0.922",
+"0.909",
+"0.890",
+"0.825"
+]
+]
+},
+"19.3": {
+"rows": [
+[
+"Precursor group",
+"Share of months covered",
+"Gain over conflict history (95 percent interval)",
+"Test periods with a gain",
+"Gain in silent months"
+],
+[
+"Deaths in neighboring countries",
+"1.00",
+"+0.057 (+0.024 to +0.091)",
+"4 of 4",
+"+0.089"
+],
+[
+"State-based deaths, recent months",
+"1.00",
+"+0.024 (+0.005 to +0.049)",
+"4 of 4",
+"−0.003"
+],
+[
+"ACLED violent events and fatalities",
+"0.32",
+"+0.024 (+0.006 to +0.046)",
+"3 of 4",
+"+0.013"
+],
+[
+"Institutional levels",
+"0.80",
+"+0.022 (−0.012 to +0.053)",
+"3 of 4",
+"+0.067"
+],
+[
+"Other deaths (non-state, one-sided)",
+"1.00",
+"+0.013 (+0.002 to +0.027)",
+"3 of 4",
+"+0.017"
+],
+[
+"Military burden",
+"0.70",
+"+0.012 (−0.001 to +0.029)",
+"3 of 4",
+"+0.034"
+],
+[
+"Country size (population, area)",
+"0.98",
+"+0.012 (−0.004 to +0.031)",
+"3 of 4",
+"+0.051"
+],
+[
+"Food price inflation",
+"0.06",
+"+0.009 (0.000 to +0.022)",
+"3 of 4",
+"+0.004"
+],
+[
+"Institutional change, three years",
+"0.79",
+"+0.007 (−0.016 to +0.030)",
+"2 of 4",
+"+0.031"
+],
+[
+"ACLED demonstrations",
+"0.32",
+"+0.003 (−0.014 to +0.017)",
+"2 of 4",
+"+0.026"
+],
+[
+"Displacement (IOM)",
+"0.01",
+"−0.016 (−0.048 to +0.004)",
+"1 of 4",
+"+0.006"
+],
+[
+"News tone (ICEWS)",
+"0.11",
+"−0.017 (−0.032 to −0.001)",
+"0 of 4",
+"−0.020"
+]
+]
+},
+"19.4": {
+"rows": [
+[
+"Tie to a state that began the dispute",
+"States that could have joined",
+"Joined",
+"Joined a war, percent (95% interval)",
+"Joined a dispute with force, percent"
+],
+[
+"Defense pact and land border",
+"171",
+"59",
+"34.5 (22.9 to 46.3)",
+"3.0"
+],
+[
+"Defense pact, no land border",
+"416",
+"33",
+"7.9 (2.9 to 12.3)",
+"0.8"
+],
+[
+"Land border, no defense pact",
+"451",
+"32",
+"7.1 (4.1 to 11.1)",
+"1.2"
+],
+[
+"Neither",
+"5,875",
+"85",
+"1.4 (0.7 to 2.4)",
+"0.1"
+]
+]
+},
+"19.5": {
+"rows": [
+[
+"Identifier",
+"AUC, all pairs",
+"AUC, distant pairs",
+"Log score, all pairs",
+"Log score, distant pairs"
+],
+[
+"Equations: ten ties",
+"0.951",
+"0.900",
+"7.89",
+"4.29"
+],
+[
+"Learned model alone",
+"0.951",
+"0.898",
+"7.84",
+"4.20"
+],
+[
+"Equations with a learned part",
+"0.955",
+"0.908",
+"7.81",
+"4.18"
+],
+[
+"The same, relearned each year with old years fading",
+"0.951",
+"0.898",
+"7.83",
+"4.18"
+],
+[
+"Equations with the state estimator",
+"0.952",
+"0.901",
+"7.70",
+"4.15"
+],
+[
+"Equations, estimator, wavelets, and a learned part",
+"0.954",
+"0.907",
+"7.80",
+"4.11"
+],
+[
+"Six principal components of the thirty inputs",
+"0.941",
+"0.871",
+"8.41",
+"4.72"
+]
+]
+},
+"19.6": {
+"rows": [
+[
+"Interval between readings",
+"House: days past 4 kW with no reading above it, percent",
+"House: episodes past 4 kW caught by a reading, percent",
+"Grid: days below 49.90 Hz with no reading below it, percent",
+"Grid: falls below 49.90 Hz caught by a reading, percent"
+],
+[
+"10 seconds",
+"–",
+"–",
+"7",
+"72"
+],
+[
+"1 minute",
+"–",
+"–",
+"39",
+"30"
+],
+[
+"5 minutes",
+"9",
+"57",
+"80",
+"8"
+],
+[
+"15 minutes",
+"25",
+"29",
+"93",
+"3"
+],
+[
+"30 minutes",
+"41",
+"16",
+"97",
+"1"
+],
+[
+"1 hour",
+"58",
+"8",
+"99",
+"1"
+]
+]
+},
+"20.4": {
+"rows": [
+[
+"Team rule (gain K, action delay, arms reaction)",
+"χ = 0.9",
+"χ = 0.5",
+"χ = 0.2"
+],
+[
+"Prompt (1.5, 1 round, 0.10)",
+"0.00",
+"0.20",
+"0.99"
+],
+[
+"Slow (1.5, 4 rounds, 0.10)",
+"0.00",
+"0.74",
+"0.99"
+],
+[
+"Timid (0.4, 1 round, 0.10)",
+"0.00",
+"0.79",
+"0.99"
+],
+[
+"Overreacting (6.0, 1 round, 0.10)",
+"0.00",
+"0.53",
+"0.99"
+],
+[
+"Arming (1.5, 1 round, 0.45)",
+"0.64",
+"0.97",
+"1.00"
+]
+]
+},
+"21.2": {
+"rows": [
+[
+"Series and horizon",
+"Forecasts",
+"Level reached, percent",
+"Error of the computed time",
+"Error of equation (21.19)",
+"Error of the average frequency",
+"Error of a count of past falls"
+],
+[
+"Lake Mead, 1 year",
+"1,506",
+"16",
+"0.116",
+"0.083",
+"0.131",
+"0.078"
+],
+[
+"Lake Mead, 2 years",
+"1,434",
+"27",
+"0.221",
+"0.153",
+"0.196",
+"0.145"
+],
+[
+"Lake Powell, 1 year",
+"2,370",
+"27",
+"0.223",
+"0.136",
+"0.196",
+"0.110"
+],
+[
+"Lake Powell, 2 years",
+"2,226",
+"39",
+"0.349",
+"0.239",
+"0.238",
+"0.187"
+],
+[
+"Fourteen regions, 1 year",
+"34,884",
+"21",
+"0.197",
+"0.118",
+"0.166",
+"0.099"
+],
+[
+"Fourteen regions, 2 years",
+"33,876",
+"27",
+"0.249",
+"0.146",
+"0.197",
+"0.119"
+]
+]
+},
+"26.1": {
+"rows": [
+[
+"Case"
+],
+[
+"Northeast, 1965"
+],
+[
+"New York, 1977"
+],
+[
+"Akron, 2003"
+],
+[
+"Galaxy IV, 1998"
+],
+[
+"Funding markets, 2008"
+],
+[
+"Cushing, 2020"
+],
+[
+"Texas, 2021"
+],
+[
+"Ukraine, 2015"
+],
+[
+"Maersk, 2017"
+],
+[
+"South Australia, 2016"
+],
+[
+"India, 2012"
+],
+[
+"Puerto Rico, 2017"
+],
+[
+"Bellevue, 2012"
+],
+[
+"Eskom, 2010s"
+],
+[
+"Brazil, 2001"
+],
+[
+"Kariba, 2024"
+],
+[
+"Colonial Pipeline, 2021"
+],
+[
+"Iberia, 2025"
+],
+[
+"Heathrow, 2025"
+],
+[
+"Sri Lanka, 2022"
+]
+]
+}
+}

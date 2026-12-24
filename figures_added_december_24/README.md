@@ -1,4 +1,4 @@
-# Six figures added on December 24, 2026
+# Seven figures added on December 24, 2026
 
 Companion to S. Massoud Amin, *The Coupled World* (manuscript, December 24, 2026). Each script draws one figure as it is printed in the book, 1,950 pixels wide. The pictures are in `fig/`.
 
@@ -10,6 +10,7 @@ Companion to S. Massoud Amin, *The Coupled World* (manuscript, December 24, 2026
 | 18.3 | Why the test scores are above the training scores: AUC by five-year block of the training years, and on the test years | `fig_18_3.py` | `../outputs/train_test_gap_check_output.txt` |
 | 21.6 | The outage record in the United States: counts of large outages, and hours without power with and without major event days | `fig_21_6.py` | The counts printed in Chapter 21; Table 11.1 of the Electric Power Annual of the U.S. Energy Information Administration |
 | 26.1 | A map of the theorems, propositions, and lemmas, the earlier work each family builds on, and the open problems each leaves | `fig_26_1.py` | The text of the book |
+| Concl.2 | The book on one page: earlier work it builds on, its six contributions, the author's other books, and five of the open problems | `fig_Concl_2.py` | The text of the book |
 
 ## How to run
 
@@ -18,7 +19,7 @@ pip install matplotlib
 python figures_added_december_24/run_all.py
 ```
 
-The scripts use Liberation Serif. If it is not installed they use DejaVu Serif, and the line breaks in Figure 26.1 may then differ from the printed figure. On the machine where they were made (Python 3.13.18, matplotlib 3.11.2, Liberation Serif), each script gives the picture in `fig/` pixel for pixel.
+The scripts use Liberation Serif. If it is not installed they use DejaVu Serif, and the line breaks in Figures 26.1 and Concl.2 may then differ from the printed figure. On the machine where they were made (Python 3.13.18, matplotlib 3.11.2, Liberation Serif), each script gives the picture in `fig/` pixel for pixel.
 
 ## What is not here
 

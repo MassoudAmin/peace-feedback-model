@@ -12,7 +12,7 @@ This repository goes with S. Massoud Amin, *The Coupled World: How Failures Trav
 | 20, 21, 25, Appendix D | The margin map: every limit of a system as one point, five levels, and a page that draws it | [`margin_map`](margin_map) | [the map](https://massoudamin.github.io/peace-feedback-model/margin_map/), or `python margin_map/run_all.py` |
 | 7, 8, 17, Appendix D | Romeo and Juliet, three worked examples: a letter with no acknowledgment, two people and a delay, a third person, and two houses | [`romeo_and_juliet_examples`](romeo_and_juliet_examples) | `python romeo_and_juliet_examples/run_all.py` |
 | 7, 8, 13, 15, 19, 22, 23, 25 | The checks behind the theorems and worked numbers | [`book_checks`](book_checks) | `python book_checks/code/loop_gain_interval.py` |
-| I, 5, 14, 18, 21, 26 | Six figures added on December 24, 2026: the routes through the book, the school battery, the monitor and the harm window, the scores by five-year block, the outage record, and the map of the results | [`figures_added_december_24`](figures_added_december_24) | `python figures_added_december_24/run_all.py` |
+| I, 5, 14, 18, 21, 26, Conclusion | Seven figures added on December 24, 2026: the routes through the book, the school battery, the monitor and the harm window, the scores by five-year block, the outage record, the map of the results, and the book on one page | [`figures_added_december_24`](figures_added_december_24) | `python figures_added_december_24/run_all.py` |
 
 To run the scripts: Python 3, then `pip install -r requirements.txt`. Run them from the top folder of this repository.
 
@@ -232,15 +232,17 @@ The folder `clear_figures` belongs to the manuscript of December 23, 2026 (versi
 
 ## Added December 24, 2026
 
-The manuscript of December 24, 2026 has 529 pages. The peace model is still in Chapters 17 to 20 and Appendix C, and the open problems are still in Chapter 26.
+The manuscript of December 24, 2026 has 532 pages. The peace model is still in Chapters 17 to 20 and Appendix C, and the open problems are still in Chapter 26.
 
 `book_checks/code/drift_between_retrainings.py` checks Proposition 13.1, which is new in that manuscript. The proposition extends Theorem 13.1 to a relation that drifts and a model that is fitted again at intervals. The script runs about 45,000 loops with random gains, drifts, and intervals against the largest error the assumptions allow, and prints the numbers of the chapter's example. No run passed either bound. Its recorded output is `book_checks/outputs/drift_between_retrainings_output.txt`.
 
-The folder `figures_added_december_24` draws six figures that are new in that manuscript: Figure I.5 (the routes through the book), Figure 5.3 (one battery on two time scales), Figure 14.2 (the monitor and the harm window), Figure 18.3 (the scores by five-year block, read from `outputs/train_test_gap_check_output.txt`), Figure 21.6 (the outage record), and Figure 26.1 (the map of the theorems). `python figures_added_december_24/run_all.py` draws all six. Three other new figures, 3.3, 4.3, and 5.1, are drawn from the data of other organizations and are not in this repository; their captions in the book give the sources.
+The folder `figures_added_december_24` draws seven figures that are new in that manuscript: Figure I.5 (the routes through the book), Figure 5.3 (one battery on two time scales), Figure 14.2 (the monitor and the harm window), Figure 18.3 (the scores by five-year block, read from `outputs/train_test_gap_check_output.txt`), Figure 21.6 (the outage record), Figure 26.1 (the map of the theorems), and Figure Concl.2 (the book on one page). `python figures_added_december_24/run_all.py` draws all seven. Three other new figures, 3.3, 4.3, and 5.1, are drawn from the data of other organizations and are not in this repository; their captions in the book give the sources.
 
 Figure numbers that changed. The margin map is Figure 21.9 and the chance of being too late is Figure 21.8. The share of the time that had passed before anyone saw the trouble was Figure 26.2 and is now Figure 26.3, because the map of the theorems is Figure 26.1. The picture files keep their names, `fig_21_8.png` and `fig_26_2.png`. The table that `book_checks/README.md` calls Table 25.3 is Table 26.3.
 
 Appendix A now gives the proofs in the order of the chapters, and the lemmas and results stated only there are numbered A.1 to A.11 in that order. Theorem A.11, which `what_a_record_cannot_show` uses, keeps its number.
+
+Part (b) of Proposition 13.1 now states its assumption on the first fitting: its data contain the state at which the loop starts. The script has started every run of part (b) that way, so its output is unchanged. The Introduction of the book now states its question in one sentence, and the Conclusion says how much of the question the book answered.
 
 ## License
 

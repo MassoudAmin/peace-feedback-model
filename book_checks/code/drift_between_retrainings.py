@@ -8,8 +8,8 @@ An error moves the state by at most gamma times the largest error so far.
 
 (a) The data of each fitting contain the ideal path until the next fitting. If gamma*kappa < 1:
         |e_k| <= (eps + delta*N) / (1 - gamma*kappa),   |x_k - xbar_k| <= gamma * (eps + delta*N) / (1 - gamma*kappa).
-(b) Each fitting after the first uses the states the loop itself visited since the fitting before, and the ideal path
-    moves by at most v from one instant to the next. If 2*gamma*kappa < 1, the same bounds apply with
+(b) The data of the first fitting contain the state at which the loop starts. Each later fitting uses the states the loop
+    itself visited since the fitting before, and the ideal path moves by at most v from one instant to the next. If 2*gamma*kappa < 1, the same bounds apply with
     eps + (delta + kappa*v)*N in place of eps + delta*N and 2*gamma*kappa in place of gamma*kappa.
 
 The check. One state. The error at every instant is the largest the assumptions allow,

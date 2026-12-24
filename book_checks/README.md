@@ -258,7 +258,7 @@ Years, clock times of the cited events, chapter and equation numbers, and the wo
 
 ## Added December 24, 2026
 
-`code/drift_between_retrainings.py` belongs to Proposition 13.1 of the manuscript of December 24, 2026 (Chapter 13; the proof is in Appendix A). It needs no data and runs in about five seconds. It is not counted in the totals given above, which describe this folder as it stood on December 18.
+`code/drift_between_retrainings.py` belongs to Proposition 13.1 of the manuscript of December 24, 2026 (Chapter 13; the proof is in Appendix A). It needs no data and runs in about five seconds. In part (b) the data of the first fitting are the state at which the loop starts, as the proposition assumes. It is not counted in the totals given above, which describe this folder as it stood on December 18.
 
 | Where in the book | What | Value | Script | Recorded output |
 |---|---|---|---|---|

@@ -1,17 +1,17 @@
 # Clear figures
 
-Code and data for the charts added to *The Coupled World* by S. Massoud Amin in the manuscript of December 23, 2026 (version 56), for eight earlier figures redrawn in the same way, and for the two lines set above twenty-three older charts.
+Code and data for the charts added to *The Coupled World* by S. Massoud Amin in the manuscript of December 23, 2026 (version 57), for eight earlier figures redrawn in the same way, and for the two lines set above twenty-three older charts.
 
 ## The rule
 
 A reader should get the point of a chart in a few seconds, before reading the text around it. So every chart here carries two lines above the picture:
 
-1. **The finding, in a sentence.** For example: "Deaths next door add the most to what conflict history already tells."
+1. **The finding, in a sentence.** For example: "Deaths in neighboring countries add the most to a forecast built on conflict history."
 2. **How to read it, in one line.** What a mark is, and which direction is better.
 
 Three habits follow from the same aim.
 
-- A common kind of chart comes first: a bar chart, a line chart, a table with shaded cells. A less common kind is used only where it shows the point better, and then the gray line gives the kind by its usual term.
+- A common kind of chart comes first: a bar chart, a line chart, a table with shaded cells. A less common kind is used only where it shows the point better, and then the gray line says which kind it is.
 - Numbers that a reader compares sit on one shared scale. The eye reads position and length on a common scale more accurately than it reads a column of digits.
 - Each chart shows what the number is compared with: zero, a coin toss, the limit, or the other group.
 - Marks differ in shape as well as in color, so the charts still read when printed in black and white.
@@ -20,21 +20,21 @@ The table stays in the book under its chart. The chart gives the point, and the 
 
 ## The kinds of chart, and who first drew each
 
-This is Table I.2 of the book, with the charts of this folder in the last column. A dash marks a form too old or too widely shared to credit to one person.
+This is Table I.2 of the book, with the charts of this folder in the last column. A dash means that no single originator is known.
 
 | Kind | What it shows | First drawn by | Used here for |
 |---|---|---|---|
-| Line chart | A line joins the values of one thing from left to right, most often through time. A line that climbs is a number that grows. | William Playfair, 1786 | Table 19.6 |
-| Bar chart | One bar for each thing. A longer bar is a larger number, so the eye compares lengths. | William Playfair, 1786 | Tables 8.2, 18.1, 18.2, 18.5, 19.1, 19.2, 19.4, 19.5, 21.2; Figures 18.2, 26.2, Concl.1 |
+| Line chart | A line follows one quantity from left to right, most often through time. Where the line climbs, the quantity is growing. | William Playfair, 1786 | Table 19.6 |
+| Bar chart | One bar for each item. A longer bar is a larger number. | William Playfair, 1786 | Tables 8.2, 18.1, 18.2, 18.5, 19.1, 19.2, 19.4, 19.5, 21.2; Figures 18.2, 26.2, Concl.1 |
 | Bars on two sides of zero | A line in the middle marks zero. Bars on one side are gains, and bars on the other side are losses. | A form of the bar chart | Tables 12.1, 19.3 |
 | Scatter plot | Each dot is one case, placed by two numbers: one read across and one read up. If the dots rise toward the right, the two numbers go together. | John Herschel, 1833 | Figures 12.4, 18.1 |
-| Dot chart | A dot on a line in place of a bar, with one row for each thing. It serves where the scale does not start at zero and a bar would mislead. | William Cleveland, 1984 | Table 26.1; Figure 19.2 |
+| Dot chart | One row for each item, with a dot where a bar would end. It is used when the scale does not start at zero, where the length of a bar would mislead. | William Cleveland, 1984 | Table 26.1; Figure 19.2 |
 | Heat map | A table with a shade in each cell. A darker cell is a larger number, so the pattern shows before any number is read. | Toussaint Loua, 1873 | Table 20.4 |
 | Count picture | One small square for each case. The eye counts squares in place of reading a percent. | Otto Neurath and colleagues, Vienna, 1925 to 1934 | Figure 23.1 |
-| Small multiples | One small chart drawn several times side by side, with one thing changed from each to the next. | The term is Edward Tufte's, 1983 | Figure 25.2 |
+| Small multiples | The same small chart drawn several times side by side, with one thing changed each time. | The term is Edward Tufte's, 1983 | Figure 25.2 |
 | Timeline | Events set along a line of time in the order they happened. A bar on the line shows how long something lasted. | Joseph Priestley, 1765 | Figures 17.5, 25.1 |
-| Ten-times scale (logarithmic scale) | Each step along the axis is ten times the step before, so a second and a year fit on one line. Equal distances are equal multiples. | — | Table 26.1; Figures 10.1, 18.1 |
-| Range line or band | A thin line through a mark shows how far the number could move by chance. A range that crosses zero means the gain could be chance. | — | Tables 12.1, 19.3, 19.4; Figure 19.2 |
+| Logarithmic scale | Equal steps along the axis multiply the number by the same amount, most often by ten: 1, 10, 100, 1,000. A second and a year can then fit on one line. | — | Table 26.1; Figures 10.1, 18.1 |
+| Range line or band | A thin line through a bar shows a range in place of one number: where the true value probably lies. When the range of a gain includes zero, the gain could be chance. | — | Tables 12.1, 19.3, 19.4; Figure 19.2 |
 | Scorecard | Each item is placed under the strongest evidence found for it, and a bottom row counts the items in each column. | — | Figure 20.1 |
 
 Sources for the credits:
@@ -44,7 +44,7 @@ Sources for the credits:
 - L. Wilkinson and M. Friendly, "The History of the Cluster Heat Map," *The American Statistician* 63 (2): 179-184, 2009. https://doi.org/10.1198/tas.2009.0033
 - W. S. Cleveland, "Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging," *The American Statistician* 38 (4): 270-280, 1984. https://doi.org/10.1080/00031305.1984.10483224
 - O. Neurath, *International Picture Language: The First Rules of Isotype*, Kegan Paul, London, 1936: one symbol stands for a fixed count.
-- G. Gigerenzer and U. Hoffrage, "How to Improve Bayesian Reasoning without Instruction: Frequency Formats," *Psychological Review* 102 (4): 684-704, 1995: people work out a chance far more often from counts of cases than from probabilities.
+- G. Gigerenzer and U. Hoffrage, "How to Improve Bayesian Reasoning without Instruction: Frequency Formats," *Psychological Review* 102 (4): 684-704, 1995: people work out a chance correctly far more often when they are given counts of cases than when they are given probabilities.
 - E. R. Tufte, *The Visual Display of Quantitative Information*, Graphics Press, 1983: small multiples.
 
 ## Start here

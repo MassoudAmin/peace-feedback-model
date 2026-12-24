@@ -1,4 +1,4 @@
-"""The older charts of The Coupled World (manuscript of December 23, 2026, version 56), brought to the rule of clear.py.
+"""The older charts of The Coupled World (manuscript of December 23, 2026, version 57), brought to the rule of clear.py.
 
     python older_charts.py
 
@@ -50,7 +50,7 @@ HEADS = {
  '2.6': (6.15, 'The rule used to compute can show a failure that the model does not predict.', 'Rotor angle after a fault. Solid: the reference. Circles: Runge-Kutta. Dashed: forward Euler, which leaves the plot. Dotted: backward Euler.'),
  '8.2': (6.15, 'Close to a loop gain of 1, a first loss is multiplied many times and takes far longer to settle.', 'A: the final loss for each unit of first loss, 1.67 at a gain of 0.4 and 10 at 0.9. B: the loss over time at three gains.'),
  '8.3': (6.5, 'Seen late, the same two people settle more slowly, or swing between love and hate without end.', 'Small multiples: one chart drawn four times. Solid: Romeo. Dashed: Juliet. Left panels: each sees the other soon. Right panels: each sees the other late.'),
- '8.4': (6.5, 'With a third person the pair keeps swinging, and two starts 0.001 apart separate.', 'A: Romeo\u2019s feeling over time. Gray: the pair alone. Solid and dashed: with Julio, from two starts 0.001 apart. B: the smaller the error in the first reading, the longer the two runs stay together.'),
+ '8.4': (6.5, 'With a third person the pair keeps swinging, and two runs that start 0.001 apart end on different paths.', 'A: Romeo\u2019s feeling over time. Gray: the pair alone. Solid and dashed: with Julio, from two starts 0.001 apart. B: the smaller the error in the first reading, the longer the two runs stay together.'),
  '9.2': (5.6, 'Half of the kidney\u2019s capacity can be gone while the blood test stays in the normal range.', 'Curve: serum creatinine against the filtration rate. Shaded: the normal range of the test. A schematic.'),
  '9.3': (5.8, 'A rule that waits for the reading to cross the limit acts too late. A rule that forecasts acts in time.', 'Black: blood glucose. Maroon: the sensor reading, ten minutes behind. Arrows: the fifteen minutes a response takes.'),
  '11.2': (6.15, 'Lake Mead has fallen through two of its three shortage levels.', 'End-of-month elevation. Dashed: the three shortage levels. Maroon lines: the limit for power and the lowest outlet.'),
@@ -96,7 +96,7 @@ def fig_18_2():
     f, a = plt.subplots(figsize=(6.5, 2.75)); a.bar(range(4), v, width=.6, color=['#8f8f8f'] * 4); a.set_xticks(range(4)); a.set_xticklabels(lab, fontsize=9.5); a.set_ylim(0, 8.6); a.set_yticks([0, 2, 4, 6, 8]); a.set_yticklabels(['0', '2%', '4%', '6%', '8%'])
     for i in range(4): a.text(i, v[i] + .25, f'{v[i]:.1f}%', ha='center', fontsize=11, fontweight='bold', color=MA if i == 0 else 'k'); a.text(i, v[i] + 1.05, f'{n[i]} country-years', ha='center', fontsize=8.8, color='#555555')
     a.set_ylabel('Followed by onset or\nescalation within a year', fontsize=9.5); f.subplots_adjust(left=.13, right=.985, top=.97, bottom=.2)
-    header(f, fit('With high rule of law and high trust, no conflict began or grew in 80 country-years.', 11, True, 6.5), fit('Height of a bar: the share of country-years, 2020 to 2024, followed by onset or escalation. One sample; it sets no threshold.', 9.2, False, 6.5)); f.savefig(os.path.join(HERE, 'fig', 'fig_18_2.png')); plt.close(f)
+    header(f, fit('With high rule of law and high trust, no conflict began or grew in 80 country-years.', 11, True, 6.5), fit('Height of a bar: the share of country-years, 2020 to 2024, followed by onset or escalation. The zero is from one sample of 80, and another sample could differ.', 9.2, False, 6.5)); f.savefig(os.path.join(HERE, 'fig', 'fig_18_2.png')); plt.close(f)
     return dict(zip([s.replace('\n', ', ') for s in lab], zip(v, n)))
 
 if __name__ == '__main__':

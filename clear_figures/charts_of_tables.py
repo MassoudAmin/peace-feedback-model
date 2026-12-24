@@ -1,4 +1,4 @@
-"""Charts for The Coupled World (manuscript of December 23, 2026, version 56): one chart above each table of numbers, and four new figures.
+"""Charts for The Coupled World (manuscript of December 23, 2026, version 57): one chart above each table of numbers, and four new figures.
 Data: tables.json, the numbers of fourteen tables as they stand in the manuscript. Run: python charts_of_tables.py   (writes fig/)"""
 import json, re, os, math
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -10,24 +10,24 @@ OUT = os.path.join(HERE, 'fig'); os.makedirs(OUT, exist_ok=True)
 
 SCORE = 'Ranking score: 0.5 is a coin toss, 1 is perfect'
 HEAD = {  # the finding, and how to read the chart
- 'tab_18_1.png': ('Violence continues: the more deaths this month, the surer the next.', 'Height of a bar: how often a month like this was followed by a month with 25 deaths or more.'),
- 'tab_18_2.png': ('Adding institutions to conflict history barely moves the forecast.', 'Each row adds one input. Length of a bar: how well the model ranked the countries where war then began,\non years it had not seen.'),
- 'tab_18_5.png': ('Five wars began with no battle deaths on record. A second record saw deaths before three.', 'Deaths recorded in the six months before each war began.'),
- 'tab_19_1.png': ('Better information finds more of the wars in advance: from 26 of 58 to 33.', 'Each row adds information to the row above it. Dark bar: wars that began where the model saw the most risk.'),
- 'tab_19_2.png': ('Models with every sensor see a war coming best,\nand do worst when it starts from silence.', 'Each row is one model, with two bars. A longer bar is a better forecast.'),
- 'tab_19_3.png': ('Deaths next door add the most to what conflict history already tells.', 'Length of a bar: how much the forecast improves when that kind of information is added.'),
- 'tab_19_4.png': ('With a defense pact and a shared border, one state in three joined the war.', 'Height of a bar: the share of states with that tie to a warring state that joined. Thin line: the range chance alone could give.'),
+ 'tab_18_1.png': ('The more deaths in a month, the more likely the next month is violent too.', 'Height of a bar: how often a month like this was followed by a month with 25 deaths or more.'),
+ 'tab_18_2.png': ('Adding institutions to conflict history barely moves the forecast.', 'Each row adds one input to the row above. A longer bar is a better forecast, scored on years the model had not seen.'),
+ 'tab_18_5.png': ('Five wars began with no battle deaths on record.\nA second record shows deaths before three of them.', 'Deaths recorded in the six months before each war began.'),
+ 'tab_19_1.png': ('With better information the model finds more of the wars in advance: 33 of 58, up from 26.', 'Each row adds information to the row above it. Dark bar: wars that began where the model saw the most risk.'),
+ 'tab_19_2.png': ('The models with every sensor do best when fighting has already begun,\nand worst when a war starts from silence.', 'Each row is one model, with two bars. A longer bar is a better forecast.'),
+ 'tab_19_3.png': ('Deaths in neighboring countries add the most to a forecast built on conflict history.', 'Length of a bar: how much the forecast improves when that kind of information is added.'),
+ 'tab_19_4.png': ('With a defense pact and a shared border, one state in three joined the war.', 'Height of a bar: the share of states with that tie to a warring state that joined.\nThin line: the range in which the true share probably lies.'),
  'tab_19_5.png': ('Equations forecast as well as a learned model, and the two together do slightly better.', 'Length of a bar: how well each way of building the model ranked the pairs of states that then used force.'),
- 'tab_19_6.png': ('Read less often, a record catches less of what happened.', 'Each point: the share of brief events that at least one reading caught.'),
+ 'tab_19_6.png': ('The less often a record is read, the less of what happened it catches.', 'Each point: the share of brief events that at least one reading caught.'),
  'tab_20_4.png': ('With low transparency, every team rule ends in war.', 'A heat map: each cell is the share of 1,000 plays of the laboratory game that ended in war. Darker is worse.'),
- 'tab_21_2.png': ('A count of past falls beats the formula, and both beat the computed time.', 'Six tests of the chance that a reservoir reaches a lower level. Four methods, one bar each.'),
- 'tab_12_1.png': ('Before 2001 a rise in U.S. debt faded. Since then the estimate is on the growing side.', 'A bar to the left of zero: the budget corrected enough. A bar to the right: it fell short.'),
- 'tab_8_2.png': ('Five cold-weather events since 2011: in three of them customers were cut off.', 'Megawatts. The reports count lost generation in different ways, so compare sizes only.'),
- 'tab_26_1.png': ('Twenty cases: the correction usually ran on a slower clock than the trouble, or never came.', 'A dot chart on a ten-times scale of time: each step to the right is ten times longer.\nMaroon: how fast the trouble moved. Black outline: how fast the correction came.\nA dot is a stated time. A bar means the record gives only the unit, such as hours.'),
- 'fig_10_1.png': ('The same loop runs in a cell and in a nation. The clocks differ by a factor of millions.', 'Outline: how late the reading is. Maroon: how late the action is.\nThe axis is a ten-times scale: each step to the right is ten times longer.'),
+ 'tab_21_2.png': ('A count of past falls beats the formula, and both beat the computed time.', 'Six tests of forecasting the chance that a reservoir falls to a lower level. One bar for each of four methods.'),
+ 'tab_12_1.png': ('Before 2001 a rise in U.S. debt faded. On the record since 2001, it grows.', 'A bar to the left of zero: the budget corrected enough. A bar to the right: it fell short.\nThin line: the range in which the true value probably lies.'),
+ 'tab_8_2.png': ('Five cold-weather events since 2011: in three of them customers were cut off.', 'Megawatts. Each report counts lost generation in its own way, so the bars compare rough size only.'),
+ 'tab_26_1.png': ('In most of twenty cases the correction moved more slowly than the trouble, or never came.', 'A dot chart. The time axis is logarithmic: it is stretched so that a second and ten years fit on one line.\nMaroon: how fast the trouble moved. Black outline: how fast the correction came.\nA dot is a stated time. A bar means the record gives only the unit, such as hours.'),
+ 'fig_10_1.png': ('The same loop runs in a cell and in a whole population.\nIts delays run from under a second to a year.', 'Outline: how late the reading is. Maroon: how late the action is.\nThe time axis is logarithmic: it is stretched so that a tenth of a second and a year fit on one line.'),
  'fig_23_1.png': ('A good signal for a rare event is still wrong most of the times it sounds.', 'A count picture, in round numbers. The event comes on 10 nights in 10,000.\nThe signal sounds on 9 of those 10, and on 200 quiet nights.'),
- 'fig_25_1.png': ('Rules move fast after a failure and drift in the quiet years.', None),
- 'fig_concl_1.png': ('Three conditions, one test: the dark bar must end before the gray bar.', None)}
+ 'fig_25_1.png': ('Rules change within months after a failure. In the quiet years that follow, the effort fades.', None),
+ 'fig_concl_1.png': ('Each condition compares two times. It is met when the dark bar is the shorter.', None)}
 
 def num(s):
     """First number in a cell: '+0.057 (...)' -> 0.057, '1.1%' -> 1.1, '37,332' -> 37332."""
@@ -109,7 +109,7 @@ def tab_19_3():
         a.text(max(hi, g) + .003, y, ('+' if g > 0 else '\u2212') + f'{abs(g):.3f}', va='center', fontsize=9, color='k')
     names(a, [r[0] for r in R]); a.set_xlim(-.055, .112); a.set_xticks([-.05, 0, .05, .10]); a.set_xticklabels(['\u22120.05\nworse', '0\nno gain', '+0.05', '+0.10\nbetter'], fontsize=9)
     from matplotlib.patches import Patch; from matplotlib.lines import Line2D
-    f.legend(handles=[Patch(color=MA, label='a clear gain'), Patch(color='#d9b3bb', label='a gain that could be chance'), Line2D([], [], color='k', lw=.9, label='the range chance alone could give')], loc='upper left', ncol=3, fontsize=9.2, handletextpad=.4, columnspacing=1.2, bbox_to_anchor=(.12, 1.0)); save(f, 'tab_19_3.png')
+    f.legend(handles=[Patch(color=MA, label='a clear gain'), Patch(color='#d9b3bb', label='a gain that could be chance'), Line2D([], [], color='k', lw=.9, label='the range in which the true gain probably lies')], loc='upper left', ncol=3, fontsize=9.2, handletextpad=.4, columnspacing=1.2, bbox_to_anchor=(.12, 1.0)); save(f, 'tab_19_3.png')
 
 def tab_19_4():
     R = rows('19.4'); f, a = plt.subplots(figsize=(6.5, 2.6)); v = [num(r[3]) for r in R]; iv = [interval(r[3]) for r in R]

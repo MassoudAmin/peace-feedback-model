@@ -109,7 +109,7 @@ def fig_12_4():
     a.text(-.365, 84, 'The correction was enough', fontsize=10, fontweight='bold', va='top'); a.text(.365, 84, 'The correction fell short', fontsize=10, fontweight='bold', va='top', ha='right', color=MA)
     a.text(-.365, -57, 'maroon dots: the United States', fontsize=9, color=MA, va='bottom')
     a.set_xlim(-.38, .38); a.set_ylim(-62, 88); a.set_xlabel('Shortfall of the correction over the previous 20 years'); a.set_ylabel('Change in debt over the next 10 years,\npoints of GDP'); f.subplots_adjust(left=.12, right=.985, top=.975, bottom=.14)
-    header(f, 'Over twenty years, a shortfall did not tell which debts would rise.', f'A scatter plot: each circle is one country and starting year, {len(e)} in all.\nThe two heavy lines are the averages on each side, and they are close.'); save(f, 'fig_12_4.png')
+    header(f, 'A shortfall over twenty years did not predict which debts would rise.', f'A scatter plot: each circle is one country and starting year, {len(e)} in all.\nThe two heavy lines are the averages on each side, and they are close.'); save(f, 'fig_12_4.png')
     print(f'12.4: cases {len(e)}, average change with a shortfall {up:.1f}, without {dn:.1f}, share with a shortfall {100*(e.shortfall>0).mean():.0f}%')
 
 if __name__ == '__main__':

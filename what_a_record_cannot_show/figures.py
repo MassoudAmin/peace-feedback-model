@@ -1,4 +1,4 @@
-"""Figures 19.3, 19.4, 19.5, 20.1, 21.7, 22.4, 22.5, and 26.2, written to run/fig/. The figures as printed in the book are in fig/. Run pipe_reserve.py and arms/five_years.py first; they write the two files read here."""
+"""Figures 19.3, 19.4, 19.5, 20.1, 21.8, 22.4, 22.5, and 26.2, written to run/fig/. The figures as printed in the book are in fig/. Run pipe_reserve.py and arms/five_years.py first; they write the two files read here."""
 import os; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 os.makedirs('run/fig',exist_ok=True)
@@ -20,7 +20,7 @@ H=-np.log(.98); t=np.linspace(0,1,201); c=lambda w: 100*(1-np.exp(-H*np.where(t<
 f,a=plt.subplots(figsize=(6.5,2.45)); a.plot(12*t,c(.9),color=MA,lw=1.8); a.plot(12*t,c(.1),color='k',lw=1.8); a.plot([6,6],[c(.9)[100],c(.1)[100]],'o',color='k',ms=0); a.plot(6,c(.9)[100],'o',color=MA,ms=5); a.plot(6,c(.1)[100],'o',color='k',ms=5)
 a.text(6.2,1.63,'1.80 percent by the end of June',color=MA,fontsize=10.5); a.text(6.35,.12,'0.20 percent by the end of June',fontsize=10.5); a.text(.45,1.42,'risk early\nin the year',color=MA,fontsize=10.5); a.text(8.3,1.02,'risk late in the year',fontsize=10.5,ha='right'); a.text(11.9,2.04,'2 percent',ha='right',fontsize=10.5)
 a.set_xlim(0,12); a.set_ylim(0,2.2); a.set_xticks([0,3,6,9,12]); a.set_xticklabels(['January 1','April 1','July 1','October 1','December 31']); a.set_ylabel('Chance of onset so far, %'); f.tight_layout(pad=.4); f.savefig('run/fig/fig_19_5.png',dpi=300); plt.close(f)
-# 21.7
+# 21.8 (the file keeps the name fig_21_7.png)
 f,(a,b)=plt.subplots(1,2,figsize=(6.5,2.75)); r=np.linspace(.01,2,400)
 for P,col,ls in ((1,LG,'-'),(4.4,MA,'-'),(25,'k','-')): a.plot(r,100*late(r,P),color=col,lw=1.8,ls=ls,label=f'Pe = {P}')
 a.legend(frameon=False,loc='upper left',handlelength=1.3,fontsize=10,borderpad=0,labelspacing=.3)

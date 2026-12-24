@@ -69,9 +69,9 @@ That draws every chart into `fig/` and compares what the scripts print with the 
 | Figures 17.5, 20.1, and 26.2 | `redrawn_figures.py` | In the script, as in the folders that first drew them |
 | Figure 12.4 | `redrawn_figures.py` | `../debt_interest_loop/out/cases.csv`, which `eighteen_countries.py` in that folder writes after its one download |
 | Figures 18.2 and 25.2 | `older_charts.py` | In the script: the four shares of Table 18.4, and equation (25.4) of the book |
-| The two lines above Figures 2.3 to 2.6, 8.2 to 8.4, 9.2, 9.3, 11.2, 12.2, 12.3, 16.2, 16.4, 17.4, 19.3 to 19.5, 21.5, 21.7, 22.4, 22.5, and 23.2 | `older_charts.py` | `HEADS` in the script holds the lines. The pictures are in the book. |
+| The two lines above Figures 2.3 to 2.6, 8.2 to 8.4, 9.2, 9.3, 11.2, 12.2, 12.3, 16.2, 16.4, 17.4, 19.3 to 19.5, 21.5, 21.8, 22.4, 22.5, and 23.2 | `older_charts.py` | `HEADS` in the script holds the lines. The pictures are in the book. |
 
-`clear.py` holds the one function that writes the two lines above a chart. In `older_charts.py`, `band()` sets the same two lines above a picture that is already drawn: put a copy of the picture in a folder `book_pictures/`, with the file name `fig_<chapter>_<number>.png`, and run the script. The margin map, Figure 21.8, is drawn in `../margin_map`.
+`clear.py` holds the one function that writes the two lines above a chart. In `older_charts.py`, `band()` sets the same two lines above a picture that is already drawn: put a copy of the picture in a folder `book_pictures/`, with the file name `fig_<chapter>_<number>.png`, and run the script. The margin map, Figure 21.9, is drawn in `../margin_map`.
 
 Figure 12.4 is drawn only when `cases.csv` is present, and its picture is not kept in `fig/`, because the underlying record has its own license (`../debt_interest_loop/CREDITS.md`).
 

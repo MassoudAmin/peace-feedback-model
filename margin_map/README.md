@@ -19,7 +19,9 @@ A region with hundreds of walls cannot be drawn. Seen from where the system is n
 
 So each wall is one point on one sheet. That sheet is the margin map.
 
-![Figure 21.8](fig/fig_21_8.png)
+![Figure 21.9](fig/fig_21_8.png)
+
+The picture file keeps the name `fig_21_8.png`. The figure became Figure 21.9 on December 24, 2026, when a figure on the outage record was added earlier in the chapter.
 
 ## How to read it
 
@@ -88,7 +90,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-That runs the checks, draws Figure 21.8 into `fig/`, and compares every printed number with the output recorded for the book. It takes about a minute. `margin.py` and `checks.py` need no packages. `figures.py` needs numpy and matplotlib.
+That runs the checks, draws Figure 21.9 into `fig/`, and compares every printed number with the output recorded for the book. It takes about a minute. `margin.py` and `checks.py` need no packages. `figures.py` needs numpy and matplotlib.
 
 ## Which file does what
 
@@ -97,7 +99,7 @@ That runs the checks, draws Figure 21.8 into `fig/`, and compares every printed 
 | `index.html` | The map as a page: enter walls, see the level of each and of the system |
 | `margin.py` | The equations: `coordinates`, `chance_too_late`, `level`, `time_left`, `start_by`, `walls`. Read this first |
 | `checks.py`, `checks_output.txt` | Five checks of the equations against the book and against simulation |
-| `figures.py`, `figures_output.txt`, `fig/fig_21_8.png` | Figure 21.8 and the Lake Mead numbers quoted in the chapter |
+| `figures.py`, `figures_output.txt`, `fig/fig_21_8.png` | Figure 21.9 and the Lake Mead numbers quoted in the chapter |
 | `mead.csv` | Lake Mead, elevation at Hoover Dam at the end of each month, January 2000 to November 2026 |
 | `run_all.py` | Runs the checks and the figure and compares with the recorded output |
 

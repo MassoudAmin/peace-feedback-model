@@ -1,4 +1,4 @@
-"""Figure 21.8 of The Coupled World: the margin map. Run: python figures.py"""
+"""Figure 21.9 of The Coupled World: the margin map (the file keeps the name fig_21_8.png). Run: python figures.py"""
 import csv, math, os
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

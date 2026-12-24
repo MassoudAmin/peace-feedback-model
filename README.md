@@ -44,7 +44,7 @@ what_a_record_cannot_show/   added December 22, 2026: scripts and recorded outpu
 romeo_and_juliet_examples/   added December 23, 2026: scripts, figures, and recorded output for the worked
                examples of Chapters 7, 8, and 17 and project D.16 (see romeo_and_juliet_examples/README.md)
 margin_map/   added December 23, 2026: the margin map of Chapter 21 as a page, its equations, checks,
-               and Figure 21.8 (see margin_map/README.md)
+               and Figure 21.9 (see margin_map/README.md)
 clear_figures/   added December 23, 2026: the charts set above fourteen tables, Figures 10.1, 23.1, 25.1,
                and Concl.1, eight earlier figures redrawn, and the kinds of chart (see clear_figures/README.md)
 ```
@@ -225,7 +225,7 @@ The folder `romeo_and_juliet_examples` belongs to the worked examples of Chapter
 
 The Chapter 17 example reads its coefficients from `code/peace_simulation.py`.
 
-The folder `margin_map` belongs to the section "A map of the margins" in Chapter 21, to Chapters 20 and 25, and to project D.17. Every limit of a system is drawn as one point: across is how far the limit is, and up is how far the system will move toward it before a remedy takes effect. Five levels give the chance of being too late, and each has a response. `margin_map/index.html` draws the map for any list of limits in a web browser (online at https://massoudamin.github.io/peace-feedback-model/margin_map/). `python margin_map/run_all.py` runs the checks against the book and against simulation and draws Figure 21.8 from the Lake Mead record. It has its own `README.md`, `LICENSE`, and `requirements.txt`.
+The folder `margin_map` belongs to the section "A map of the margins" in Chapter 21, to Chapters 20 and 25, and to project D.17. Every limit of a system is drawn as one point: across is how far the limit is, and up is how far the system will move toward it before a remedy takes effect. Five levels give the chance of being too late, and each has a response. `margin_map/index.html` draws the map for any list of limits in a web browser (online at https://massoudamin.github.io/peace-feedback-model/margin_map/). `python margin_map/run_all.py` runs the checks against the book and against simulation and draws Figure 21.9 from the Lake Mead record. It has its own `README.md`, `LICENSE`, and `requirements.txt`.
 
 The folder `clear_figures` belongs to the manuscript of December 23, 2026 (version 57). Every chart in it carries two lines above the picture: the finding in a sentence, and how to read the chart. It draws a chart above each of fourteen tables of numbers from the numbers of the table, four new figures (10.1, 23.1, 25.1, and Concl.1), and eight earlier figures again (12.4, 17.5, 18.1, 18.2, 19.2, 20.1, 25.2, and 26.2). The charts above the tables are of common kinds, bar charts and line charts first, and the folder’s `README.md` lists each kind, what it shows, and who first drew it. `older_charts.py` holds the two lines set above twenty-three older charts of the book. In that version the figures of Chapters 23 and 25 moved up by one number, because a figure was added in front of them. `python clear_figures/run_all.py` draws them all and compares the printed numbers with the recorded output. It has its own `README.md`, `LICENSE`, and `requirements.txt`.
 

@@ -49,7 +49,7 @@ Each script has its recorded output beside it, in `<name>_output.txt`.
 | Aquidneck Island, equations (22.13) and (22.14) | `rhode/pipe_test.py` | `rhode/` |
 | The 160-kilometer pipe and 300 random pipes, Proposition 22.1 | `pipe_reserve.py` | none |
 | Attempts to break Propositions 19.2 and 21.2 and Theorems 19.1 and 21.1, and the case in which the bound of Theorem 21.1 is exact | `stress.py`, `checks.py` | none |
-| Figures 19.3 to 19.5, 20.1, 21.7, 22.4, 22.5, and 26.2 | `figures.py` | outputs of the scripts above |
+| Figures 19.3 to 19.5, 20.1, 21.8, 22.4, 22.5, and 26.2 | `figures.py` | outputs of the scripts above |
 
 `rhode/digitize.py` is the record of how the Aquidneck Island curves were read. It needs four enlarged pictures of Figure 7 of the federal report, which are not included because the chart came from the pipeline company. The curves it produced are in `rhode/rhode_curves.csv`, and nothing else depends on it.
 

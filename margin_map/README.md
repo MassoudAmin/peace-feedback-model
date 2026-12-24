@@ -48,7 +48,9 @@ The colors run in the order of the Homeland Security Advisory System, the five-c
 | 2 Watch | Blue | 1 in 100 to 1 in 10 | Check the reading, and check that the remedy is ready. |
 | 3 Act | Yellow | 1 in 10 to 1 in 2 | Start the correction now. |
 | 4 Late | Orange | 1 in 2 to 9 in 10 | Start it, and prepare a faster remedy. |
-| 5 Too late | Red | Above 9 in 10 | This remedy will not take effect in time. Use a faster one, or limit the damage. |
+| 5 Too late | Red | Above 9 in 10 | This remedy is very unlikely to take effect in time. Use a faster one, or limit the damage. |
+
+The chance comes from a model in which the margin falls at a steady average rate and its random changes keep the same size. When a margin can fall in a sudden jump, or when the rate or the size of the random changes shifts with time, the chance can be different, and the chart is a first estimate.
 
 A system is at least at the level of its worst wall. The limits between levels are round numbers. Change them in `margin.py` (the list `LEVELS`) if your tolerance differs.
 

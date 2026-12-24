@@ -15,7 +15,7 @@ LEVELS = [  # number, name, color, chance of being too late (upper limit), what 
     (2, 'Watch',    '#1565c0', 0.10, 'Check the reading and check that the remedy is ready.'),
     (3, 'Act',      '#f9a825', 0.50, 'Start the correction now.'),
     (4, 'Late',     '#ef6c00', 0.90, 'Start it, and prepare a faster remedy.'),
-    (5, 'Too late', '#c62828', 1.00, 'This remedy will not arrive in time. Use a faster one or limit the damage.'),
+    (5, 'Too late', '#c62828', 1.00, 'This remedy is very unlikely to take effect in time. Use a faster one or limit the damage.'),
 ]
 
 def _Phi(z):

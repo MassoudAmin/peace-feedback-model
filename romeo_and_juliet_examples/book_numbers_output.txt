@@ -4,14 +4,14 @@ Chapter 7. The letter that did not reach Mantua (equation 15.2: margin = time to
   with an answer required and messengers on foot at 8 hours each way: no answer by hour 16, margin 42 - 16 - 16 = +10 hours
 
 Chapter 8. Two people and a delay
-  Case A, both echo. Equal rates 1 and gains 0.6 (product 0.36, below 1): growth rate at delay 0, 3, 10: -0.400, -0.126, -0.053
+  Case 1, both answer warmth with warmth. Equal rates 1 and gains 0.6 (product 0.36, below 1): growth rate at delay 0, 3, 10: -0.400, -0.126, -0.053
     unequal rates 1 and 2, gains 0.9 and 2.0 (product 1.8, below 2): growth rate at delay 0, 1, 4: -0.068, -0.030, -0.013
     unequal rates 1 and 2, gains 1.1 and 2.0 (product 2.2, above 2): growth rate at delay 0, 1, 4: +0.065, +0.027, +0.008
     above the threshold with the ends of the scale, gains 1.5 and 1.5 (product 2.25): R and J at time 60
       start R = +0.2: +1.000, +1.000;  start R = -0.2: -1.000, -1.000;  start +0.2 with delay 2: +1.000, +1.000
       both pull away, gains -1.5 and -1.5: +1.000, -1.000;  with delay 2: +1.000, -1.000
     Figure 8.3B, delay 3: R = 0.054 and J = 0.102 at time 12; the late echo in J peaks at 0.457
-  Case B, one echoes and one pulls away
+  Case 2, one answers warmth with warmth and one pulls away
     with no delay the pair settles; it settles in a spiral when 4 beta squared is above the squared difference of the two rates
       rates 1 and 1, beta 2: 4 beta squared 16, squared difference 0: roots -1.000 +/- 2.000i, a spiral
       rates 1 and 6, beta 2: 4 beta squared 16, squared difference 25: roots -5.000 and -2.000, no swing

@@ -25,7 +25,7 @@ HEAD = {  # the finding, and how to read the chart
  'tab_8_2.png': ('Five cold-weather events since 2011: in three of them customers were cut off.', 'Megawatts. Each report counts lost generation in its own way, so the bars compare rough size only.'),
  'tab_26_1.png': ('In most of twenty cases the correction moved more slowly than the trouble, or never came.', 'A dot chart. The time axis is logarithmic: it is stretched so that a second and ten years fit on one line.\nMaroon: how fast the trouble moved. Black outline: how fast the correction came.\nA dot is a stated time. A bar means the record gives only the unit, such as hours.'),
  'fig_10_1.png': ('The same loop runs in a cell and in a whole population.\nIts delays run from under a second to a year.', 'Outline: how late the reading is. Maroon: how late the action is.\nThe time axis is logarithmic: it is stretched so that a tenth of a second and a year fit on one line.'),
- 'fig_23_1.png': ('A good signal for a rare event is still wrong most of the times it sounds.', 'A count picture, in round numbers. The event comes on 10 nights in 10,000.\nThe signal sounds on 9 of those 10, and on 200 quiet nights.'),
+ 'fig_23_1.png': ('A good signal for a rare event is still wrong most of the times it sounds.', 'A count picture, in round numbers. The event comes on 10 nights in 10,000.\nThe alarm sounds on 9 of those 10, and on 200 quiet nights.'),
  'fig_25_1.png': ('Rules change within months after a failure. In the quiet years that follow, the effort fades.', None),
  'fig_concl_1.png': ('Each condition compares two times. It is met when the dark bar is the shorter.', None)}
 
@@ -185,7 +185,7 @@ def mark(a, y, item, kind):
 
 def tab_26_1():
     U = lambda u: ('bar',) + UNIT[u]
-    C = {  # the two clocks of Table 26.1, as the table words them: a dot is a stated time, a bar spans the unit the table gives
+    C = {  # the two times of Table 26.1, as the table words them: a dot is a stated time, a bar spans the unit the table gives
      'Northeast, 1965': ([('dot', 12 * MIN)], [], 'absent'), 'New York, 1977': ([('bar', 6 * HR, 12 * HR)], [('dot', 25 * HR)], ''),
      'Akron, 2003': ([('dot', 2 * HR), ('dot', 7 * MIN)], [], 'absent'), 'Galaxy IV, 1998': ([U('minutes')], [U('days')], ''),
      'Funding markets, 2008': ([U('days')], [U('weeks')], ''), 'Cushing, 2020': ([('dot', DAY)], [], 'after the fact'),
@@ -210,7 +210,7 @@ def tab_26_1():
         if not t: a.text(1.0, y + .12, 'a fire at night', fontsize=8.6, color=MA, style='italic', va='center')
         if note: a.text(1.02, y - .14, note, transform=a.get_yaxis_transform(), fontsize=8.6, style='italic', va='center')
     names(a, order, fs=9.2); a.text(1.02, n - .35, 'no time given\nfor the correction:', transform=a.get_yaxis_transform(), fontsize=8.4, color=GR, va='bottom', linespacing=.92)
-    a.plot([], [], 'o', color=MA, ms=6.3, label='the clock of the trouble'); a.plot([], [], 'o', mfc='w', mec='k', ms=6.3, mew=1.1, label='the clock of the correction')
+    a.plot([], [], 'o', color=MA, ms=6.3, label='the time of the trouble'); a.plot([], [], 'o', mfc='w', mec='k', ms=6.3, mew=1.1, label='the time of the correction')
     f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.5, 1.0)); save(f, 'tab_26_1.png')
 
 def fig_10_1():
@@ -239,10 +239,10 @@ def fig_10_1():
 def fig_23_1():
     f = plt.figure(figsize=(6.5, 2.9)); b = f.add_axes([.03, .05, .52, .78]); k2 = ['hit'] * 9 + ['false'] * 200
     for i, kd in enumerate(k2): b.add_patch(plt.Rectangle((i % 19 + .12, 10 - i // 19 + .12), .76, .76, fc=MA if kd == 'hit' else '#2b2b2b', ec='none'))
-    b.set_xlim(0, 19); b.set_ylim(0, 11.2); b.set_aspect('equal'); b.axis('off'); b.set_title('Each square is one night on which the signal sounded: 209', fontsize=10, loc='left')
+    b.set_xlim(0, 19); b.set_ylim(0, 11.2); b.set_aspect('equal'); b.axis('off'); b.set_title('Each square is one night on which the alarm sounded: 209', fontsize=10, loc='left')
     f.text(.60, .70, '9', fontsize=30, color=MA, fontweight='bold', va='center'); f.text(.665, .70, 'were real.', fontsize=12, color=MA, va='center')
     f.text(.60, .47, '200', fontsize=30, color='#2b2b2b', fontweight='bold', va='center'); f.text(.765, .47, 'were false.', fontsize=12, va='center')
-    f.text(.60, .21, 'The signal caught 9 of the 10 events,\nand 22 alarms in 23 were still false.', fontsize=10, va='center', linespacing=1.25); save(f, 'fig_23_1.png')
+    f.text(.60, .21, 'The alarm sounded on 9 of the 10 events,\nand 22 alarms in 23 were still false.', fontsize=10, va='center', linespacing=1.25); save(f, 'fig_23_1.png')
 
 def fig_25_1():
     f = plt.figure(figsize=(6.5, 3.3)); a = f.add_axes([.04, .60, .93, .29]); b = f.add_axes([.04, .10, .93, .29])
@@ -266,7 +266,7 @@ def fig_25_1():
 def fig_concl_1():
     f = plt.figure(figsize=(6.5, 2.75)); a = f.add_axes([.02, .02, .96, .96]); a.set_xlim(0, 100); a.set_ylim(0, 30); a.axis('off')
     R3 = [('Correction before propagation', 'time to detect and correct', 'time for the disturbance to cross the threshold', 22, 37),
-          ('Reserve outlasts repair', 'time to restore the lost function', 'time the reserve can carry the deficit', 25, 37),
+          ('Reserve outlasts repair', 'time to restore the lost function', 'time the reserve can cover the deficit', 25, 37),
           ('Sight and authority at the seam', 'time until someone with authority to act sees the state at the interface', 'time for the trouble to cross the threshold', 18, 37)]
     for k, (name, short, long, s, l) in enumerate(R3):
         y = 27.6 - 10.2 * k; a.text(0, y, name, fontsize=10.3, fontweight='bold', va='center')

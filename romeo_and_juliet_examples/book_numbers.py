@@ -15,7 +15,7 @@ print('  with an answer required and messengers on foot at %d hours each way: no
 print()
 print('Chapter 8. Two people and a delay')
 rates = lambda aR, aJ, bR, bJ, Ts: ', '.join('%+.3f' % M.growth_rate(aR, aJ, bR, bJ, T) for T in Ts)
-print('  Case A, both echo. Equal rates 1 and gains 0.6 (product 0.36, below 1): growth rate at delay 0, 3, 10: ' + rates(1, 1, .6, .6, (0, 3, 10)))
+print('  Case 1, both answer warmth with warmth. Equal rates 1 and gains 0.6 (product 0.36, below 1): growth rate at delay 0, 3, 10: ' + rates(1, 1, .6, .6, (0, 3, 10)))
 print('    unequal rates 1 and 2, gains 0.9 and 2.0 (product 1.8, below 2): growth rate at delay 0, 1, 4: ' + rates(1, 2, .9, 2., (0, 1, 4)))
 print('    unequal rates 1 and 2, gains 1.1 and 2.0 (product 2.2, above 2): growth rate at delay 0, 1, 4: ' + rates(1, 2, 1.1, 2., (0, 1, 4)))
 end = lambda bR, bJ, R0, T: '%+.3f, %+.3f' % tuple(x[-1] for x in M.pair(1, 1, bR, bJ, T, 60.0, h=0.005, R0=R0)[1:])
@@ -24,7 +24,7 @@ print('      start R = +0.2: ' + end(1.5, 1.5, .2, 0) + ';  start R = -0.2: ' + 
 print('      both pull away, gains -1.5 and -1.5: ' + end(-1.5, -1.5, .2, 0) + ';  with delay 2: ' + end(-1.5, -1.5, .2, 2))
 t, R, J = M.pair(1, 1, .6, .6, 3, 12.0)
 print('    Figure 8.3B, delay 3: R = %.3f and J = %.3f at time 12; the late echo in J peaks at %.3f' % (R[-1], J[-1], max(J)))
-print('  Case B, one echoes and one pulls away')
+print('  Case 2, one answers warmth with warmth and one pulls away')
 print('    with no delay the pair settles; it settles in a spiral when 4 beta squared is above the squared difference of the two rates')
 for aR, aJ, b in ((1, 1, 2), (1, 6, 2)):
     r = roots([[-aR, -b], [b, -aJ]]); spiral = 4 * b * b > (aR - aJ) ** 2

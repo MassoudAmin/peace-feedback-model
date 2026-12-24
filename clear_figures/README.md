@@ -78,7 +78,7 @@ Figure 12.4 is drawn only when `cases.csv` is present, and its picture is not ke
 ## What was checked
 
 - Every number on a chart is read from the table it sits above, or printed by the script and compared with the book: 62 countries and a rank correlation of -0.32 for Figure 18.1; 216 cases and average rises of 10.0 and 8.4 points for Figure 12.4; scores of 0.878 and 0.856 for Figure 19.2; counts of 3, 5, 1, and 2 for Figure 20.1.
-- The twenty rows of the clock chart for Table 26.1 use only the times that table gives. A dot is a stated time. A bar spans the unit when the table gives only a unit, such as "hours". Where the table gives no time for the correction, the chart prints the table's own words.
+- The twenty rows of the chart of times for Table 26.1 use only the times that table gives. A dot is a stated time. A bar spans the unit when the table gives only a unit, such as "hours". Where the table gives no time for the correction, the chart prints the table's own words.
 - Figure 23.1 uses round numbers chosen for teaching: an event on 10 of 10,000 nights, and a signal that sounds on 9 of those and on 200 quiet nights.
 - The bar lengths in Figure Concl.1 are for illustration.
 - Figure 25.2 is computed from equation (25.4): with the report current, the results are 5, 7.5, 8.75 for K = 0.5, a swing between 0 and 20 for K = 2, and with the report one period old and K = 1 the cycle 10, 20, 20, 10, 0, 0. The script stops if any of these differs.

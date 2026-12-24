@@ -15,7 +15,7 @@ def fig_7_4():
     """The forty-two hours: the play as written, and the same plan with an answer required."""
     f, a = plt.subplots(figsize=(6.5, 2.55)); h = .34
     a.barh(1, 39, height=h, color=MA, lw=0); a.barh(1, 3, left=39, height=h, color=LG, lw=0)
-    a.text(19.5, 1, '39 hours gone before the sender knows', color='white', ha='center', va='center', fontsize=10.5)
+    a.text(19.5, 1, '39 hours pass before Friar Lawrence knows', color='white', ha='center', va='center', fontsize=10.5)
     a.text(0, 1.36, 'The play as written', fontsize=10.5, fontweight='bold', va='center')
     a.annotate('Friar Lawrence learns that the\nletter never left Verona', xy=(39, 1.17), xytext=(29.5, 1.55), fontsize=9.5, ha='center', va='center', arrowprops=dict(arrowstyle='-', lw=.8))
     a.text(42.5, 1, '3 hours left', fontsize=9.5, va='center')
@@ -29,8 +29,8 @@ def fig_7_4():
 def fig_8_3():
     """Two people and a delay, on the scale from hate to love."""
     f, ax = plt.subplots(2, 2, figsize=(6.5, 4.1), sharey=True)
-    cases = [(0, 0, 'A  Both echo, seen at once', (1, 1, .6, .6, 0)), (0, 1, 'B  Both echo, seen late (T = 3)', (1, 1, .6, .6, 3)),
-             (1, 0, 'C  One pulls away, seen soon (T = 0.15)', (1, 1, -2, 2, .15)), (1, 1, 'D  One pulls away, seen late (T = 0.6)', (1, 1, -2, 2, .6))]
+    cases = [(0, 0, 'A  Both answer warmth, fresh news', (1, 1, .6, .6, 0)), (0, 1, 'B  Both answer warmth, late news (T = 3)', (1, 1, .6, .6, 3)),
+             (1, 0, 'C  Romeo pulls away, recent news (T = 0.15)', (1, 1, -2, 2, .15)), (1, 1, 'D  Romeo pulls away, late news (T = 0.6)', (1, 1, -2, 2, .6))]
     for i, j, title, par in cases:
         a = ax[i][j]; t, R, J = M.pair(*par, 12.0); a.axhline(0, color='k', lw=.6)
         a.plot(t, R, color=MA, lw=1.8, label='Romeo, R'); a.plot(t, J, color='k', lw=1.6, ls=(0, (5, 2.5)), label='Juliet, J')

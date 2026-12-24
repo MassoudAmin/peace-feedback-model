@@ -54,7 +54,7 @@ def fig_20_1():
     COL = ['Confirmed on\nlater years', 'Seen, weak or\nunconfirmed', 'Looked for,\nnot found', 'No public\nrecord']
     ROW = [('Inside one society', None), ('Violence feeds later violence (R2)', 0), ('Institutions hear and answer grievance (B1)', 1), ('Trust and enforcement together hold violence down', 1), ('Arms spending draws down reserves', 1),
            ('Reserves hold violence down', 2), ('Fear and hoarding (R1)', 3), ('The delays of the loops, and how trust changes', 3), ('Between societies', None), ('Deaths across a border raise the risk next door', 0),
-           ('Pacts and reach carry force to distant states', 0), ('One state\u2019s arms answer its neighbor\u2019s (R3)', 1), ('Agreements and outside management (B2)', 1)]
+           ('Pacts and reach lead distant states to use force', 0), ('One state\u2019s arms answer its neighbor\u2019s (R3)', 1), ('Agreements and outside management (B2)', 1)]
     f, a = plt.subplots(figsize=(6.5, 4.1)); X = [0, 1.25, 2.5, 3.75]; n = len(ROW); E = [-.62, .62, 1.87, 3.12, 4.37]; sty = [dict(mfc=MA, mec=MA), dict(mfc='#8c8c8c', mec='#8c8c8c'), dict(mfc='w', mec='k', mew=1.3), dict(mfc='w', mec='#8c8c8c', mew=1.3)]
     a.add_patch(plt.Rectangle((E[0], -1.45), E[1] - E[0], n + .95, fc='#f4e9eb', ec='none', zorder=0))
     for k, (lab, c) in enumerate(ROW):
@@ -87,18 +87,18 @@ def fig_17_5():
     f, a = plt.subplots(figsize=(6.5, 3.0)); days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
     for i in range(7): a.axvline(i, color='#e3e3e3', lw=.8, zorder=0)
     for i, dn in enumerate(days): a.text(i + .5, 3.38, dn, ha='center', va='center', fontsize=10)
-    rows = {'The killings': 2.5, 'The Prince acts': 1.5, 'What he\ncannot see': 0.5}
+    rows = {'Violence': 2.5, 'The Prince acts': 1.5, 'What he\ndoes not know': 0.5}
     for r, y in rows.items(): a.text(-.08, y, r, ha='right', va='center', fontsize=10.5, fontweight='bold', linespacing=.95); a.axhline(y - .5, color='#bdbdbd', lw=.6, xmin=0, xmax=1)
     def ev(x, y, lab, col, dx=.07, ha='left', dy=0): a.plot(x, y, 'o', color=col, ms=6.5, zorder=3); a.text(x + dx, y + dy, lab, ha=ha, va='center', fontsize=9, color='k', linespacing=1.05)
     ev(.36, 2.5, 'third street\nfight', MA); ev(1.62, 2.5, 'Mercutio and\nTybalt killed', MA); ev(4.86, 2.5, 'Paris, Romeo,\nJuliet die', MA, dx=-.07, ha='right')
     ev(.42, 1.5, 'rule: death for\nthe next fight', 'k'); ev(1.68, 1.5, 'exile in\nplace of death', 'k'); ev(5.27, 1.5, 'inquiry:\n\u201cAll are\npunished\u201d', 'k', dx=.07)
     for (x0, x1) in ((.36, .42), (1.62, 1.68), (4.86, 5.27)): a.annotate('', xy=(x1, 1.62), xytext=(x0, 2.38), arrowprops=dict(arrowstyle='-|>', lw=.9, color=MA))
-    a.text(3.0, 1.95, 'each act follows a killing', fontsize=9, color=MA, ha='center', style='italic')
+    a.text(3.0, 1.95, 'each act comes after the violence', fontsize=9, color=MA, ha='center', style='italic')
     ev(1.58, 0.62, 'the marriage', '#6b6b6b', dy=0); a.barh(.33, 1.75, left=3.0, height=.2, color='#bdbdbd', lw=0, zorder=2); a.text(3.875, .62, 'the 42 hours; the letter is stopped', ha='center', va='center', fontsize=9)
     a.set_xlim(0, 6); a.set_ylim(0, 3.6); a.set_xticks([]); a.set_yticks([])
     for s in ('left', 'bottom'): a.spines[s].set_visible(False)
     f.tight_layout(pad=.3); f.subplots_adjust(left=.175)
-    header(f, 'In Verona the Prince acts after each killing and never sees what decides the end.', 'Read left to right, Sunday morning to Friday morning. An arrow runs from a killing to what the Prince did next.'); save(f, 'fig_17_5.png')
+    header(f, 'The Prince acts only after each fight. He learns of the marriage and the letter when it is too late.', 'Read left to right, Sunday morning to Friday morning. An arrow runs from the violence to what the Prince did next.'); save(f, 'fig_17_5.png')
 
 def fig_12_4():
     e = pd.read_csv(CASES); f, a = plt.subplots(figsize=(6.5, 3.9)); a.axhline(0, color='k', lw=.8); a.axvline(0, color='k', lw=.8)

@@ -14,7 +14,7 @@ def compare(new, old):
     return sum(abs(float(x) - float(y)) > 1.01 * max(unit(x), unit(y)) if '.' in y or '.' in x else x != y for x, y in zip(a, b)), len(b)
 
 bad = 0
-for s in ['charts_of_tables.py', 'redrawn_figures.py']:
+for s in ['charts_of_tables.py', 'redrawn_figures.py', 'older_charts.py']:
     t = time.time(); r = subprocess.run([sys.executable, s], capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'PYTHONIOENCODING': 'utf-8'}); t = time.time() - t
     out = 'run/' + s[:-3] + '_output.txt'; open(out, 'w', encoding='utf-8').write(r.stdout)
     if r.returncode: bad += 1; print(f'{s:22s} {t:5.0f} s  STOPPED: {(r.stderr.strip().splitlines() or ["?"])[-1][:150]}', flush=True); continue

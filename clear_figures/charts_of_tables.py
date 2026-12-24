@@ -1,4 +1,4 @@
-"""Charts for The Coupled World (manuscript of December 23, 2026, version 55): one chart above each table of numbers, and four new figures.
+"""Charts for The Coupled World (manuscript of December 23, 2026, version 56): one chart above each table of numbers, and four new figures.
 Data: tables.json, the numbers of fourteen tables as they stand in the manuscript. Run: python charts_of_tables.py   (writes fig/)"""
 import json, re, os, math
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -10,22 +10,22 @@ OUT = os.path.join(HERE, 'fig'); os.makedirs(OUT, exist_ok=True)
 
 SCORE = 'Ranking score: 0.5 is a coin toss, 1 is perfect'
 HEAD = {  # the finding, and how to read the chart
- 'tab_18_1.png': ('Violence continues: the more deaths this month, the surer the next.', 'Share of months that were followed by a month with 25 deaths or more.'),
- 'tab_18_2.png': ('Adding institutions to conflict history barely moves the forecast.', 'Each row adds one input. Diamond: the score on years the model had not seen. Farther right is better.'),
- 'tab_18_5.png': ('Five wars began with no battle deaths on record in the six months before.', 'Counts for the six months before each war. Sudan in 2023, in maroon, is shown for contrast.'),
- 'tab_19_1.png': ('Each added piece of information improves the ranking a little.', 'Left: the score on years the model had not seen. Right: wars found in the riskiest tenth of countries, of 58.'),
- 'tab_19_2.png': ('Models with every sensor see a war coming best,\nand do worst when it starts from silence.', 'Each row is one model. Bar: its scores from 12 months ahead to 3 months ahead. Diamond: wars that\nbegin with no deaths on record in the year before. Farther right is better.'),
- 'tab_19_3.png': ('Deaths next door add the most to what conflict history already tells.', 'Dot: how much the forecast improves when the group is added. Line: the range chance alone could give.\nA line that crosses zero is no clear gain.'),
- 'tab_19_4.png': ('With a defense pact and a shared border, one state in three joined the war.', 'Share of states with each tie that joined. Line: the range chance alone could give.'),
- 'tab_19_5.png': ('Equations forecast as well as a learned model, and the two together do slightly better.', 'Left panel: ranking score, right is better. Right panel: error of the stated chance, left is better.'),
- 'tab_19_6.png': ('Read less often, a record misses most of what happened.', 'Left: days on which a limit was crossed and no reading showed it. Right: crossings that a reading caught.'),
- 'tab_20_4.png': ('With low transparency, every team rule ends in war.', 'Share of 1,000 plays of the laboratory game that end in war, for five team rules.'),
- 'tab_21_2.png': ('A count of past falls beats the formula, and both beat the computed time.', 'Error of each method on six tests of the chance that a reservoir reaches a lower level. Farther left is better.'),
- 'tab_12_1.png': ('Before 2001 a rise in U.S. debt faded. Since then the estimate is on the growing side.', 'Dot: the shortfall of the correction. Line: its 95 percent band. Left of zero a rise fades; right of zero it grows.'),
+ 'tab_18_1.png': ('Violence continues: the more deaths this month, the surer the next.', 'Height of a bar: how often a month like this was followed by a month with 25 deaths or more.'),
+ 'tab_18_2.png': ('Adding institutions to conflict history barely moves the forecast.', 'Each row adds one input. Length of a bar: how well the model ranked the countries where war then began,\non years it had not seen.'),
+ 'tab_18_5.png': ('Five wars began with no battle deaths on record. A second record saw deaths before three.', 'Deaths recorded in the six months before each war began.'),
+ 'tab_19_1.png': ('Better information finds more of the wars in advance: from 26 of 58 to 33.', 'Each row adds information to the row above it. Dark bar: wars that began where the model saw the most risk.'),
+ 'tab_19_2.png': ('Models with every sensor see a war coming best,\nand do worst when it starts from silence.', 'Each row is one model, with two bars. A longer bar is a better forecast.'),
+ 'tab_19_3.png': ('Deaths next door add the most to what conflict history already tells.', 'Length of a bar: how much the forecast improves when that kind of information is added.'),
+ 'tab_19_4.png': ('With a defense pact and a shared border, one state in three joined the war.', 'Height of a bar: the share of states with that tie to a warring state that joined. Thin line: the range chance alone could give.'),
+ 'tab_19_5.png': ('Equations forecast as well as a learned model, and the two together do slightly better.', 'Length of a bar: how well each way of building the model ranked the pairs of states that then used force.'),
+ 'tab_19_6.png': ('Read less often, a record catches less of what happened.', 'Each point: the share of brief events that at least one reading caught.'),
+ 'tab_20_4.png': ('With low transparency, every team rule ends in war.', 'A heat map: each cell is the share of 1,000 plays of the laboratory game that ended in war. Darker is worse.'),
+ 'tab_21_2.png': ('A count of past falls beats the formula, and both beat the computed time.', 'Six tests of the chance that a reservoir reaches a lower level. Four methods, one bar each.'),
+ 'tab_12_1.png': ('Before 2001 a rise in U.S. debt faded. Since then the estimate is on the growing side.', 'A bar to the left of zero: the budget corrected enough. A bar to the right: it fell short.'),
  'tab_8_2.png': ('Five cold-weather events since 2011: in three of them customers were cut off.', 'Megawatts. The reports count lost generation in different ways, so compare sizes only.'),
- 'tab_26_1.png': ('Twenty cases: the correction usually ran on a slower clock than the trouble, or never came.', 'Maroon: how fast the trouble moved. Black outline: how fast the correction came.\nA dot is a stated time. A bar means the record gives only the unit, such as hours.'),
- 'fig_10_1.png': ('The same loop runs in a cell and in a nation. The clocks differ by a factor of millions.', 'Outline: how late the reading is. Maroon: how late the action is.'),
- 'fig_23_1.png': ('A good signal for a rare event is still wrong most of the times it sounds.', 'Round numbers: an event on 10 of 10,000 nights; the signal sounds on 9 of those and on 200 quiet nights.'),
+ 'tab_26_1.png': ('Twenty cases: the correction usually ran on a slower clock than the trouble, or never came.', 'A dot chart on a ten-times scale of time: each step to the right is ten times longer.\nMaroon: how fast the trouble moved. Black outline: how fast the correction came.\nA dot is a stated time. A bar means the record gives only the unit, such as hours.'),
+ 'fig_10_1.png': ('The same loop runs in a cell and in a nation. The clocks differ by a factor of millions.', 'Outline: how late the reading is. Maroon: how late the action is.\nThe axis is a ten-times scale: each step to the right is ten times longer.'),
+ 'fig_23_1.png': ('A good signal for a rare event is still wrong most of the times it sounds.', 'A count picture, in round numbers. The event comes on 10 nights in 10,000.\nThe signal sounds on 9 of those 10, and on 200 quiet nights.'),
  'fig_25_1.png': ('Rules move fast after a failure and drift in the quiet years.', None),
  'fig_concl_1.png': ('Three conditions, one test: the dark bar must end before the gray bar.', None)}
 
@@ -55,120 +55,109 @@ def save(f, name):
     if name in HEAD: header(f, *HEAD[name])
     f.savefig(os.path.join(OUT, name), dpi=300); plt.close(f)
 
+def bars_from_chance(a, labels, vals, color=MA, fs=9.5, digits=2):
+    """Horizontal bars for a ranking score, drawn from 0.5 (a coin toss) toward 1 (perfect), with the score at the end of each bar."""
+    n = len(vals)
+    for k, v in enumerate(vals):
+        y = n - 1 - k; a.barh(y, v - .5, left=.5, height=.58, color=color[k] if isinstance(color, list) else color); a.text(v + .006, y, f'{v:.{digits}f}', va='center', fontsize=fs)
+    a.set_xlim(.5, 1.0); a.set_xticks([.5, .6, .7, .8, .9, 1.0]); a.set_xticklabels(['0.5\ncoin toss', '0.6', '0.7', '0.8', '0.9', '1.0\nperfect'], fontsize=9)
+    a.axvline(.5, color='k', lw=.8)
+
 def tab_18_1():
-    R = rows('18.1'); n = len(R); f, (a,) = frame(n, 1.9, left=.30, top=.97, bottom=.24)
-    for k, r in enumerate(R):
-        y = n - 1 - k; c, p = num(r[1]), num(r[3]); a.plot([min(c, p), max(c, p)], [y, y], color=LG, lw=1.2, zorder=1)
-        a.plot(c, y, 'o', mfc=MA, mec=MA, ms=6.5, zorder=3, label='a country' if k == 0 else None); a.plot(p, y, 'o', mfc='w', mec='k', ms=6.5, zorder=2, label='a fighting pair' if k == 0 else None)
-    names(a, [r[0] + (' deaths this month' if k == 0 else '') for k, r in enumerate(R)]); a.set_xlim(0, 100)
-    a.text(num(R[2][1]) + 2.5, n - 3, 'in a country', color=MA, fontsize=9, va='center'); a.text(num(R[2][3]) - 2.5, n - 3, 'between a fighting pair', fontsize=9, va='center', ha='right')
-    a.set_xlabel('Percent of months followed by a month with 25 deaths or more'); save(f, 'tab_18_1.png')
+    R = rows('18.1'); f, a = plt.subplots(figsize=(6.5, 2.7)); w = .38; c = [num(r[1]) for r in R]; p = [num(r[3]) for r in R]
+    a.bar([i - w / 2 for i in range(5)], c, w, color=MA, label='in a country'); a.bar([i + w / 2 for i in range(5)], p, w, color='#a3a3a3', label='between a fighting pair')
+    for i in range(5):
+        a.text(i - w / 2, c[i] + 2, f'{c[i]:.0f}%', ha='center', fontsize=9.5, color=MA, fontweight='bold'); a.text(i + w / 2, p[i] + 2, f'{p[i]:.0f}%', ha='center', fontsize=9, color='#555555')
+    a.set_xticks(range(5)); a.set_xticklabels(['none', '1 to 9', '10 to 49', '50 to 199', '200 or more'], fontsize=10); a.set_xlabel('Deaths this month'); a.set_ylabel('Chance of 25 or more\ndeaths next month', fontsize=9.5)
+    a.set_ylim(0, 104); a.set_yticks([0, 25, 50, 75, 100]); a.set_yticklabels(['0', '25%', '50%', '75%', '100%']); a.legend(loc='upper left', fontsize=9.5); f.subplots_adjust(left=.14, right=.985, top=.97, bottom=.2); save(f, 'tab_18_1.png')
 
 def tab_18_2():
-    R = rows('18.2'); n = len(R); f, (a,) = frame(n, 2.1, left=.50, top=.84, bottom=.22)
-    for k, r in enumerate(R):
-        y = n - 1 - k; tr, te = num(r[3]), num(r[4]); a.plot([tr, te], [y, y], color=LG, lw=1.2, zorder=1)
-        a.plot(tr, y, 'o', mfc='w', mec='k', ms=6.5, zorder=3, label='years used for fitting, 1991–2020' if k == 0 else None)
-        a.plot(te, y, 'D', mfc=MA, mec=MA, ms=6.5, zorder=3, label='test years, 2021–2024' if k == 0 else None)
-    names(a, [r[0] for r in R]); a.set_xlim(.70, .87); a.set_xticks([.70, .75, .80, .85]); a.set_xlabel(SCORE)
-    f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.6, 1.0)); save(f, 'tab_18_2.png')
+    R = rows('18.2'); n = len(R); f, (a,) = frame(n, 2.2, left=.50, right=.97, top=.97, bottom=.24); a.xaxis.grid(False)
+    bars_from_chance(a, None, [num(r[4]) for r in R]); names(a, [r[0] for r in R]); save(f, 'tab_18_2.png')
 
 def tab_18_5():
-    R = rows('18.5'); n = len(R); cols = [(1, 'UCDP deaths'), (2, 'ACLED events'), (3, 'ACLED fatalities'), (4, 'Demonstrations')]
-    f, ax = frame(n, 2.5, left=.24, right=.97, top=.86, bottom=.06, panels=4, wspace=.3)
-    for a, (c, title) in zip(ax, cols):
-        v = [num(r[c]) for r in R]; top = max(v)
+    R = rows('18.5'); n = len(R); f, ax = frame(n + .5, 2.5, left=.26, right=.95, top=.84, bottom=.05, panels=2, wspace=.3)
+    for a, c, title in zip(ax, (1, 3), ('Battle deaths on record (UCDP)', 'Deaths in a second record (ACLED)')):
+        v = [num(r[c]) for r in R]; top = 919
         for k, x in enumerate(v):
-            y = n - 1 - k; a.barh(y, x, height=.52, color=MA if k == n - 1 else '#8f8f8f'); a.text(x + top * .05, y, f'{x:,.0f}', va='center', fontsize=9)
-        a.set_xlim(0, top * 1.42); a.set_xticks([]); a.spines['bottom'].set_visible(False); a.xaxis.grid(False); a.set_title(title, fontsize=9.5, loc='left'); a.axvline(0, color='k', lw=.8)
-    names(ax[0], [r[0] for r in R], x=-.06); save(f, 'tab_18_5.png')
+            y = n - 1 - k - (.5 if k == n - 1 else 0); a.barh(y, x, height=.55, color='#8f8f8f' if k == n - 1 else MA); a.text(x + top * .03, y, f'{x:,.0f}', va='center', fontsize=10, fontweight='bold' if x == 0 else 'normal')
+        a.set_xlim(0, top * 1.25); a.set_ylim(-1.1, n - .4); a.set_xticks([]); a.spines['bottom'].set_visible(False); a.xaxis.grid(False); a.set_title(title, fontsize=10, loc='left'); a.axvline(0, color='k', lw=.8)
+    for k, r in enumerate(R): ax[0].text(-.05, n - 1 - k - (.5 if k == n - 1 else 0), r[0], ha='right', va='center', fontsize=9.5, transform=ax[0].get_yaxis_transform(), color='#555555' if k == n - 1 else 'k')
+    ax[0].text(-.05, .28, 'for contrast:', ha='right', va='center', fontsize=8.8, style='italic', color='#555555', transform=ax[0].get_yaxis_transform()); save(f, 'tab_18_5.png')
 
 def tab_19_1():
-    R = rows('19.1'); n = len(R); f, ax = frame(n, 2.1, left=.50, top=.86, bottom=.22, panels=2, wspace=.16)
-    a, b = ax
+    R = rows('19.1'); n = len(R); f, (a,) = frame(n, 2.3, left=.50, right=.86, top=.97, bottom=.2); a.xaxis.grid(False)
     for k, r in enumerate(R):
-        y = n - 1 - k; a.plot([.80, num(r[1])], [y, y], color=LG, lw=1.2); a.plot(num(r[1]), y, 'o', color=MA, ms=6.5)
-        b.barh(y, num(r[2]), height=.5, color='#8f8f8f'); b.text(num(r[2]) + 1.2, y, f'{num(r[2]):.0f}', va='center', fontsize=9)
-    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(.80, .89); a.set_xticks([.80, .82, .84, .86, .88]); a.set_xlabel('Ranking score (1 is perfect)')
-    b.set_xlim(0, 58); b.set_xticks([0, 29, 58]); b.set_xlabel('Onsets in the top tenth, of 58'); save(f, 'tab_19_1.png')
+        y = n - 1 - k; v = num(r[2]); a.barh(y, 58, height=.58, color='#e4e4e4'); a.barh(y, v, height=.58, color=MA); a.text(v - 1.2, y, f'{v:.0f}', va='center', ha='right', color='w', fontsize=10, fontweight='bold')
+        a.text(1.03, y, f'score {num(r[1]):.2f}', transform=a.get_yaxis_transform(), va='center', fontsize=9, color='#555555')
+    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(0, 58); a.set_xticks([0, 29, 58]); a.set_xticklabels(['0', '29', 'all 58']); a.set_xlabel('Wars that began in the countries ranked in the riskiest tenth'); save(f, 'tab_19_1.png')
 
 def tab_19_2():
-    R = rows('19.2'); n = len(R); f, (a,) = frame(n, 3.1, left=.47, top=.97, bottom=.16)
+    R = rows('19.2'); n = len(R); f, (a,) = frame(n, 4.1, left=.47, right=.965, top=.87, bottom=.14); a.xaxis.grid(False); a.axvline(.5, color='k', lw=.8)
     for k, r in enumerate(R):
-        y = n - 1 - k; v = [num(x) for x in r[1:]]; a.plot([v[3], v[2]], [y, y], color=LG, lw=.9, zorder=1)
-        a.plot([v[2], v[0]], [y, y], color='#5a5a5a', lw=6, solid_capstyle='butt', zorder=2); a.plot(v[3], y, 'D', mfc=MA, mec=MA, ms=7, zorder=4)
-    names(a, [r[0] for r in R]); a.set_xlim(.80, .945); v = [num(x) for x in R[7][1:]]
-    a.text((v[0] + v[2]) / 2, .36, '12 to 3 months ahead', fontsize=8.8, ha='center', va='bottom'); a.text(v[3] + .006, .36, 'from silence', fontsize=8.8, color=MA, va='bottom', ha='center')
-    a.text(num(R[2][4]) - .004, 5, 'the most even', fontsize=9, color=MA, va='center', ha='right'); a.set_xlabel(SCORE); save(f, 'tab_19_2.png')
+        y = n - 1 - k; v3, vs = num(r[1]), num(r[4])
+        a.barh(y + .19, v3 - .5, left=.5, height=.36, color='#6e6e6e', label='a war that follows fighting, seen three months ahead' if k == 0 else None); a.text(v3 + .006, y + .19, f'{v3:.2f}', va='center', fontsize=9)
+        a.barh(y - .19, vs - .5, left=.5, height=.36, color=MA, label='a war that begins from silence' if k == 0 else None); a.text(vs + .006, y - .19, f'{vs:.2f}', va='center', fontsize=9, color=MA)
+    names(a, [r[0] for r in R]); a.set_xlim(.5, 1.0); a.set_xticks([.5, .6, .7, .8, .9, 1.0]); a.set_xticklabels(['0.5\ncoin toss', '0.6', '0.7', '0.8', '0.9', '1.0\nperfect'], fontsize=9)
+    f.legend(loc='upper left', ncol=1, fontsize=9.5, handletextpad=.5, bbox_to_anchor=(.455, 1.0), labelspacing=.3); save(f, 'tab_19_2.png')
 
 def tab_19_3():
-    R = rows('19.3'); n = len(R); f, (a,) = frame(n, 4.0, left=.37, right=.86, top=.92, bottom=.13)
-    a.axvline(0, color='k', lw=.8, zorder=1)
+    R = rows('19.3'); n = len(R); f, (a,) = frame(n, 3.9, left=.38, right=.97, top=.93, bottom=.13); a.xaxis.grid(False); a.axvline(0, color='k', lw=.8, zorder=3)
     for k, r in enumerate(R):
-        y = n - 1 - k; g = num(r[2]); lo, hi = interval(r[2]); s = num(r[4])
-        a.plot([lo, hi], [y, y], color=MA, lw=1.5, zorder=2); a.plot(g, y, 'o', color=MA, ms=6.5, zorder=3, label='gain, with its 95 percent interval' if k == 0 else None)
-        a.plot(s, y, 'D', mfc='w', mec='k', ms=5.5, zorder=3, label='gain in silent months' if k == 0 else None)
-        a.text(1.02, y, f'{100*num(r[1]):.0f}%', transform=a.get_yaxis_transform(), va='center', fontsize=9, color=GR)
-    a.text(1.02, n - .45, 'months\ncovered', transform=a.get_yaxis_transform(), va='bottom', fontsize=8.5, color=GR, linespacing=.9)
-    names(a, [r[0] for r in R]); a.set_xlim(-.055, .10); a.set_xlabel('Rise in the ranking score when the group is added (conflict history alone: 0.83)')
-    f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.55, 1.0)); save(f, 'tab_19_3.png')
+        y = n - 1 - k; g = num(r[2]); lo, hi = interval(r[2]); clear = lo > 0
+        a.barh(y, g, height=.6, color=MA if clear else ('#d9b3bb' if g > 0 else '#bdbdbd'), zorder=2); a.plot([lo, hi], [y, y], color='k', lw=.9, zorder=4)
+        a.text(max(hi, g) + .003, y, ('+' if g > 0 else '\u2212') + f'{abs(g):.3f}', va='center', fontsize=9, color='k')
+    names(a, [r[0] for r in R]); a.set_xlim(-.055, .112); a.set_xticks([-.05, 0, .05, .10]); a.set_xticklabels(['\u22120.05\nworse', '0\nno gain', '+0.05', '+0.10\nbetter'], fontsize=9)
+    from matplotlib.patches import Patch; from matplotlib.lines import Line2D
+    f.legend(handles=[Patch(color=MA, label='a clear gain'), Patch(color='#d9b3bb', label='a gain that could be chance'), Line2D([], [], color='k', lw=.9, label='the range chance alone could give')], loc='upper left', ncol=3, fontsize=9.2, handletextpad=.4, columnspacing=1.2, bbox_to_anchor=(.12, 1.0)); save(f, 'tab_19_3.png')
 
 def tab_19_4():
-    R = rows('19.4'); n = len(R); f, (a,) = frame(n, 1.9, left=.36, top=.82, bottom=.25)
-    for k, r in enumerate(R):
-        y = n - 1 - k; w = num(r[3]); lo, hi = interval(r[3]); d = num(r[4])
-        a.plot([lo, hi], [y, y], color=MA, lw=1.5, zorder=2); a.plot(w, y, 'o', color=MA, ms=6.5, zorder=3, label='joined a war, with its 95 percent interval' if k == 0 else None)
-        a.plot(d, y, 'D', mfc='w', mec='k', ms=5.5, zorder=3, label='joined a dispute with force' if k == 0 else None)
-    names(a, [r[0] for r in R]); a.set_xlim(0, 50); a.set_xlabel('States with that tie that joined, percent')
-    f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.6, 1.02)); save(f, 'tab_19_4.png')
+    R = rows('19.4'); f, a = plt.subplots(figsize=(6.5, 2.6)); v = [num(r[3]) for r in R]; iv = [interval(r[3]) for r in R]
+    a.bar(range(4), v, .55, color=[MA, '#a3a3a3', '#a3a3a3', '#a3a3a3'])
+    for i in range(4):
+        a.plot([i, i], iv[i], color='k', lw=.9); a.text(i + .33, v[i], f'{v[i]:.1f}%', va='center', fontsize=11, fontweight='bold', color=MA if i == 0 else 'k')
+    a.set_xticks(range(4)); a.set_xticklabels(['A defense pact\nand a land border', 'A defense pact,\nno border', 'A land border,\nno pact', 'Neither'], fontsize=9.5)
+    a.set_ylim(0, 50); a.set_yticks([0, 10, 20, 30, 40, 50]); a.set_yticklabels(['0', '10%', '20%', '30%', '40%', '50%']); a.set_ylabel('States that joined the war', fontsize=9.5); a.set_xlim(-.6, 3.7)
+    f.subplots_adjust(left=.11, right=.985, top=.97, bottom=.2); save(f, 'tab_19_4.png')
 
 def tab_19_5():
-    R = rows('19.5'); n = len(R); f, ax = frame(n, 2.9, left=.44, top=.88, bottom=.2, panels=2, wspace=.16); a, b = ax
-    for k, r in enumerate(R):
-        y = n - 1 - k
-        for axx, i, j in ((a, 1, 2), (b, 3, 4)):
-            u, v = num(r[i]), num(r[j]); axx.plot([u, v], [y, y], color=LG, lw=1.2, zorder=1)
-            axx.plot(u, y, 'o', color=MA, ms=6.5, zorder=3, label='all pairs' if k == 0 and axx is a else None); axx.plot(v, y, 'o', mfc='w', mec='k', ms=6.5, zorder=3, label='distant pairs' if k == 0 and axx is a else None)
-    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(.86, .96); a.set_xticks([.86, .88, .90, .92, .94, .96]); a.set_xlabel('Ranking score\n(1 is perfect)'); b.set_xlim(4, 8.6); b.set_xlabel('Error of the stated chance\n(log score times 1,000)')
-    f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.72, 1.0)); save(f, 'tab_19_5.png')
+    R = rows('19.5'); n = len(R); f, (a,) = frame(n, 2.8, left=.50, right=.97, top=.97, bottom=.2); a.xaxis.grid(False)
+    bars_from_chance(a, None, [num(r[1]) for r in R], color=['#6e6e6e', '#6e6e6e', MA, '#6e6e6e', '#6e6e6e', '#6e6e6e', '#b5b5b5'], digits=3); names(a, [r[0] for r in R], fs=9.2); save(f, 'tab_19_5.png')
 
 def tab_19_6():
-    R = rows('19.6'); lab = [r[0] for r in R]; x = list(range(len(R))); f, ax = plt.subplots(1, 2, figsize=(6.5, 2.5), sharey=True); a, b = ax
-    def series(c): return [(i, num(r[c])) for i, r in enumerate(R) if num(r[c]) is not None]
-    for axx, hc, gc, title in ((a, 1, 3, 'Days with a crossing that no reading shows'), (b, 2, 4, 'Crossings caught by a reading')):
-        h = series(hc); g = series(gc)
-        axx.plot(*zip(*g), '-o', color='k', ms=5, lw=1.3, label='grid frequency below 49.90 Hz'); axx.plot(*zip(*h), '-D', color=MA, ms=5, lw=1.3, label='house load above 4 kW')
-        axx.set_xticks(x); axx.set_xticklabels([s.replace(' seconds', ' s').replace(' minutes', ' min').replace(' minute', ' min').replace(' hour', ' h') for s in lab], fontsize=9); axx.set_ylim(0, 100)
-        axx.set_title(title, fontsize=9.8, loc='left'); axx.yaxis.grid(True, color='#e6e6e6', lw=.6); axx.set_axisbelow(True); axx.set_xlabel('Time between readings')
-    a.set_ylabel('Percent'); b.legend(fontsize=9, loc='upper right'); f.subplots_adjust(left=.085, right=.985, top=.88, bottom=.2, wspace=.1); save(f, 'tab_19_6.png')
+    R = rows('19.6'); lab = [r[0] for r in R]; f, a = plt.subplots(figsize=(6.5, 2.7))
+    g = [(i, num(r[4])) for i, r in enumerate(R)]; h = [(i, num(r[2])) for i, r in enumerate(R) if num(r[2]) is not None]
+    a.plot(*zip(*g), '-o', color='k', ms=6, lw=1.6); a.plot(*zip(*h), '-D', color=MA, ms=6, lw=1.6)
+    for i, v in g: a.text(i, v + 5 if i < 3 else v - 11, f'{v:.0f}%', ha='center', fontsize=9.5)
+    for i, v in h: a.text(i + .08, v + 5, f'{v:.0f}%', ha='left', fontsize=9.5, color=MA)
+    a.text(.5, 84, 'dips in the frequency of the power grid', fontsize=9.5, va='center'); a.text(3.1, 52, 'peaks in the load\nof one house', fontsize=9.5, color=MA, va='center', linespacing=1.0)
+    a.set_xticks(range(len(R))); a.set_xticklabels(['every\n10 seconds', 'every\nminute', 'every\n5 minutes', 'every\n15 minutes', 'every\n30 minutes', 'every\nhour'], fontsize=9.5); a.set_ylim(-14, 100); a.set_yticks([0, 25, 50, 75, 100]); a.set_yticklabels(['0', '25%', '50%', '75%', '100%'])
+    a.set_ylabel('Events that a reading caught', fontsize=9.5); a.set_xlabel('How often the record is read'); a.set_xlim(-.4, 5.5); f.subplots_adjust(left=.11, right=.985, top=.97, bottom=.27); save(f, 'tab_19_6.png')
 
 def tab_20_4():
-    R = rows('20.4'); n = len(R); f, (a,) = frame(n, 2.1, left=.42, top=.84, bottom=.22)
+    R = rows('20.4'); n = len(R); f, a = plt.subplots(figsize=(6.5, 2.6)); cols = ['High transparency\n(0.9)', 'Middle\n(0.5)', 'Low transparency\n(0.2)']
+    def shade(v): return tuple((255 * (1 - v) + c * v) / 255 for c in (0x7A, 0x00, 0x19))
     for k, r in enumerate(R):
-        y = n - 1 - k; v = [num(c) for c in r[1:]]; a.plot([min(v), max(v)], [y, y], color=LG, lw=1.2, zorder=1)
-        a.plot(v[0], y, 'o', mfc='w', mec='k', ms=6.5, zorder=3, label='transparency 0.9' if k == 0 else None)
-        a.plot(v[1], y, 'o', mfc='#9a9a9a', mec='k', ms=6.5, zorder=3, label='0.5' if k == 0 else None); a.plot(v[2], y, 'D', mfc=MA, mec=MA, ms=6.5, zorder=4, label='0.2' if k == 0 else None)
-    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(-.03, 1.03); a.set_xlabel('Share of 1,000 plays that end in war')
-    f.legend(loc='upper center', ncol=3, fontsize=9, handletextpad=.2, bbox_to_anchor=(.62, 1.0)); save(f, 'tab_20_4.png')
+        for j in range(3):
+            v = num(r[j + 1]); a.add_patch(plt.Rectangle((j, n - 1 - k), 1, 1, fc=shade(v * .92), ec='w', lw=2)); a.text(j + .5, n - .5 - k, f'{100 * v:.0f}%', ha='center', va='center', fontsize=11, fontweight='bold', color='w' if v > .5 else 'k')
+        a.text(-.06, n - .5 - k, r[0].split(' (')[0], ha='right', va='center', fontsize=10); a.text(-.06, n - .82 - k, '', ha='right')
+    for j, t in enumerate(cols): a.text(j + .5, n + .12, t, ha='center', va='bottom', fontsize=9.5, linespacing=1.0)
+    a.set_xlim(-1.3, 3.02); a.set_ylim(0, n + .9); a.axis('off'); f.subplots_adjust(left=.02, right=.98, top=.98, bottom=.03); save(f, 'tab_20_4.png')
 
 def tab_21_2():
-    R = rows('21.2'); n = len(R); f, (a,) = frame(n, 2.6, left=.27, top=.80, bottom=.2)
-    sty = [(3, 'o', 'w', 'k', 'the computed time'), (5, 's', '#9a9a9a', 'k', 'the average frequency'), (4, 'D', MA, MA, 'equation (21.19)'), (6, 'o', 'k', 'k', 'a count of past falls')]
-    for k, r in enumerate(R):
-        y = n - 1 - k; v = [num(r[c]) for c in (3, 4, 5, 6)]; a.plot([min(v), max(v)], [y, y], color=LG, lw=1.2, zorder=1)
-        for c, m, fc, ec, name in sty: a.plot(num(r[c]), y, m, mfc=fc, mec=ec, ms=6.3, zorder=3, label=name if k == 0 else None)
-    names(a, [r[0] for r in R]); a.set_xlim(.05, .37); a.set_xlabel('Error of the stated chance (Brier score; 0 is perfect)')
-    f.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.2, bbox_to_anchor=(.62, 1.02)); save(f, 'tab_21_2.png')
+    R = rows('21.2'); f, a = plt.subplots(figsize=(6.5, 2.9)); sty = [(3, '#d0d0d0', 'the computed time'), (5, '#8f8f8f', 'the average frequency'), (4, MA, 'the formula, equation (21.19)'), (6, 'k', 'a count of past falls')]; w = .2
+    for j, (c, col, name) in enumerate(sty): a.bar([i + (j - 1.5) * w for i in range(len(R))], [num(r[c]) for r in R], w * .92, color=col, label=name)
+    a.set_xticks(range(len(R))); a.set_xticklabels([r[0].replace(', ', '\n').replace('Fourteen regions', '14 regions') for r in R], fontsize=9.3); a.set_ylabel('Error of the forecast\n(shorter is better)', fontsize=9.5); a.set_ylim(0, .37)
+    f.legend(loc='upper center', ncol=4, fontsize=9.2, handletextpad=.4, columnspacing=1.1); f.subplots_adjust(left=.12, right=.985, top=.88, bottom=.17); save(f, 'tab_21_2.png')
 
 def tab_12_1():
-    R = rows('12.1'); n = len(R); f, (a,) = frame(n + .4, 2.4, left=.42, top=.97, bottom=.2)
-    a.axvline(0, color='k', lw=.8, zorder=1)
+    R = rows('12.1'); n = len(R); f, (a,) = frame(n + .5, 2.6, left=.42, right=.97, top=.97, bottom=.2); a.xaxis.grid(False); a.axvline(0, color='k', lw=.8, zorder=3)
     for k, r in enumerate(R):
-        y = n - 1 - k; s = num(r[5]); lo, hi = interval(r[6]); col = MA if s > 0 else 'k'
-        a.plot([lo, hi], [y, y], color=col, lw=1.5, zorder=2); a.plot(s, y, 'o', color=col, ms=6.5, zorder=3)
-    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(-.16, .14)
-    a.text(-.155, n - .45, 'a rise in debt fades', fontsize=9, va='bottom'); a.text(.135, n - .45, 'a rise in debt grows', fontsize=9, va='bottom', ha='right', color=MA)
-    a.set_xlabel('Shortfall of the correction, equation (12.5)'); save(f, 'tab_12_1.png')
+        y = n - 1 - k; s = num(r[5]); lo, hi = interval(r[6]); col = MA if s > 0 else '#6e6e6e'
+        a.barh(y, s, height=.58, color=col, zorder=2); a.plot([lo, hi], [y, y], color='k', lw=.9, zorder=4)
+    names(a, [r[0] for r in R], fs=9.2); a.set_xlim(-.16, .14); a.set_xticks([-.15, -.10, -.05, 0, .05, .10])
+    a.text(-.155, n - .35, '\u2190 a rise in debt fades', fontsize=9.5, va='bottom', color='#444444'); a.text(.135, n - .35, 'a rise in debt grows \u2192', fontsize=9.5, va='bottom', ha='right', color=MA)
+    a.set_xlabel('Shortfall of the correction, with its 95 percent band'); save(f, 'tab_12_1.png')
 
 def tab_8_2():
     R = rows('8.2'); n = len(R); f, (a,) = frame(n, 2.4, left=.40, top=.86, bottom=.2)
@@ -248,21 +237,12 @@ def fig_10_1():
     a.legend(loc='upper center', ncol=2, fontsize=9, handletextpad=.3, bbox_to_anchor=(.45, 1.19)); save(f, 'fig_10_1.png')
 
 def fig_23_1():
-    f = plt.figure(figsize=(6.5, 3.5)); a = f.add_axes([.03, .05, .50, .80]); b = f.add_axes([.60, .30, .37, .42])
-    xs = [i % 100 for i in range(10000)]; ys = [99 - i // 100 for i in range(10000)]
-    kind = ['hit'] * 9 + ['miss'] + ['false'] * 200 + ['quiet'] * 9790
-    for kd, col, sz in (('quiet', '#c9c9c9', .55), ('false', 'k', 2.2), ('hit', MA, 5.0), ('miss', MA, 5.0)):
-        x = [xs[i] for i in range(10000) if kind[i] == kd]; y = [ys[i] for i in range(10000) if kind[i] == kd]
-        a.scatter(x, y, s=sz, marker='s', facecolors=('w' if kd == 'miss' else col), edgecolors=col, linewidths=(.7 if kd == 'miss' else 0), zorder=3 if kd != 'quiet' else 1)
-    a.set_xlim(-1.5, 100.5); a.set_ylim(-1.5, 101); a.set_aspect('equal'); a.axis('off')
-    a.set_title('10,000 nights, one square each', fontsize=10, loc='left', pad=22)
-    a.text(0, 101.6, '10 with the event: the signal sounds on 9', fontsize=9, color=MA, va='bottom'); 
-    a.annotate('200 quiet nights on which it sounds', xy=(60, 97.5), xytext=(34, 88), fontsize=9, va='center', arrowprops=dict(arrowstyle='-', lw=.6, color='k'), bbox=dict(fc='w', ec='none', pad=1.5))
-    a.text(50, 45, '9,790 quiet nights, no signal', fontsize=9.5, ha='center', va='center', color=GR, bbox=dict(fc='w', ec='none', pad=2.5))
-    k2 = ['hit'] * 9 + ['false'] * 200
-    for i, kd in enumerate(k2): b.scatter(i % 19, 10 - i // 19, s=26, marker='s', color=MA if kd == 'hit' else 'k', linewidths=0)
-    b.set_xlim(-.8, 18.8); b.set_ylim(-.8, 10.8); b.set_aspect('equal'); b.axis('off'); b.set_title('The 209 nights on which\nthe signal sounds', fontsize=10, loc='left', linespacing=.95)
-    f.text(.60, .20, '9 are real: about 1 alarm in 23.', fontsize=9.8, color=MA); f.text(.60, .135, '200 are false.', fontsize=9.8); save(f, 'fig_23_1.png')
+    f = plt.figure(figsize=(6.5, 2.9)); b = f.add_axes([.03, .05, .52, .78]); k2 = ['hit'] * 9 + ['false'] * 200
+    for i, kd in enumerate(k2): b.add_patch(plt.Rectangle((i % 19 + .12, 10 - i // 19 + .12), .76, .76, fc=MA if kd == 'hit' else '#2b2b2b', ec='none'))
+    b.set_xlim(0, 19); b.set_ylim(0, 11.2); b.set_aspect('equal'); b.axis('off'); b.set_title('Each square is one night on which the signal sounded: 209', fontsize=10, loc='left')
+    f.text(.60, .70, '9', fontsize=30, color=MA, fontweight='bold', va='center'); f.text(.665, .70, 'were real.', fontsize=12, color=MA, va='center')
+    f.text(.60, .47, '200', fontsize=30, color='#2b2b2b', fontweight='bold', va='center'); f.text(.765, .47, 'were false.', fontsize=12, va='center')
+    f.text(.60, .21, 'The signal caught 9 of the 10 events,\nand 22 alarms in 23 were still false.', fontsize=10, va='center', linespacing=1.25); save(f, 'fig_23_1.png')
 
 def fig_25_1():
     f = plt.figure(figsize=(6.5, 3.3)); a = f.add_axes([.04, .60, .93, .29]); b = f.add_axes([.04, .10, .93, .29])

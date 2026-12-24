@@ -1,0 +1,32 @@
+Figure 25.2 | K = 0.5 [0.0, 5.0, 7.5, 8.75, 9.375, 9.688, 9.844, 9.922, 9.961]
+Figure 25.2 | K = 1 [0.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+Figure 25.2 | K = 1.5 [0.0, 15.0, 7.5, 11.25, 9.375, 10.312, 9.844, 10.078, 9.961]
+Figure 25.2 | K = 2 [0.0, 20.0, 0.0, 20.0, 0.0, 20.0, 0.0, 20.0, 0.0]
+Figure 25.2 | K = 1, report one period old [0.0, 10.0, 20.0, 20.0, 10.0, 0.0, 0.0, 10.0, 20.0, 20.0, 10.0, 0.0, 0.0]
+Figure 18.2 | Rule of law high, Trust high (0.0, 80)
+Figure 18.2 | Rule of law high, Trust low (3.4, 58)
+Figure 18.2 | Rule of law low, Trust high (6.8, 59)
+Figure 18.2 | Rule of law low, Trust low (6.3, 79)
+Figure 2.3 | Sampled too slowly, a fast swing looks like a slow one. | Gray: the true signal, 2.0 hertz. Dots: readings taken 2.5 times a second. Dashed: the 0.5 hertz swing that the readings show.
+Figure 2.4 | With a short delay the loop settles. With a long one the swing grows. | Frequency after a step in load. Solid: a delay of 11 intervals. Dashed: 17 intervals. The limit is 15.
+Figure 2.5 | With a short step, all three rules follow the response. With a long step, only the exact rule does. | Solid line: the true response. Marks: what each rule computes, step by step. A: a short step. B: a step five times as long.
+Figure 2.6 | The rule used to compute can show a failure that the model does not predict. | Rotor angle after a fault. Solid: the reference. Circles: Runge-Kutta. Dashed: forward Euler, which leaves the plot. Dotted: backward Euler.
+Figure 8.2 | Close to a loop gain of 1, a first loss is multiplied many times and takes far longer to settle. | A: the final loss for each unit of first loss, 1.67 at a gain of 0.4 and 10 at 0.9. B: the loss over time at three gains.
+Figure 8.3 | Seen late, the same two people settle more slowly, or swing between love and hate without end. | Small multiples: one chart drawn four times. Solid: Romeo. Dashed: Juliet. Left panels: each sees the other soon. Right panels: each sees the other late.
+Figure 8.4 | With a third person the pair keeps swinging, and two starts 0.001 apart separate. | A: Romeo’s feeling over time. Gray: the pair alone. Solid and dashed: with Julio, from two starts 0.001 apart. B: the smaller the error in the first reading, the longer the two runs stay together.
+Figure 9.2 | Half of the kidney’s capacity can be gone while the blood test stays in the normal range. | Curve: serum creatinine against the filtration rate. Shaded: the normal range of the test. A schematic.
+Figure 9.3 | A rule that waits for the reading to cross the limit acts too late. A rule that forecasts acts in time. | Black: blood glucose. Maroon: the sensor reading, ten minutes behind. Arrows: the fifteen minutes a response takes.
+Figure 11.2 | Lake Mead has fallen through two of its three shortage levels. | End-of-month elevation. Dashed: the three shortage levels. Maroon lines: the limit for power and the lowest outlet.
+Figure 12.2 | In April 2020 the oil storage at Cushing was filling by 4.8 million barrels a week, with room for 16.3 million. | Line: crude oil in storage. Dashed: working capacity. Dotted: the day the May contract expired.
+Figure 12.3 | The budget’s response to debt moved from +0.28 to −0.06 as the window took in 2009 to 2012. | Each point: one 25-year window, placed at its last year. Above zero: budgets tightened as debt rose. Band: the response now required.
+Figure 16.2 | Disconnections more than doubled from 2023 to 2025, and the past-due balance stayed above its earlier high. | A: homes disconnected for nonpayment in each year. B: the highest month of past-due balances in each year. Dashed: the earlier level.
+Figure 16.4 | A correction made from old information can make a gap swing wider, and some decisions set output back first. | A: the gap over time; the black line settles and the maroon line grows. B: output after a decision, a schematic without scale.
+Figure 17.4 | Each loop of the model stays quiet on one side of its condition and runs away on the other. | Small multiples. Panels a to d: solid, the quiet side; dashed, the other side; shading, the range of most plays. Panels e and f: the share of plays that fail.
+Figure 19.3 | Before 1914 the arms budgets stayed on Richardson’s line, and the computed chance of war rose for three pairs three to six years ahead. | A: the yearly increase in four arms budgets against their total. B: the chance of war within five years for four pairs. Britain and Russia were allies.
+Figure 19.4 | A reading every quarter of an hour missed the peak of the day: 2.988 kilowatts kept, 5.560 recorded. | Gray line: the power recorded every minute. Dots: the 96 readings that a quarter-hour record would keep.
+Figure 19.5 | Two years end at the same 2 percent. One took its risk before July, the other after. | Each line: the chance that a conflict has begun by that date. A yearly record keeps only the last point.
+Figure 21.5 | With half the inertia, the same reserve comes too late to hold the frequency above 59.4 hertz. | Solid: an inertia constant of 4 seconds. Dashed: 2 seconds. Maroon: no response. Black: governors and fast reserve. A hypothetical event.
+Figure 21.7 | At the computed time, the chance that the margin is already gone is above one half. | A: that chance against time, for three mixes of steady loss and chance. B: the chance of being too late against the time allowed for the response.
+Figure 22.4 | The pipe equation puts the station below its 100-pound minimum at 10:00. The record at 10:00 was 97.7. | Upper panel: pressure at three points, with the computed station pressure dotted. Lower panel: the flow.
+Figure 22.5 | The plant reaches its limit after 1 hour 37 minutes. Treating the pipe as one tank gives 5 hours 20 minutes. | A: pressure along the pipe before the loss and at the limit; shaded, gas still in the pipe and out of reach. B: pressure at the plant.
+Figure 23.2 | A shared trench makes the double outage 100 times as likely. A model that leaves it out stays on the lower line. | Each mark: the share of time both feeders are down, as estimated from that many runs. Open mark: no failure seen. On both scales each step is ten times the one before.

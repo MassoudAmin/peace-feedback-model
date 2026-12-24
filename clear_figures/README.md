@@ -1,6 +1,6 @@
 # Clear figures
 
-Code and data for the charts added to *The Coupled World* by S. Massoud Amin in the manuscript of December 23, 2026 (version 55), and for six earlier figures redrawn in the same way.
+Code and data for the charts added to *The Coupled World* by S. Massoud Amin in the manuscript of December 23, 2026 (version 56), for eight earlier figures redrawn in the same way, and for the two lines set above twenty-three older charts.
 
 ## The rule
 
@@ -11,26 +11,41 @@ A reader should get the point of a chart in a few seconds, before reading the te
 
 Three habits follow from the same aim.
 
-- Numbers that a reader compares sit on one shared scale, as dots or bars. The eye reads position on a common scale more accurately than it reads a column of digits.
+- A common kind of chart comes first: a bar chart, a line chart, a table with shaded cells. A less common kind is used only where it shows the point better, and then the gray line gives the kind by its usual term.
+- Numbers that a reader compares sit on one shared scale. The eye reads position and length on a common scale more accurately than it reads a column of digits.
 - Each chart shows what the number is compared with: zero, a coin toss, the limit, or the other group.
 - Marks differ in shape as well as in color, so the charts still read when printed in black and white.
 
 The table stays in the book under its chart. The chart gives the point, and the table gives the numbers.
 
-## What the kinds of chart are called
+## The kinds of chart, and who first drew each
 
-| Kind | What it shows | Used for |
-|---|---|---|
-| Dot plot | One number for each row, as a dot on a shared scale | Tables 18.1, 18.2, 19.1, 19.5, 20.4, 21.2; Figure 19.2 |
-| Dot plot with an interval (forest plot) | A number and the range that chance alone could give | Tables 12.1, 19.3, 19.4 |
-| Range bar with a marker | A span of scores and one score set apart | Table 19.2 |
-| Bar chart | Sizes side by side | Tables 8.2, 18.5; Figure 26.2 |
-| Line chart | How a quantity changes along an ordered scale | Table 19.6 |
-| Scatter plot | Two measures for each case, one dot each | Figures 12.4, 18.1 |
-| Timeline | What happened, in order | Figures 17.5, 25.1 |
-| Clock chart | How fast two things moved, on one logarithmic scale of time | Table 26.1; Figure 10.1 |
-| Icon array | A count shown as that many squares | Figure 23.1 |
-| Scorecard | Each item placed under the strongest evidence for it | Figure 20.1 |
+This is Table I.2 of the book, with the charts of this folder in the last column. A dash marks a form too old or too widely shared to credit to one person.
+
+| Kind | What it shows | First drawn by | Used here for |
+|---|---|---|---|
+| Line chart | A line joins the values of one thing from left to right, most often through time. A line that climbs is a number that grows. | William Playfair, 1786 | Table 19.6 |
+| Bar chart | One bar for each thing. A longer bar is a larger number, so the eye compares lengths. | William Playfair, 1786 | Tables 8.2, 18.1, 18.2, 18.5, 19.1, 19.2, 19.4, 19.5, 21.2; Figures 18.2, 26.2, Concl.1 |
+| Bars on two sides of zero | A line in the middle marks zero. Bars on one side are gains, and bars on the other side are losses. | A form of the bar chart | Tables 12.1, 19.3 |
+| Scatter plot | Each dot is one case, placed by two numbers: one read across and one read up. If the dots rise toward the right, the two numbers go together. | John Herschel, 1833 | Figures 12.4, 18.1 |
+| Dot chart | A dot on a line in place of a bar, with one row for each thing. It serves where the scale does not start at zero and a bar would mislead. | William Cleveland, 1984 | Table 26.1; Figure 19.2 |
+| Heat map | A table with a shade in each cell. A darker cell is a larger number, so the pattern shows before any number is read. | Toussaint Loua, 1873 | Table 20.4 |
+| Count picture | One small square for each case. The eye counts squares in place of reading a percent. | Otto Neurath and colleagues, Vienna, 1925 to 1934 | Figure 23.1 |
+| Small multiples | One small chart drawn several times side by side, with one thing changed from each to the next. | The term is Edward Tufte's, 1983 | Figure 25.2 |
+| Timeline | Events set along a line of time in the order they happened. A bar on the line shows how long something lasted. | Joseph Priestley, 1765 | Figures 17.5, 25.1 |
+| Ten-times scale (logarithmic scale) | Each step along the axis is ten times the step before, so a second and a year fit on one line. Equal distances are equal multiples. | — | Table 26.1; Figures 10.1, 18.1 |
+| Range line or band | A thin line through a mark shows how far the number could move by chance. A range that crosses zero means the gain could be chance. | — | Tables 12.1, 19.3, 19.4; Figure 19.2 |
+| Scorecard | Each item is placed under the strongest evidence found for it, and a bottom row counts the items in each column. | — | Figure 20.1 |
+
+Sources for the credits:
+
+- M. Friendly and H. Wainer, *A History of Data Visualization and Graphic Communication*, Harvard University Press, 2021: the line chart, the bar chart, and the timeline.
+- M. Friendly and D. Denis, "The Early Origins and Development of the Scatterplot," *Journal of the History of the Behavioral Sciences* 41 (2): 103-130, 2005. https://doi.org/10.1002/jhbs.20078
+- L. Wilkinson and M. Friendly, "The History of the Cluster Heat Map," *The American Statistician* 63 (2): 179-184, 2009. https://doi.org/10.1198/tas.2009.0033
+- W. S. Cleveland, "Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging," *The American Statistician* 38 (4): 270-280, 1984. https://doi.org/10.1080/00031305.1984.10483224
+- O. Neurath, *International Picture Language: The First Rules of Isotype*, Kegan Paul, London, 1936: one symbol stands for a fixed count.
+- G. Gigerenzer and U. Hoffrage, "How to Improve Bayesian Reasoning without Instruction: Frequency Formats," *Psychological Review* 102 (4): 684-704, 1995: people work out a chance far more often from counts of cases than from probabilities.
+- E. R. Tufte, *The Visual Display of Quantitative Information*, Graphics Press, 1983: small multiples.
 
 ## Start here
 
@@ -53,8 +68,10 @@ That draws every chart into `fig/` and compares what the scripts print with the 
 | Figure 19.2 | `redrawn_figures.py` | `../outputs/estimator_ranking_realtime_dyadic_output.txt` |
 | Figures 17.5, 20.1, and 26.2 | `redrawn_figures.py` | In the script, as in the folders that first drew them |
 | Figure 12.4 | `redrawn_figures.py` | `../debt_interest_loop/out/cases.csv`, which `eighteen_countries.py` in that folder writes after its one download |
+| Figures 18.2 and 25.2 | `older_charts.py` | In the script: the four shares of Table 18.4, and equation (25.4) of the book |
+| The two lines above Figures 2.3 to 2.6, 8.2 to 8.4, 9.2, 9.3, 11.2, 12.2, 12.3, 16.2, 16.4, 17.4, 19.3 to 19.5, 21.5, 21.7, 22.4, 22.5, and 23.2 | `older_charts.py` | `HEADS` in the script holds the lines. The pictures are in the book. |
 
-`clear.py` holds the one function that writes the two lines above a chart. The margin map, Figure 21.8, is drawn in `../margin_map`.
+`clear.py` holds the one function that writes the two lines above a chart. In `older_charts.py`, `band()` sets the same two lines above a picture that is already drawn: put a copy of the picture in a folder `book_pictures/`, with the file name `fig_<chapter>_<number>.png`, and run the script. The margin map, Figure 21.8, is drawn in `../margin_map`.
 
 Figure 12.4 is drawn only when `cases.csv` is present, and its picture is not kept in `fig/`, because the underlying record has its own license (`../debt_interest_loop/CREDITS.md`).
 
@@ -64,6 +81,8 @@ Figure 12.4 is drawn only when `cases.csv` is present, and its picture is not ke
 - The twenty rows of the clock chart for Table 26.1 use only the times that table gives. A dot is a stated time. A bar spans the unit when the table gives only a unit, such as "hours". Where the table gives no time for the correction, the chart prints the table's own words.
 - Figure 23.1 uses round numbers chosen for teaching: an event on 10 of 10,000 nights, and a signal that sounds on 9 of those and on 200 quiet nights.
 - The bar lengths in Figure Concl.1 are for illustration.
+- Figure 25.2 is computed from equation (25.4): with the report current, the results are 5, 7.5, 8.75 for K = 0.5, a swing between 0 and 20 for K = 2, and with the report one period old and K = 1 the cycle 10, 20, 20, 10, 0, 0. The script stops if any of these differs.
+- Each line set above an older chart repeats a number or a statement that the figure or its caption already gives.
 
 ## Earlier drawings
 
@@ -71,11 +90,12 @@ Figures 17.5, 20.1, and 26.2 were first drawn in `../romeo_and_juliet_examples` 
 
 ## Tested
 
-December 23, 2026. This repository was cloned into an empty folder and a new environment was made with `pip install -r requirements.txt`: Python 3.13.18, numpy 2.5.5, matplotlib 3.11.2, pandas 3.1.2, and scipy 1.18.1, on Linux with two processor cores.
+December 23, 2026. This repository was cloned into an empty folder and a new environment was made with `pip install -r requirements.txt`: Python 3.13.18, numpy 2.5.5, matplotlib 3.11.2, pandas 3.1.2, scipy 1.18.1, and pillow 13.0.0, on Linux with two processor cores.
 
-- `charts_of_tables.py` and `redrawn_figures.py` printed the same numbers as the recorded output.
-- All 23 pictures were drawn again, and every point of each matched the file in `fig/`. Those files are the ones set in the manuscript. The lettering is in Liberation Serif when the machine has that typeface.
+- `charts_of_tables.py`, `redrawn_figures.py`, and `older_charts.py` printed the same numbers as the recorded output.
+- All 25 pictures were drawn again, and every point of each matched the file in `fig/`. Those files are the ones set in the manuscript. The lettering is in Liberation Serif when the machine has that typeface.
 - Figure 12.4 was drawn separately with `cases.csv` in place: 216 cases, with average rises of 10.0 and 8.4 points.
+- `band()` was run on the 23 older pictures of the manuscript, and each headed picture matched the one set in the book.
 
 ## Workshops and consulting
 

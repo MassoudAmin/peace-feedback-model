@@ -27,7 +27,7 @@ def fig_18_1():
     a.set_yticks(range(0, 6)); a.set_yticklabels(['none', '10', '100', '1,000', '10,000', '100,000']); a.set_ylim(-.25, 5.5); a.set_xlim(0, 68)
     a.set_xlabel('People who say most people can be trusted, percent'); a.set_ylabel('Battle deaths in the worst year')
     a.yaxis.grid(True, color='#e6e6e6', lw=.6); a.set_axisbelow(True); f.subplots_adjust(left=.13, right=.985, top=.97, bottom=.15)
-    header(f, 'Where people trust one another more, battle deaths were lower, with exceptions.', 'Each dot is one of 62 countries. Farther right: more trust. Higher: more battle deaths in its worst year, 2020 to 2024.\nEach step up is ten times more.')
+    header(f, 'Where people trust one another more, battle deaths were lower, with exceptions.', 'A scatter plot: each dot is one of 62 countries. Farther right: more trust.\nHigher: more battle deaths in its worst year, 2020 to 2024. Each step up is ten times more.')
     save(f, 'fig_18_1.png'); print(f'18.1: n {len(m)}, Spearman {r.correlation:.2f}, p {r.pvalue:.2f}; above 32 percent trust: {len(hi)} countries, highest peak {top:.0f}')
 
 def fig_19_2():
@@ -47,7 +47,7 @@ def fig_19_2():
     best = rows[0][2]; simp = max(r[2] for r in rows if r[1].startswith('Logistic regression'))
     a.set_xlim(.65, .96); a.set_ylim(.3, 20.7); a.set_yticks([]); a.spines['left'].set_visible(False); a.xaxis.grid(True, color='#e6e6e6', lw=.6); a.set_axisbelow(True); a.set_xticks([.65, .70, .75, .80, .85, .90])
     a.set_xlabel('Ranking score: 0.5 is a coin toss, 1 is perfect'); f.subplots_adjust(left=.43, right=.985, top=.985, bottom=.115)
-    header(f, f'Twenty methods on one test: a simple model comes within {best - simp:.2f} of the best.', 'Circle: the average score over four test periods. Line: from its worst period to its best. Farther right is better.\nMaroon: the three simple models. Black: sixteen state estimators and their ensemble.')
+    header(f, f'Twenty methods on one test: a simple model comes within {best - simp:.2f} of the best.', 'A dot chart. Circle: the average score over four test periods. Line: from its worst period to its best.\nFarther right is better. Maroon: the three simple models. Black: sixteen state estimators and their ensemble.')
     save(f, 'fig_19_2.png'); print('19.2: best', best, 'best simple', simp)
 
 def fig_20_1():
@@ -109,7 +109,7 @@ def fig_12_4():
     a.text(-.365, 84, 'The correction was enough', fontsize=10, fontweight='bold', va='top'); a.text(.365, 84, 'The correction fell short', fontsize=10, fontweight='bold', va='top', ha='right', color=MA)
     a.text(-.365, -57, 'maroon dots: the United States', fontsize=9, color=MA, va='bottom')
     a.set_xlim(-.38, .38); a.set_ylim(-62, 88); a.set_xlabel('Shortfall of the correction over the previous 20 years'); a.set_ylabel('Change in debt over the next 10 years,\npoints of GDP'); f.subplots_adjust(left=.12, right=.985, top=.975, bottom=.14)
-    header(f, 'Over twenty years, a shortfall did not tell which debts would rise.', f'Each circle is one country and starting year, {len(e)} in all. The two heavy lines are the averages on each side, and they are close.'); save(f, 'fig_12_4.png')
+    header(f, 'Over twenty years, a shortfall did not tell which debts would rise.', f'A scatter plot: each circle is one country and starting year, {len(e)} in all.\nThe two heavy lines are the averages on each side, and they are close.'); save(f, 'fig_12_4.png')
     print(f'12.4: cases {len(e)}, average change with a shortfall {up:.1f}, without {dn:.1f}, share with a shortfall {100*(e.shortfall>0).mean():.0f}%')
 
 if __name__ == '__main__':

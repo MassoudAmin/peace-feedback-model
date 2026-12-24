@@ -1,4 +1,4 @@
-"""Figures 19.3, 19.4, 19.5, 20.1, 21.8, 22.4, 22.5, and 26.2, written to run/fig/. The figures as printed in the book are in fig/. Run pipe_reserve.py and arms/five_years.py first; they write the two files read here."""
+"""Figures 19.3, 19.4, 19.5, 20.1, 21.8, 22.4, 22.5, and 26.3, written to run/fig/. The figures as printed in the book are in fig/. Run pipe_reserve.py and arms/five_years.py first; they write the two files read here."""
 import os; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 os.makedirs('run/fig',exist_ok=True)
@@ -61,7 +61,7 @@ for (i,j),c,ls,l,(tx,ty) in (((300,345),MA,'-','Austria-Hungary\nand Serbia',(19
 b.set_xlim(1900,1913.3); b.set_ylim(0,14.5); b.legend(frameon=False,loc='upper left',fontsize=9.5,handlelength=1.5,borderpad=0,labelspacing=.25); b.set_yticks([0,2,4,6,8,10]); b.set_xticks([1900,1904,1908,1912]); b.set_xlabel('End of the year'); b.set_ylabel('Chance of war in five years, %'); b.set_title('B',loc='left',fontweight='bold',fontsize=11)
 f.tight_layout(pad=.4,w_pad=1.4); f.savefig('run/fig/fig_19_3.png',dpi=300); plt.close(f); print('fit through 1912: slope',k,'1913 computed',s13)
 
-# 26.2: the share of the time to the limit that had passed before anyone saw the trouble (Table 26.4)
+# 26.3 (the picture file keeps the name fig_26_2.png): the share of the time to the limit that had passed before anyone saw the trouble (Table 26.4)
 C=[('Ohio, August 14, 2003','112 minutes',81),('Aquidneck Island, January 21, 2019','5 hours 15 minutes',70),('A person on insulin, worked example','15 minutes',67),('A new armed conflict, read from monthly deaths','the six months before it',100),('Maersk, June 2017','hours',100),
    ('Texas, February 15, 2021','9 minutes',0),('Silicon Valley Bank, March 2023','one day',0),('Heathrow, March 2025','6 years 8 months',0)]
 f,a=plt.subplots(figsize=(6.5,3.35)); Y=[8.3,7.3,6.3,5.3,4.3,2.4,1.4,0.4]

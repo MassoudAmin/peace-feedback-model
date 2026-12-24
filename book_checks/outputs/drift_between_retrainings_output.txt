@@ -1,0 +1,10 @@
+Proposition 13.1, checked on random loops
+   sets of numbers drawn: 20000; each set is run twice for each part whose condition it meets
+   part (a), data that contain the ideal path: 27410 runs, 0 above the bound, largest error over bound 1.0000
+   part (b), data from the loop itself: 17488 runs, 0 above the bound, largest error over bound 0.9918
+   all runs: 44898; above either bound: 0
+
+The example of the chapter: gamma = 2, kappa = 0.3, eps = 0.05
+   without drift, bound on the error (Theorem 13.1): 0.125
+   drift 0.002 an instant, a fitting every 10 instants: bound on the error 0.175, worst case reached 0.170; bound on the drift of the state 0.350, worst case 0.340
+   drift 0.002 an instant, a fitting every  5 instants: bound on the error 0.150, worst case reached 0.145; bound on the drift of the state 0.300, worst case 0.290

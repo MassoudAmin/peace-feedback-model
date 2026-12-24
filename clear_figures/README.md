@@ -25,7 +25,7 @@ This is Table I.2 of the book, with the charts of this folder in the last column
 | Kind | What it shows | First drawn by | Used here for |
 |---|---|---|---|
 | Line chart | A line follows one quantity from left to right, most often through time. Where the line climbs, the quantity is growing. | William Playfair, 1786 | Table 19.6 |
-| Bar chart | One bar for each item. A longer bar is a larger number. | William Playfair, 1786 | Tables 8.2, 18.1, 18.2, 18.5, 19.1, 19.2, 19.4, 19.5, 21.2; Figures 18.2, 26.2, Concl.1 |
+| Bar chart | One bar for each item. A longer bar is a larger number. | William Playfair, 1786 | Tables 8.2, 18.1, 18.2, 18.5, 19.1, 19.2, 19.4, 19.5, 21.2; Figures 18.2, 26.3, Concl.1 |
 | Bars on two sides of zero | A line in the middle marks zero. Bars on one side are gains, and bars on the other side are losses. | A form of the bar chart | Tables 12.1, 19.3 |
 | Scatter plot | Each dot is one case, placed by two numbers: one read across and one read up. If the dots rise toward the right, the two numbers go together. | John Herschel, 1833 | Figures 12.4, 18.1 |
 | Dot chart | One row for each item, with a dot where a bar would end. It is used when the scale does not start at zero, where the length of a bar would mislead. | William Cleveland, 1984 | Table 26.1; Figure 19.2 |
@@ -66,7 +66,7 @@ That draws every chart into `fig/` and compares what the scripts print with the 
 | Figures 10.1, 23.1, 25.1, and Concl.1 | `charts_of_tables.py` | In the script, from the text of the chapters |
 | Figure 18.1 | `redrawn_figures.py` | `../panels/wvs7_country_measures_weighted.csv`, `../panels/panel.csv` |
 | Figure 19.2 | `redrawn_figures.py` | `../outputs/estimator_ranking_realtime_dyadic_output.txt` |
-| Figures 17.5, 20.1, and 26.2 | `redrawn_figures.py` | In the script, as in the folders that first drew them |
+| Figures 17.5, 20.1, and 26.3 | `redrawn_figures.py` | In the script, as in the folders that first drew them |
 | Figure 12.4 | `redrawn_figures.py` | `../debt_interest_loop/out/cases.csv`, which `eighteen_countries.py` in that folder writes after its one download |
 | Figures 18.2 and 25.2 | `older_charts.py` | In the script: the four shares of Table 18.4, and equation (25.4) of the book |
 | The two lines above Figures 2.3 to 2.6, 8.2 to 8.4, 9.2, 9.3, 11.2, 12.2, 12.3, 16.2, 16.4, 17.4, 19.3 to 19.5, 21.5, 21.8, 22.4, 22.5, and 23.2 | `older_charts.py` | `HEADS` in the script holds the lines. The pictures are in the book. |
@@ -86,7 +86,7 @@ Figure 12.4 is drawn only when `cases.csv` is present, and its picture is not ke
 
 ## Earlier drawings
 
-Figures 17.5, 20.1, and 26.2 were first drawn in `../romeo_and_juliet_examples` and `../what_a_record_cannot_show`, Figure 19.2 in `../book_checks`, and Figure 12.4 in `../debt_interest_loop`. Those scripts and pictures are kept as they were. They show the same numbers without the two lines above the picture.
+Figures 17.5, 20.1, and 26.3 were first drawn in `../romeo_and_juliet_examples` and `../what_a_record_cannot_show`, Figure 19.2 in `../book_checks`, and Figure 12.4 in `../debt_interest_loop`. Those scripts and pictures are kept as they were. They show the same numbers without the two lines above the picture.
 
 ## Tested
 

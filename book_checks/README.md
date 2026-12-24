@@ -255,3 +255,14 @@ Each row was checked twice: the value against the text of the book as it stood o
 | Chs. 4, 5, 6, 7, 9, 10, 11, 12, 13, 16, 20, 21, 22, 24 | The sentences that read each case on Figure I.4 | twelve minutes (1965); ten days (Maersk); about 24 minutes (ground stop); 4 minutes 23 seconds of nine (Texas); thirteen hours (Bellevue); eight days, four days (Ch. 10); nine months, a year (Ch. 11); one day, third day (Ch. 12); seventy-eight minutes, 8.5 million machines (Ch. 13); five to six months (Sri Lanka); eleven and thirteen of nineteen (Ch. 20); eighty seconds (Iberia); ten to twelve hours (Heathrow); thirty-four hours (Ch. 24) | Each restates a time or count given with its source in the same chapter. No script. |
 
 Years, clock times of the cited events, chapter and equation numbers, and the worked arithmetic printed in the text (such as 15 − 10 − 15 = −10) are left out of both tables.
+
+## Added December 24, 2026
+
+`code/drift_between_retrainings.py` belongs to Proposition 13.1 of the manuscript of December 24, 2026 (Chapter 13; the proof is in Appendix A). It needs no data and runs in about five seconds. It is not counted in the totals given above, which describe this folder as it stood on December 18.
+
+| Where in the book | What | Value | Script | Recorded output |
+|---|---|---|---|---|
+| Ch. 13, Proposition 13.1; App. A | Random loops, parts (a) and (b): runs above the bound | none in 44,898 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
+| Ch. 13 | Example with γ = 2, κ = 0.3, ε = 0.05: bound without drift | 0.125 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
+| Ch. 13 | The same example with a drift of 0.002 an instant and a fitting every ten instants: bound; worst case | 0.175; 0.170 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
+| Ch. 13 | The same with a fitting every five instants: bound | 0.15 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |

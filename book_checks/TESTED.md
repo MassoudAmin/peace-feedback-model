@@ -155,3 +155,7 @@ In the first part of this bundle one line was changed: line 51 of `outputs/arms_
 ## After the border list was corrected (December 18, 2026)
 
 Eight pairs were removed from `panels/borders.csv` (last section of the main `README.md`). The two scripts here that read the list, `lead_time_and_neighbors.py` and `neighbors_check.py`, were run again in the same environment, and their recorded outputs and `lead_time_and_neighbors.json` are the new ones. No other script in this folder reads the list, and their outputs are unchanged.
+
+## Added December 24, 2026
+
+`code/drift_between_retrainings.py` was run twice from the repository root with Python 3.13.18. It uses the standard library only. Both runs gave `outputs/drift_between_retrainings_output.txt` line for line. The four values it supplies to the book were compared by hand with the text of Chapter 13 and Appendix A as it stood on December 24, 2026. Nothing else in this folder was run again.

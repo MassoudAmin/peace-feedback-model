@@ -4,10 +4,10 @@ This file fixes the state of the repository that goes with S. Massoud Amin, *The
 
 ## The exact state
 
-- Tag: `book-2026-12-29`.
-- To get it: `git clone https://github.com/MassoudAmin/peace-feedback-model` and then `git checkout book-2026-12-29`, or download https://github.com/MassoudAmin/peace-feedback-model/archive/refs/tags/book-2026-12-29.zip.
-- The tag marks the commit that adds this file, `CHECKSUMS.sha256`, and `requirements-2026-12-29.txt`. The scripts, panels, and recorded outputs are those of commit `7fb9cf5` (December 29, 2026). Nothing in them changed.
-- `CHECKSUMS.sha256` has the SHA-256 value of each of the 447 files at commit `7fb9cf5`. From the top folder, `sha256sum -c CHECKSUMS.sha256` checks a copy against it.
+- Branch: `book-2026-12-29`. It stays at this state; later work goes on `main`.
+- To get it: `git clone https://github.com/MassoudAmin/peace-feedback-model` and then `git checkout book-2026-12-29`, or download https://github.com/MassoudAmin/peace-feedback-model/archive/refs/heads/book-2026-12-29.zip.
+- The scripts, panels, and recorded outputs on that branch are those of commit `7fb9cf5` (December 29, 2026). The commits after it add this record and notes in `README.md`, and change no script or result.
+- `CHECKSUMS.sha256` has the SHA-256 value of each of the 446 files other than `README.md` and the three files of this record. From the top folder, `sha256sum -c CHECKSUMS.sha256` checks a copy against it.
 
 ## Software
 
@@ -42,4 +42,4 @@ Each script was run from the top folder of a fresh copy of the tracked files, an
 
 These reruns were made inside the project. Nobody outside it has yet rerun the package, and a rerun by someone else is the test that counts. The results of Chapters 17 to 20 are tests of forecasts on years kept out of the fitting. They are conditional frequencies, and none is a causal estimate. The peace model has not been validated as a simulator of the whole system (Chapter 20).
 
-This state has no DOI yet. An archive of the tag at Zenodo would give it one.
+This state has no release tag and no DOI yet. A release made from this branch on GitHub, archived at Zenodo, would give it both.

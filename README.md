@@ -14,7 +14,7 @@ This repository goes with S. Massoud Amin, *The Coupled World: How Failures Trav
 | 7, 8, 13, 15, 19, 22, 23, 25 | The checks behind the theorems and worked numbers | [`book_checks`](book_checks) | `python book_checks/code/loop_gain_interval.py` |
 | I, 5, 14, 18, 21, 26, Conclusion | Seven figures added on December 24, 2026: the routes through the book, the school battery, the monitor and the harm window, the scores by five-year block, the outage record, the map of the results, and the book on one page | [`figures_added_december_24`](figures_added_december_24) | `python figures_added_december_24/run_all.py` |
 
-To run the scripts: Python 3, then `pip install -r requirements.txt`. Run them from the top folder of this repository. The state that goes with the manuscript of December 29, 2026 has the tag `book-2026-12-29`; [`REPLICATION.md`](REPLICATION.md) records it.
+To run the scripts: Python 3, then `pip install -r requirements.txt`. Run them from the top folder of this repository. The state that goes with the manuscript of December 29, 2026 is the branch `book-2026-12-29`; [`REPLICATION.md`](REPLICATION.md) records it.
 
 The rest of this file is the guide to the peace model.
 
@@ -267,4 +267,4 @@ The final copy of the manuscript is dated December 29, 2026. It has the draft co
 
 Later the same day the manuscript was revised once more, with the same page count. Theorem 26.1 now states the assumption on admissible actions that its proof uses, and Theorem 8.3 states it in full. Chapter 26 says how the twenty cases of Table 26.1 were chosen, and Appendix B describes a test of the three conditions across sectors that includes near misses and systems that came through; nobody has run that test. The third column of Table 26.2 is now headed "Less developed, as I read the field." No script or result changed.
 
-**A fixed state for this manuscript.** The tag `book-2026-12-29` marks the state of this repository that goes with the December 29 manuscript. [`REPLICATION.md`](REPLICATION.md) gives the commit, the software versions, and the scripts that were run again on that date with their results; `CHECKSUMS.sha256` has a checksum for every file; `requirements-2026-12-29.txt` has the versions used. Nobody outside this project has yet rerun the package.
+**A fixed state for this manuscript.** The branch `book-2026-12-29` keeps the state of this repository that goes with the December 29 manuscript. [`REPLICATION.md`](REPLICATION.md) gives the commit, the software versions, and the scripts that were run again on that date with their results; `CHECKSUMS.sha256` has a checksum for every script, panel, and output; `requirements-2026-12-29.txt` has the versions used. Nobody outside this project has yet rerun the package.

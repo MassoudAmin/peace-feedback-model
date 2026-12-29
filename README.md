@@ -258,3 +258,5 @@ The manuscript of December 28, 2026 has 533 pages. Four things are new in it, an
 - Theorem 13.3 extends Theorem 13.1 to several loops whose learned models affect one another: `p6_network_gain.py`.
 
 Figure 26.1, the map of the results, now lists Proposition 7.3 and Theorem 13.3, and `figures_added_december_24/fig_26_1.py` draws it that way. The journal papers on these results have their own repository, `coupled-safety-theorems`.
+
+Theorem 13.1 is now called "a loop that stays close to its data" in the manuscript, because the theorem bounds the distance from the ideal path and the state can lie outside the data. Figure 26.1 and `figures_added_december_24/fig_26_1.py` carry the new name. Chapter 7 now states the certificate on the finer division as three marking steps, with its proof in Appendix A; `book_checks/code/p7_certificate.py` runs those steps.

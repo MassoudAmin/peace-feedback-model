@@ -140,7 +140,7 @@ Ee=dict(title='When losses add',chap='Chapters 8 and 26: cooperative systems',it
  builds='Zames (1966), small gain. Berman and Plemmons (1994), nonnegative matrices. Farina and Rinaldi (2000), positive systems. Angeli and Sontag (2003), cooperative systems. Witsenhausen (1968), separate information. Bertsekas and Rhodes (1971), target tubes.',
  opn='Open in the mathematics: 1, 3, 6, 9, 10.')
 Ff=dict(title='A learned model',chap='in the loop: Chapter 13',items=[
- ('Thm 13.1','a loop that stays inside its data',0),
+ ('Thm 13.1','a loop that stays close to its data',0),
  ('Thm 13.2','a local bound',0),
  ('Thm 13.3','several loops together',0),
  ('Prop 13.1','drift between retrainings',0)],

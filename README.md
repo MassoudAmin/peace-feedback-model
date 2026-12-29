@@ -260,3 +260,7 @@ The manuscript of December 28, 2026 has 533 pages. Four things are new in it, an
 Figure 26.1, the map of the results, now lists Proposition 7.3 and Theorem 13.3, and `figures_added_december_24/fig_26_1.py` draws it that way. The journal papers on these results have their own repository, `coupled-safety-theorems`.
 
 Theorem 13.1 is now called "a loop that stays close to its data" in the manuscript, because the theorem bounds the distance from the ideal path and the state can lie outside the data. Figure 26.1 and `figures_added_december_24/fig_26_1.py` carry the new name. Chapter 7 now states the certificate on the finer division as three marking steps, with its proof in Appendix A; `book_checks/code/p7_certificate.py` runs those steps.
+
+## Added December 29, 2026
+
+The final copy of the manuscript is dated December 29, 2026. It has the draft cover and a note on the cover in front, and 533 numbered pages. Chapters 7, 8, and 13 and Appendix A now credit earlier work by name: Sadraddini and Belta (2016, 2019), Meyer, Girard, and Witrant (2016), and Saoud and Arcak (2024) for the two halves of Theorem 8.3; Guo and his colleagues (2021a) for the direct-current case of Proposition 7.3; Saoud, Girard, and Fribourg (2021) for contracts; Birkhoff and Diaz (1956) and Desoer and Wu (1974) for Lemma A.7; and Dashkovskiy, Rüffer, and Wirth (2007) for the condition of Theorem 13.3. Figure 26.1 lists three of these, and `figures_added_december_24/fig_26_1.py` draws it that way. No script or result changed.

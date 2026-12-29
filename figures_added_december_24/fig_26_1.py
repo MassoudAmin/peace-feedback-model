@@ -94,13 +94,13 @@ C=dict(title='How long a reserve lasts',chap='Chapters 2, 5, and 22',items=[
  ('Lemma A.1','with Props A.4, A.5: the sampled loop',0)],
  builds='Himpe, Grundel, and Benner (2021), flow in a pipe. Ha (2026, forthcoming), the microgrid controller.',
  opn='Open: problem 2 of the fourteen.')
-ytop1=H-0.56
+ytop1=H-0.50
 hA=ytop1-box(xA,ytop1,w1,draw=False,**A); hB=ytop1-box(xB,ytop1,w2,draw=False,**B); hC=ytop1-box(xC,ytop1,w3,draw=False,**C)
 h1=max(hA,hB,hC)
 for x,w,b in [(xA,w1,A),(xB,w2,B),(xC,w3,C)]: box(x,ytop1,w,minh=h1,**b)
 ybot1=ytop1-h1
 # conditions band
-yb_top=ybot1-0.27; bh=0.86
+yb_top=ybot1-0.21; bh=0.86
 ax.add_patch(Rectangle((x1,yb_top-bh),W-0.06,bh,facecolor='#efe6e8',edgecolor=M,lw=1.1))
 ax.text(W/2,yb_top-0.15,'The three conditions, each necessary  (Proposition 15.2)',fontsize=9.6,fontweight='bold',ha='center',va='center',color='black')
 for x,w,s in [(xA,w1,'Sight and authority\nat the seam'),(xB,w2,'Correction before\npropagation'),(xC,w3,'Reserve outlasts\nrepair')]:
@@ -123,7 +123,7 @@ Dd=dict(title='Where a failure can travel',chap='Chapter 7: flows set by physics
  ('Prop 7.2','the certificate with probabilities',2),
  ('Thm 7.4','alternating current, lossless lines',0),
  ('Prop 7.3','blocks that share a node',0)],
- builds='Guo, Liang, Zocca, Low, and Wierman (2021a, 2021b), the tree of blocks for direct-current power flow.',
+ builds='Guo, Liang, Zocca, Low, and Wierman (2021a, 2021b), the blocks for direct-current power flow. Birkhoff and Diaz (1956), one pattern of flows.',
  opn='Open in the mathematics: 2, 6, 8.')
 Ee=dict(title='When losses add',chap='Chapters 8 and 26: cooperative systems',items=[
  (None,'The exact test',0),
@@ -137,14 +137,14 @@ Ee=dict(title='When losses add',chap='Chapters 8 and 26: cooperative systems',it
  ('Cor 8.5','promises between operators',1),
  ('Thm 26.1','the recoverable set',1),
  ('Thm 8.4','one common cause',0)],
- builds='Zames (1966), small gain. Berman and Plemmons (1994), nonnegative matrices. Farina and Rinaldi (2000), positive systems. Angeli and Sontag (2003), cooperative systems. Witsenhausen (1968), separate information. Bertsekas and Rhodes (1971), target tubes.',
+ builds='Zames (1966), small gain. Berman and Plemmons (1994) and Farina and Rinaldi (2000), positive systems. Angeli and Sontag (2003) and Sadraddini and Belta (2016), cooperative systems. Witsenhausen (1968), separate information. Bertsekas and Rhodes (1971), target tubes.',
  opn='Open in the mathematics: 1, 3, 6, 9, 10.')
 Ff=dict(title='A learned model',chap='in the loop: Chapter 13',items=[
  ('Thm 13.1','a loop that stays close to its data',0),
  ('Thm 13.2','a local bound',0),
  ('Thm 13.3','several loops together',0),
  ('Prop 13.1','drift between retrainings',0)],
- builds='Zames (1966) and Jiang, Teel, and Praly (1994), small gain.',
+ builds='Zames (1966), Jiang, Teel, and Praly (1994), and Dashkovskiy, Rüffer, and Wirth (2007), small gain.',
  opn='Open in the mathematics: 5, 11.')
 hs=[ytop3-box(x,ytop3,w,draw=False,**b) for x,w,b in [(xD,wD,Dd),(xE,wE,Ee),(xF,wF,Ff)]]
 h3=max(hs)

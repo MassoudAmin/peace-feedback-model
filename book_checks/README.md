@@ -266,3 +266,21 @@ Years, clock times of the cited events, chapter and equation numbers, and the wo
 | Ch. 13 | Example with γ = 2, κ = 0.3, ε = 0.05: bound without drift | 0.125 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
 | Ch. 13 | The same example with a drift of 0.002 an instant and a fitting every ten instants: bound; worst case | 0.175; 0.170 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
 | Ch. 13 | The same with a fitting every five instants: bound | 0.15 | `drift_between_retrainings.py` | `drift_between_retrainings_output.txt` |
+
+## Added December 28, 2026
+
+Five scripts belong to the manuscript of December 28, 2026 (533 pages). They need no data. `case118_blocks.py` needs pandapower and NetworkX, and `p7_certificate.py` needs NetworkX; the other three need NumPy and SciPy only. Four of the five are the scripts of the public repository `coupled-safety-theorems`, copied here under the same names so that the book's checks are in one place. They are not counted in the totals given above.
+
+| Where in the book | What | Value | Script | Recorded output |
+|---|---|---|---|---|
+| Ch. 8, example after Theorem 8.3 | Five towns in a ring: smallest constant reduction of contacts that keeps the worst trajectory under 30 percent for 150 steps | 0.5813 | `epidemic_ring_example.py` | `epidemic_ring_example_output.txt` |
+| Ch. 8 | The same example: 20,000 random histories over the ceiling or above the worst trajectory | none | `epidemic_ring_example.py` | `epidemic_ring_example_output.txt` |
+| Ch. 8 | Worst trajectory at a reduction of 0.581; reduction that keeps the ceiling over any horizon | ends at 0.3003; 7/12 | `epidemic_ring_example.py` | `epidemic_ring_example_output.txt` |
+| Ch. 7, Proposition 7.3; App. A | Two rings that share one node: largest change of flow in the ring of the outage and in the other ring, three laws | up to 0.38; under one part in a billion | `p5_cutvertex.py` | `p5_cutvertex_output.txt` |
+| Ch. 7, Proposition 7.3 | IEEE 118-bus system divided at cut nodes: cut nodes, finer blocks, single lines among them, buses in the largest | 9; 11; 9; 101 | `case118_blocks.py` | `case118_blocks_output.txt` |
+| Ch. 7, Proposition 7.3 | The 177 single-line outages: largest change outside the finer block of the outage; share of lines inside it that changed | under seven millionths; 79 to 89 percent | `case118_blocks.py` | `case118_blocks_output.txt` |
+| Ch. 7, after Proposition 7.3 | Fifteen-node electric network coupled to an eleven-node gas network: blocks on the list; 200 random cascades, largest change of flow outside the list | three electric and two gas; four parts in a hundred million | `p7_certificate.py` | `p7_certificate_output.txt` |
+| Ch. 13, Theorem 13.3; App. A | Three loops, weak gains: spectral radius; states and bounds | 0.63; 0.058, 0.053, 0.051 | `p6_network_gain.py` | `p6_network_gain_output.txt` |
+| Ch. 13, Theorem 13.3 | Three loops, two gains raised: each loop's own product; spectral radius | 0.36, 0.375, 0.30; 1.52 | `p6_network_gain.py` | `p6_network_gain_output.txt` |
+
+The scripts call the finer blocks of Proposition 7.3 blocks, and the cut nodes cut vertices. In `p6_network_gain.py` the matrix M of Theorem 13.3 is the product K Gamma.

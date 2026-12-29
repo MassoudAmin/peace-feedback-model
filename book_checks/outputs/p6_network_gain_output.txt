@@ -1,0 +1,2 @@
+case 1: rho(K Gamma) = 0.630; own-loop products [0.36  0.375 0.3  ]; limit [0.0576 0.053  0.0512]; bound [0.0576 0.053  0.0512]; gap 0.0e+00
+case 2: rho(K Gamma) = 1.523; own-loop products [0.36  0.375 0.3  ]; largest state after 200 steps 3.63e+35

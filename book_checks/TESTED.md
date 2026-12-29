@@ -159,3 +159,7 @@ Eight pairs were removed from `panels/borders.csv` (last section of the main `RE
 ## Added December 24, 2026
 
 `code/drift_between_retrainings.py` was run twice from the repository root with Python 3.13.18. It uses the standard library only. Both runs gave `outputs/drift_between_retrainings_output.txt` line for line. The four values it supplies to the book were compared by hand with the text of Chapter 13 and Appendix A as it stood on December 24, 2026. Nothing else in this folder was run again.
+
+## Added December 28, 2026
+
+`code/epidemic_ring_example.py`, `code/p5_cutvertex.py`, `code/p6_network_gain.py`, `code/p7_certificate.py`, and `code/case118_blocks.py` were run from the repository root with Python 3 on December 28, 2026, and their printed results are the recorded outputs. The values they supply to the book were compared by hand with Chapters 7, 8, and 13 and Appendix A of the manuscript of that date. `p7_certificate.py` and `case118_blocks.py` take a few minutes each. Nothing else in this folder was run again.

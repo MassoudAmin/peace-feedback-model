@@ -121,7 +121,8 @@ Dd=dict(title='Where a failure can travel',chap='Chapter 7: flows set by physics
  ('Prop 7.1','flows stay local, levels change everywhere',1),
  ('Thm 7.3','a containment certificate',1),
  ('Prop 7.2','the certificate with probabilities',2),
- ('Thm 7.4','alternating current, lossless lines',0)],
+ ('Thm 7.4','alternating current, lossless lines',0),
+ ('Prop 7.3','blocks that share a node',0)],
  builds='Guo, Liang, Zocca, Low, and Wierman (2021a, 2021b), the tree of blocks for direct-current power flow.',
  opn='Open in the mathematics: 2, 6, 8.')
 Ee=dict(title='When losses add',chap='Chapters 8 and 26: cooperative systems',items=[
@@ -141,6 +142,7 @@ Ee=dict(title='When losses add',chap='Chapters 8 and 26: cooperative systems',it
 Ff=dict(title='A learned model',chap='in the loop: Chapter 13',items=[
  ('Thm 13.1','a loop that stays inside its data',0),
  ('Thm 13.2','a local bound',0),
+ ('Thm 13.3','several loops together',0),
  ('Prop 13.1','drift between retrainings',0)],
  builds='Zames (1966) and Jiang, Teel, and Praly (1994), small gain.',
  opn='Open in the mathematics: 5, 11.')

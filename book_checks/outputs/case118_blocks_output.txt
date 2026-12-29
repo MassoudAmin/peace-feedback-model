@@ -1,0 +1,4 @@
+branches 186, blocks 11 (single-branch blocks, i.e. bridges: 9), cut vertices 9, largest blocks by buses [101, 9, 2, 2, 2]
+dc: 177 outages; largest flow change outside the outage's block 6.3e-07; share of same-block lines that changed (mean) 0.893
+ac: 177 outages; largest flow change outside the outage's block 4.7e-07; share of same-block lines that changed (mean) 0.788, largest angle difference 36 deg
+gas: 177 outages; largest flow change outside the outage's block 6.8e-06; share of same-block lines that changed (mean) 0.836

@@ -1,0 +1,5 @@
+smallest constant reduction that keeps the worst trajectory under 0.30 for 150 steps: 0.58127
+worst trajectory at a reduction of 0.5813: largest share 0.29997
+worst trajectory at a reduction of 0.5810: ends at 0.30027
+20,000 random histories under the same fixed reduction: steps with a share over the ceiling 0; steps with a share above the worst trajectory 0
+reduction that keeps the ceiling over any horizon: 7/12 = 0.5833

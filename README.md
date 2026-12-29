@@ -247,3 +247,14 @@ Part (b) of Proposition 13.1 now states its assumption on the first fitting: its
 ## License
 
 The code in this repository is released under the MIT License (`LICENSE`). The folders `chapter24`, `debt_interest_loop`, `what_a_record_cannot_show`, `romeo_and_juliet_examples`, `margin_map`, and `clear_figures` carry their own notes on data and on what the license does not grant. The source datasets belong to their providers and are used under their terms, and the MIT License does not cover the data in `panels/` (`data/README.md` lists the sources and the terms). The derived panels are shared so that the reported results can be checked.
+
+## Added December 28, 2026
+
+The manuscript of December 28, 2026 has 533 pages. Four things are new in it, and their checks are in `book_checks` (see the last section of `book_checks/README.md`).
+
+- The Introduction defines its two words. Systems are coupled when the operation of one can influence that of another. They are interdependent when these dependencies are reciprocal, directly or through a network of systems.
+- Proposition 7.3 extends the results of Chapter 7 to a network divided at its cut nodes, so that two blocks can share a node with no bridge between them. `p5_cutvertex.py`, `case118_blocks.py`, and `p7_certificate.py` reproduce its tests.
+- Chapter 8 has an epidemic example for Theorem 8.3: `epidemic_ring_example.py`.
+- Theorem 13.3 extends Theorem 13.1 to several loops whose learned models affect one another: `p6_network_gain.py`.
+
+Figure 26.1, the map of the results, now lists Proposition 7.3 and Theorem 13.3, and `figures_added_december_24/fig_26_1.py` draws it that way. The journal papers on these results have their own repository, `coupled-safety-theorems`.

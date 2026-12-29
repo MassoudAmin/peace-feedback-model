@@ -1,0 +1,7 @@
+E: blocks in the certificate set: [[0, 1, 2, 3], [3, 4], [4, 5, 6, 7]]
+   protected edges: [(7, 8), (8, 9), (9, 10), (10, 7), (8, 10), (10, 11), (11, 12), (12, 13), (13, 14), (14, 11), (12, 14)]; nodes outside the level shadow: [8, 9, 10, 11, 12, 13, 14]
+G: blocks in the certificate set: [[0, 1, 2, 3], [3, 4, 5, 6]]
+   protected edges: [(6, 7), (7, 8), (8, 9), (9, 10), (10, 7), (7, 9)]; nodes outside the level shadow: []
+200 random cascades: events per cascade mean 9.7, max 23; trips in total 1388; cascades that reached the gas network 128
+largest flow change inside the certificate sets 1.91
+largest flow change on a protected edge 3.9e-08; largest potential change outside the level shadow 6.7e-15
